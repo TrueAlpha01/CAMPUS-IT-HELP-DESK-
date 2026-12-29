@@ -2,7 +2,7 @@
 
 ## 1. Audit scope
 
-Date: 29 December 2026
+Date: 29 December 2026; this snapshot was refreshed after current NLU/Core checks.
 
 This audit assesses the project against the PDF requirements for the Campus IT Helpdesk Assistant:
 
@@ -24,8 +24,8 @@ This audit assesses the project against the PDF requirements for the Campus IT H
 
 - Rasa Open Source and Rasa SDK are pinned in `requirements.txt`.
 - The project has 21 trainable intents.
-- The training set contains 449 examples before the latest typo additions.
-- The current held-out set contains 63 classifiable utterances plus 3 separate fallback cases.
+- The training set contains 453 examples across 21 intents (minimum 12 examples per intent).
+- The held-out set contains 64 labeled utterances with 0 exact normalized text-and-intent overlaps; 3 out-of-domain strings are stored separately and were not scored in the NLU evaluation.
 - The knowledge base contains 40 active records: 13 Wi-Fi, 15 LMS and 12 AV.
 - The knowledge matcher validates category, device and symptom before returning a guide.
 - Slot correction, interruption handling, restart and resolution confirmation are implemented.
@@ -57,7 +57,7 @@ The implementation now handles:
 
 Latest verified action unit suite:
 
-- 23 tests passed
+- 31 tests passed
 - 0 tests failed
 
 This includes:
@@ -83,32 +83,30 @@ This includes:
 
 ### Dialogue testing
 
-Latest complete core test:
+Latest core test (`results/core-current-20261229-1330/`):
 
-- 22/22 conversations correct
-- 69/69 actions correct
-- 1.0 conversation accuracy
-- 1.0 action precision, recall and F1
+- 22/22 conversations correct (100%)
+- 74/74 actions correct (100%)
+- Direct ticket, human-support and consent stories are included and pass.
 
 ### Held-out NLU testing
 
-Latest reported model:
+Latest model `20261229-133006-grim-minute.tar.gz`, evaluated 29 December against 64 held-out utterances (`results/nlu-current-20261229-1330/`):
 
-- 63 classifiable held-out utterances
-- Intent accuracy: 90.48%
-- Intent macro precision: 92.94%
-- Intent macro recall: 90.48%
-- Intent macro F1: 90.69%
-- Entity accuracy: 95.69%
-- Entity macro F1: 62.30% across 15 manually labelled spans
+- Intent accuracy: 95.31% (61/64)
+- Intent macro precision: 95.63%
+- Intent macro recall: 95.24%
+- Intent macro F1: 95.19%
+- Entity report accuracy: 95.77%; macro F1: 66.67% across 15 annotated spans
+- Entity F1: `error_type` 50.00%, `service` 70.00%, `device` 80.00%
 
-The low entity result is concentrated in `error_type` extraction, with 26.67% F1. The project retains clarification and confirmation safeguards rather than presenting uncertain entities as factual matches.
+Three intent examples were misclassified; the detailed predictions are in `results/nlu-current-20261229-1330/intent_errors.json`. The low entity precision and small class supports mean these results should not be generalized beyond this held-out sample. The project retains clarification and confirmation safeguards rather than presenting uncertain entities as factual matches.
 
 Three gibberish/out-of-domain cases are tested separately because Rasa FallbackClassifier is confidence-driven rather than a supervised intent.
 
 ### Live REST audit
 
-The repeatable live REST audit passed 16/16 cases:
+The live REST audit file (`results/current-rest-e2e.json`) passed 17/17 cases on 29 December against model `20261229-133006-grim-minute.tar.gz`. Its recorded cases were:
 
 1. Wi-Fi on Windows
 2. Wi-Fi on iPhone
@@ -126,18 +124,20 @@ The repeatable live REST audit passed 16/16 cases:
 14. Security-sensitive input
 15. Restart
 16. Unknown-symptom no-match
+17. Sensitive password/help safe escalation
 
 The synthetic ticket generated in the unresolved-ticket test was removed after verification; existing ticket records were preserved.
 
 ### Latency
 
-The prior benchmark recorded:
+The latest benchmark recorded:
 
-- 25 successful requests
-- Median: 67.26 ms
-- P95: 88.20 ms
+- 20 successful requests
+- 0 failed requests
+- Median: 55.05 ms
+- P95: 60.46 ms
 
-This is below the assignment target of a 3-second median on the local initialized environment. It is not a production or guaranteed latency measure.
+This result is below the assignment target of a 3-second median on this local run. It is not a production or guaranteed measure.
 
 ## 4. Frontend status
 
@@ -185,7 +185,7 @@ Its evidence and limitations should be described honestly:
 - no real user recruitment
 - no production security or live integration
 
-The final submission still needs:
+The academic report was refreshed with the current evaluation figures. The final submission still needs:
 
 - learner declaration and signature
 - final UI screenshots
@@ -203,7 +203,7 @@ Live chat testing exposed that misspelled and mixed-case phrases could reach Fal
 - “my micophone is not woking”
 - common greetings and help phrases
 
-The exact corrected model and live verification should be recorded after the retraining process finishes.
+The current model was evaluated on 29 December 2026. Its held-out NLU and Core results are recorded in `results/nlu-current-20261229-1330/` and `results/core-current-20261229-1330/`. The live REST and latency files use the same latest model.
 
 ## 8. Evidence locations
 
@@ -220,8 +220,8 @@ The exact corrected model and live verification should be recorded after the ret
 - `tests/test_stories.yml` — dialogue test stories
 - `tests/nlu_test.yml` — held-out NLU data
 - `evaluation/heuristic_review_template.md` — completed three-persona desk review
-- `results/intent_report.json` — latest intent evidence
-- `results/DIETClassifier_report.json` — latest entity evidence
-- `results/e2e-current/story_report.json` — latest core evidence
-- `results/current-rest-e2e.json` — 16/16 live REST evidence
-- `results/latency_benchmark.json` — latency benchmark
+- `results/nlu-current-20261229-1330/intent_report.json` — latest intent evidence
+- `results/nlu-current-20261229-1330/DIETClassifier_report.json` — latest entity evidence
+- `results/core-current-20261229-1330/story_report.json` — latest dialogue evidence
+- `results/current-rest-e2e.json` — latest 17/17 live REST evidence
+- `results/latency_benchmark.json` — latest 20-request latency benchmark

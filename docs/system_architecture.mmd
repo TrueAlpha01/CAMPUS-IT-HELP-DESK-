@@ -1,0 +1,21 @@
+flowchart LR
+    Browser[Browser UI<br/>HTML, CSS, JavaScript]
+    REST[Rasa REST API]
+    NLU[NLU pipeline<br/>DIET and fallback]
+    Dialogue[Dialogue manager<br/>rules, slots, policies]
+    Actions[Rasa SDK action server]
+    KB[(Local knowledge base<br/>JSON)]
+    Tickets[(Simulated ticket file<br/>JSON)]
+    Evidence[Tests and evaluation reports]
+
+    Browser -->|messages and quick replies| REST
+    REST --> NLU
+    NLU --> Dialogue
+    Dialogue -->|custom action request| Actions
+    Actions -->|article lookup| KB
+    Actions -->|consented local write only| Tickets
+    Actions -->|events and response| Dialogue
+    Dialogue -->|response| REST
+    REST --> Browser
+    NLU -. evaluated by .-> Evidence
+    Dialogue -. evaluated by .-> Evidence

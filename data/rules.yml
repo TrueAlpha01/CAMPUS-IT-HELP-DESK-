@@ -17,6 +17,7 @@ rules:
   steps:
   - intent: request_sensitive_help
   - action: utter_sensitive_help
+  - action: action_capture_original_issue
   - action: action_ask_ticket_consent
 - rule: Respond to feedback
   steps:
@@ -110,10 +111,10 @@ rules:
   steps:
   - intent: deny
   - action: action_decline_support_ticket
-- rule: Create simulated ticket only on explicit request
+- rule: Request review before creating a simulated ticket
   steps:
   - intent: create_ticket
-  - action: action_create_support_ticket
+  - action: action_ask_ticket_consent
 - rule: Decline simulated support ticket
   steps:
   - intent: decline_ticket
@@ -121,7 +122,7 @@ rules:
 - rule: Respond to human support request
   steps:
   - intent: request_human
-  - action: utter_human_handover
+  - action: action_ask_ticket_consent
 - rule: Start learning-platform troubleshooting
   steps:
   - intent: lms_issue

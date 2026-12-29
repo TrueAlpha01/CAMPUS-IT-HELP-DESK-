@@ -21,7 +21,10 @@ stories:
   - user: I need help with my password
     intent: request_sensitive_help
   - action: utter_sensitive_help
+  - action: action_capture_original_issue
   - action: action_ask_ticket_consent
+  - slot_was_set:
+    - ticket_consent_pending: true
   - user: Yes, create the simulated support record
     intent: affirm
   - action: action_create_support_ticket
@@ -107,7 +110,9 @@ stories:
   steps:
   - user: I want to speak to IT support
     intent: request_human
-  - action: utter_human_handover
+  - action: action_ask_ticket_consent
+  - slot_was_set:
+    - ticket_consent_pending: true
 - story: E2E 16 - User declines a ticket
   steps:
   - user: Please do not open a support case
@@ -133,15 +138,27 @@ stories:
   steps:
   - action: utter_ask_resolution
   - user: No, it is still not working
-    intent: deny
-  - action: utter_human_handover
+    intent: issue_not_resolved
+  - action: action_ask_ticket_consent
+  - slot_was_set:
+    - ticket_consent_pending: true
 - story: E2E 21 - Explicit simulated ticket creation
   steps:
   - user: Please create a support ticket for my issue
     intent: create_ticket
+  - action: action_ask_ticket_consent
+  - slot_was_set:
+    - ticket_consent_pending: true
+  - user: Yes, create the simulated support record
+    intent: affirm
   - action: action_create_support_ticket
 - story: E2E 22 - Human handover without ticket creation
   steps:
   - user: I need assistance from the IT team
     intent: request_human
-  - action: utter_human_handover
+  - action: action_ask_ticket_consent
+  - slot_was_set:
+    - ticket_consent_pending: true
+  - user: No, do not create a record
+    intent: deny
+  - action: action_decline_support_ticket

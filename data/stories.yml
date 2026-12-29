@@ -66,19 +66,29 @@ stories:
 - story: User explicitly requests a simulated ticket
   steps:
   - intent: create_ticket
+  - action: action_ask_ticket_consent
+  - slot_was_set:
+    - ticket_consent_pending: true
+  - intent: affirm
   - action: action_create_support_ticket
 - story: User requests human assistance
   steps:
   - intent: request_human
-  - action: utter_human_handover
+  - action: action_ask_ticket_consent
+  - slot_was_set:
+    - ticket_consent_pending: true
+  - intent: affirm
+  - action: action_create_support_ticket
 - story: User explicitly declines a ticket
   steps:
+
   - intent: decline_ticket
   - action: action_decline_support_ticket
 - story: User requests sensitive help
   steps:
   - intent: request_sensitive_help
   - action: utter_sensitive_help
+  - action: action_capture_original_issue
   - action: action_ask_ticket_consent
 - story: User corrects information
   steps:
@@ -112,5 +122,5 @@ stories:
 - story: Deny issue resolution
   steps:
   - action: utter_ask_resolution
-  - intent: deny
-  - action: utter_human_handover
+  - intent: issue_not_resolved
+  - action: action_ask_ticket_consent

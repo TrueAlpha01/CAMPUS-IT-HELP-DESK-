@@ -43,6 +43,33 @@ function addMessage(message, sender) {
     chatMessages.scrollTop = chatMessages.scrollHeight;
 }
 
+function addSolutionCard(data) {
+    const card = document.createElement("article");
+    card.className = "message bot-message solution-card";
+
+    const label = document.createElement("p");
+    label.className = "solution-card-label";
+    label.textContent = "Local demonstration guide";
+
+    const title = document.createElement("h4");
+    title.textContent = data.title || "Campus IT guide";
+
+    const source = document.createElement("p");
+    source.textContent = `Source: ${data.source || "Local demonstration knowledge base"}`;
+
+    const progress = document.createElement("p");
+    progress.textContent = `Step ${data.step_number || 1} of ${data.step_count || 1}`;
+
+    const steps = document.createElement("ol");
+    const step = document.createElement("li");
+    step.textContent = data.step || "";
+    steps.appendChild(step);
+
+    card.append(label, title, source, progress, steps);
+    chatMessages.appendChild(card);
+    chatMessages.scrollTop = chatMessages.scrollHeight;
+}
+
 function disableQuickReplies() {
     document.querySelectorAll(".quick-reply-button").forEach(button => {
         button.disabled = true;
@@ -117,7 +144,9 @@ async function sendMessage(rawMessage, visibleMessage = rawMessage) {
             );
         } else {
             responses.forEach(item => {
-                if (item.text) {
+                if (item.custom?.type === "solution_card") {
+                    addSolutionCard(item.custom);
+                } else if (item.text) {
                     addMessage(item.text, "bot");
                 }
 
@@ -171,7 +200,7 @@ async function refreshCurrentIssueSummary() {
         if (slots.service) lines.push(`Service: ${labels[slots.service] || slots.service}`);
         if (slots.device) lines.push(`Device: ${slots.device}`);
         if (slots.error_type) lines.push(`Symptom: ${slots.error_type}`);
-        if (slots.kb_title) lines.push(`Verified guide: ${slots.kb_title}`);
+        if (slots.kb_title) lines.push(`Local demonstration guide: ${slots.kb_title}`);
 
         const steps = Array.isArray(slots.kb_steps) ? slots.kb_steps : [];
         if (slots.kb_found && steps.length) {

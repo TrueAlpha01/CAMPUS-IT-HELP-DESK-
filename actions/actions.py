@@ -72,14 +72,18 @@ def normalise(value):
 
 
 def redact_sensitive_text(value):
-    """Redact common password, code and token patterns before local storage."""
+    """Redact credentials and common personal identifiers before local storage."""
     text = str(value or "")
 
     patterns = [
+        r"(?i)\b[A-Z0-9._%+-]+@[A-Z0-9.-]+\.[A-Z]{2,}\b",
+        r"(?i)\b(?:student(?:\s*(?:id|number))?|university\s*id|campus\s*id|"
+        r"registration\s*number)\s*(?:is|:|=|#)?\s*[A-Z0-9][A-Z0-9-]{3,}\b",
+        r"(?i)\b(?:STU|STUDENT|S)[- ]?\d{5,12}\b",
         r"(?i)\b(password|passcode|one[- ]time code|verification code|"
         r"authentication code|security code|access token|api key)\b"
-        r"\s*(?:is|:|=)?\s*[^\s,;]+",
-        r"\b\d{6}\b",
+        r"(?:\s*(?:is|:|=)\s*|\s+)[^\s,;]+",
+        r"\b\d{6,12}\b",
     ]
 
     for pattern in patterns:
@@ -142,12 +146,19 @@ def detect_tolerant_intent(text):
     variants = {
         "greet": ("hello", "hi", "hey", "good morning", "good afternoon", "good evening", "greetings"),
         "goodbye": ("goodbye", "bye", "see you", "talk later", "signing off"),
+        "request_human": (
+            "human", "person", "it team", "real staff", "someone",
+            "human handover", "speak to it support", "speak to it",
+            "talk to it support", "contact it support",
+        ),
+        "create_ticket": (
+            "create ticket", "open ticket", "support record",
+            "raise a ticket", "support ticket",
+        ),
         "help": ("help", "support", "what can you", "what can i", "how do i"),
         "restart": ("restart", "restar", "re start", "start again", "reset", "begin again", "start over"),
         "issue_resolved": ("resolved", "fixed", "working now", "solved", "all good"),
         "issue_not_resolved": ("still not", "not fixed", "unresolved", "still broken", "not working"),
-        "request_human": ("human", "person", "it team", "real staff", "someone", "human handover"),
-        "create_ticket": ("create ticket", "open ticket", "support record", "raise a ticket"),
         "provide_feedback": ("thank", "thanks", "useful", "helpful", "great"),
     }
 
@@ -211,7 +222,7 @@ def detect_category(service, original_issue, intent):
 
 def normalise_device(device, original_issue):
     """Recognise common devices and operating systems."""
-    text = normalise(f"{device or ''} {original_issue or ''}")
+    text = normalise(device if device else original_issue)
 
     if "iphone" in text or "ios" in text:
         return "iphone"
@@ -233,7 +244,7 @@ def normalise_device(device, original_issue):
 
 def detect_symptom(error_type, original_issue):
     """Map everyday descriptions to knowledge-base symptoms."""
-    text = normalise(f"{error_type or ''} {original_issue or ''}")
+    text = normalise(error_type if error_type else original_issue)
 
     patterns = {
         "connection failure": [
@@ -568,14 +579,18 @@ class ActionCaptureOriginalIssue(Action):
     def run(self, dispatcher, tracker, domain):
         latest = getattr(tracker, "latest_message", {}) or {}
         intent = (latest.get("intent") or {}).get("name", "")
-        issue = redact_sensitive_text(
-            latest.get("text") or ""
-        ).strip()
+        if intent == "request_sensitive_help":
+            issue = "Account-access or password-reset assistance requested"
+        else:
+            issue = redact_sensitive_text(
+                latest.get("text") or ""
+            ).strip()
 
         categories = {
             "wifi_issue": "wifi",
             "lms_issue": "lms",
-            "av_issue": "av"
+            "av_issue": "av",
+            "request_sensitive_help": "account access",
         }
 
         category = categories.get(intent)
@@ -583,12 +598,34 @@ class ActionCaptureOriginalIssue(Action):
         if not category or not issue:
             return []
 
+        entities = latest.get("entities") or []
+        entity_values = {
+            entity.get("entity"): entity.get("value")
+            for entity in entities
+            if isinstance(entity, dict)
+        }
+        raw_device = entity_values.get("device")
+        supported_devices = {
+            "windows laptop",
+            "windows desktop",
+            "mac",
+            "iphone",
+            "android phone",
+            "laptop",
+        }
+        captured_device = normalise_device(raw_device, "") if raw_device else None
+        if captured_device not in supported_devices:
+            captured_device = None
+        captured_symptom = entity_values.get("error_type")
+        if captured_symptom is not None:
+            captured_symptom = redact_sensitive_text(captured_symptom).strip() or None
+
         # A new service request starts a new troubleshooting journey.
         return [
             SlotSet("service", category),
             SlotSet("original_issue", issue),
-            SlotSet("device", None),
-            SlotSet("error_type", None),
+            SlotSet("device", captured_device),
+            SlotSet("error_type", captured_symptom),
             SlotSet("kb_found", False),
             SlotSet("kb_steps", None),
             SlotSet("step_index", 0.0),
@@ -699,9 +736,10 @@ class ActionSearchKnowledgeBase(Action):
                 dispatcher.utter_message(
                     text=(
                         f"I recognised your {service_name} issue, but "
-                        f"I could not verify a suitable guide for "
+                        f"I cannot verify this guidance in the local "
+                        f"knowledge base for "
                         f"{device or 'this device'} and the selected "
-                        f"symptom in the local knowledge base. "
+                        f"symptom. "
                         "I will not provide instructions for a different "
                         "device. You can clarify the symptom or request "
                         "simulated human support."
@@ -710,8 +748,8 @@ class ActionSearchKnowledgeBase(Action):
             else:
                 dispatcher.utter_message(
                     text=(
-                        "I could not identify a sufficiently reliable "
-                        "troubleshooting guide. Please describe the exact "
+                        "I cannot verify this guidance in the local "
+                        "knowledge base. Please describe the exact "
                         "symptom or error message. Do not include passwords "
                         "or authentication codes."
                     )
@@ -821,17 +859,20 @@ class ActionRunNextStep(Action):
             ]
 
         step = steps[step_index]
-        dispatcher.utter_message(text=f"Step {step_index + 1}: {step}")
-        dispatcher.utter_message(
-            text=(
-                f"Guide progress: Step {step_index + 1} of {len(steps)} - "
-                f"{tracker.get_slot('kb_title') or 'Campus IT guide'}"
-            )
-        )
-
         source = tracker.get_slot("kb_source")
-        if source:
-            dispatcher.utter_message(text=f"Source: {source}")
+        title = tracker.get_slot("kb_title") or "Campus IT guide"
+        dispatcher.utter_message(
+            json_message={
+                "type": "solution_card",
+                "title": title,
+                "source": source or "Local demonstration knowledge base",
+                "step": step,
+                "text": f"Step {step_index + 1}: {step}",
+                "step_number": step_index + 1,
+                "step_count": len(steps),
+                "demonstration_data": True,
+            },
+        )
 
         dispatcher.utter_message(
             text="When you have tried this instruction, tell me that you completed the step.",
@@ -930,13 +971,14 @@ class ActionCreateSupportTicket(Action):
         latest_intent = (latest.get("intent") or {}).get("name", "")
         pending = tracker.get_slot("ticket_consent_pending") is True
 
-        if latest_intent == "create_ticket":
-            consent_method = "explicit_ticket_request"
-        elif latest_intent == "affirm" and pending:
+        if latest_intent == "affirm" and pending:
             consent_method = "affirmative_response_to_consent_prompt"
         else:
             dispatcher.utter_message(
-                text="I will not create a ticket without your explicit permission."
+                text=(
+                    "I will not create a support record without showing you "
+                    "the summary first and receiving your consent."
+                )
             )
             return []
 

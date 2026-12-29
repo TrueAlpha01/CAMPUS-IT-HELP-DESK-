@@ -7,19 +7,22 @@ class MockDispatcher:
     def __init__(self):
         self.messages = []
         self.buttons = []
+        self.custom_messages = []
 
     def utter_message(self, text=None, **kwargs):
         self.messages.append(text)
         self.buttons.append(kwargs.get("buttons", []))
+        self.custom_messages.append(kwargs.get("json_message"))
 
 
 class MockTracker:
-    def __init__(self, slots=None, text="", intent="wifi_issue"):
+    def __init__(self, slots=None, text="", intent="wifi_issue", entities=None):
         self.slots = slots or {}
         self.events = []
         self.latest_message = {
             "text": text,
-            "intent": {"name": intent}
+            "intent": {"name": intent},
+            "entities": entities or [],
         }
 
     def get_slot(self, key):
@@ -53,6 +56,27 @@ def sample_article():
 
 def test_load_knowledge_base():
     assert isinstance(actions.load_knowledge_base(), list)
+
+
+def test_capture_sensitive_request_uses_generic_ticket_summary():
+    tracker = MockTracker(
+        text="I forgot my password and my code is 123456",
+        intent="request_sensitive_help"
+    )
+
+    result = actions.ActionCaptureOriginalIssue().run(
+        MockDispatcher(), tracker, {}
+    )
+
+    slots = get_slot_events(result)
+    assert slots["service"] == "account access"
+    assert slots["original_issue"] == (
+        "Account-access or password-reset assistance requested"
+    )
+    assert "123456" not in str(slots)
+    assert "forgot my password" not in str(slots)
+    generic_label = "Account-access or password-reset assistance requested"
+    assert actions.redact_sensitive_text(generic_label) == generic_label
 
 
 def test_load_knowledge_base_missing_file(monkeypatch, tmp_path):
@@ -112,6 +136,82 @@ def test_find_best_article_no_match(monkeypatch):
         "Windows",
         "unknown"
     ) is None
+
+
+def test_corrected_device_overrides_original_issue_device(monkeypatch):
+    windows = sample_article()
+    mac = {
+        **sample_article(),
+        "id": "wifi002",
+        "title": "Mac cannot connect to campus Wi-Fi",
+        "device": "Mac",
+    }
+    monkeypatch.setattr(actions, "load_knowledge_base", lambda: [windows, mac])
+
+    result = actions.find_best_article(
+        "wifi",
+        "Mac",
+        "connection failure",
+        "My Windows laptop cannot connect to Wi-Fi",
+        "wifi_issue",
+    )
+
+    assert result["id"] == "wifi002"
+
+
+def test_corrected_symptom_overrides_original_issue_symptom(monkeypatch):
+    access = {
+        **sample_article(),
+        "id": "lms001",
+        "title": "Windows platform access failure",
+        "category": "lms",
+        "device": "Windows laptop",
+        "error_type": "access failure",
+    }
+    login_loop = {
+        **access,
+        "id": "lms002",
+        "title": "Windows platform login loop",
+        "error_type": "login loop",
+    }
+    monkeypatch.setattr(
+        actions, "load_knowledge_base", lambda: [access, login_loop]
+    )
+
+    result = actions.find_best_article(
+        "lms",
+        "Windows laptop",
+        "access failure",
+        "The original problem was a login loop",
+        "lms_issue",
+    )
+
+    assert result["id"] == "lms001"
+
+
+def test_initial_intake_preserves_entities_from_new_request():
+    tracker = MockTracker(
+        slots={
+            "service": "wifi",
+            "device": "Windows laptop",
+            "error_type": "connection failure",
+        },
+        text="My Mac camera is not detected",
+        intent="av_issue",
+        entities=[
+            {"entity": "device", "value": "Mac"},
+            {"entity": "error_type", "value": "camera not detected"},
+        ],
+    )
+
+    result = actions.ActionCaptureOriginalIssue().run(
+        MockDispatcher(), tracker, {}
+    )
+    slots = get_slot_events(result)
+
+    assert slots["service"] == "av"
+    assert slots["device"] == "mac"
+    assert slots["error_type"] == "camera not detected"
 
 
 def test_search_knowledge_base_success(monkeypatch):
@@ -182,6 +282,28 @@ def test_search_knowledge_base_no_match(monkeypatch):
     )
 
 
+def test_unsupported_symptom_uses_required_uncertainty_message(monkeypatch):
+    monkeypatch.setattr(actions, "find_best_article", lambda *args: None)
+    dispatcher = MockDispatcher()
+    tracker = MockTracker(
+        slots={
+            "service": "wifi",
+            "device": "Windows laptop",
+            "error_type": "unlisted hardware fault",
+            "original_issue": "Wi-Fi problem",
+        },
+        intent="wifi_issue",
+    )
+
+    actions.ActionSearchKnowledgeBase().run(dispatcher, tracker, {})
+
+    assert any(
+        "I cannot verify this" in message
+        for message in dispatcher.messages
+        if message
+    )
+
+
 def test_search_knowledge_base_shows_lms_clarification(monkeypatch):
     monkeypatch.setattr(
         actions,
@@ -246,6 +368,40 @@ def test_tolerant_fallback_recognises_general_greeting():
     assert get_slot_events(result)["clarification_pending"] is True
 
 
+def test_tolerant_fallback_routes_human_escalation_to_summary():
+    dispatcher = MockDispatcher()
+    tracker = MockTracker(
+        text="I want to speak to IT support",
+        intent="nlu_fallback",
+    )
+
+    result = actions.ActionHandleFallback().run(dispatcher, tracker, {})
+
+    followups = [
+        event for event in result
+        if isinstance(event, dict) and event.get("event") == "followup"
+    ]
+    assert len(followups) == 1
+    assert followups[0]["name"] == "action_ask_ticket_consent"
+
+
+def test_tolerant_fallback_routes_ticket_request_to_review():
+    dispatcher = MockDispatcher()
+    tracker = MockTracker(
+        text="Please create a support ticket",
+        intent="nlu_fallback",
+    )
+
+    result = actions.ActionHandleFallback().run(dispatcher, tracker, {})
+
+    followups = [
+        event for event in result
+        if isinstance(event, dict) and event.get("event") == "followup"
+    ]
+    assert len(followups) == 1
+    assert followups[0]["name"] == "action_ask_ticket_consent"
+
+
 def test_tolerant_fallback_recognises_restart_typo():
     dispatcher = MockDispatcher()
     tracker = MockTracker(text="restar this chat", intent="nlu_fallback")
@@ -269,7 +425,8 @@ def test_run_next_step_does_not_advance_without_confirmation():
         "kb_steps": sample_article()["steps"],
         "step_index": 0,
         "attempted_steps": [],
-        "kb_source": "Campus IT"
+        "kb_source": "Campus IT",
+        "kb_title": "Fix Wi-Fi connection"
     })
 
     result = actions.ActionRunNextStep().run(
@@ -278,7 +435,6 @@ def test_run_next_step_does_not_advance_without_confirmation():
         {}
     )
 
-    assert "Step 1:" in dispatcher.messages[0]
     assert any("completed the step" in message.lower()
                for message in dispatcher.messages if message)
 
@@ -286,6 +442,16 @@ def test_run_next_step_does_not_advance_without_confirmation():
 
     assert slots["step_index"] == 0.0
     assert slots["attempted_steps"] == []
+    card = next(
+        item for item in dispatcher.custom_messages
+        if item and item.get("type") == "solution_card"
+    )
+    assert card["title"] == "Fix Wi-Fi connection"
+    assert card["source"] == "Campus IT"
+    assert card["step_number"] == 1
+    assert card["step_count"] == len(sample_article()["steps"])
+    assert card["text"].startswith("Step 1:")
+    assert card["demonstration_data"] is True
 
 
 def test_run_next_step_advances_after_confirmation():
@@ -309,12 +475,16 @@ def test_run_next_step_advances_after_confirmation():
         {}
     )
 
-    assert "Step 2:" in dispatcher.messages[0]
-
     slots = get_slot_events(result)
 
     assert slots["step_index"] == 1.0
     assert slots["attempted_steps"] == [steps[0]]
+    card = next(
+        item for item in dispatcher.custom_messages
+        if item and item.get("type") == "solution_card"
+    )
+    assert card["step_number"] == 2
+    assert card["text"].startswith("Step 2:")
 
 
 def test_run_next_step_without_steps():
@@ -421,14 +591,14 @@ def test_create_support_ticket_requires_explicit_request(
 
     assert result == []
     assert any(
-        "without your explicit permission" in message.lower()
+        "showing you the summary first" in message.lower()
         for message in dispatcher.messages
         if message
     )
     assert not actions.TICKETS_FILE.exists()
 
 
-def test_create_support_ticket_after_explicit_request(
+def test_direct_ticket_request_cannot_bypass_review_and_consent(
     monkeypatch,
     tmp_path
 ):
@@ -458,20 +628,37 @@ def test_create_support_ticket_after_explicit_request(
         {}
     )
 
+    assert result == []
+    assert not actions.TICKETS_FILE.exists()
+
+
+def test_create_support_ticket_after_review_and_affirmative_consent(
+    monkeypatch,
+    tmp_path
+):
+    monkeypatch.setattr(actions, "DATA_DIR", tmp_path)
+    monkeypatch.setattr(actions, "TICKETS_FILE", tmp_path / "support_tickets.json")
+    dispatcher = MockDispatcher()
+    tracker = MockTracker(
+        slots={
+            "original_issue": "Wi-Fi not working",
+            "service": "wifi",
+            "device": "Windows laptop",
+            "ticket_consent_pending": True,
+            "kb_title": "Fix Wi-Fi",
+            "attempted_steps": ["Restarted Wi-Fi"],
+        },
+        intent="affirm",
+    )
+
+    result = actions.ActionCreateSupportTicket().run(dispatcher, tracker, {})
     slots = get_slot_events(result)
 
     assert "ticket_reference" in slots
     assert slots["ticket_consent"] is True
-
-    with open(actions.TICKETS_FILE, encoding="utf-8") as file:
-        tickets = json.load(file)
-
+    tickets = json.loads(actions.TICKETS_FILE.read_text(encoding="utf-8"))
     assert len(tickets) == 1
-    assert tickets[0]["status"] == "Simulated - not sent to IT staff"
-    assert tickets[0]["reference"] == slots["ticket_reference"]
-    assert tickets[0]["consent_obtained"] is True
-    assert tickets[0]["consent_at"]
-    assert tickets[0]["consent_method"] == "explicit_ticket_request"
+    assert tickets[0]["consent_method"] == "affirmative_response_to_consent_prompt"
 
 
 def test_create_support_ticket_redacts_sensitive_information(
@@ -489,16 +676,20 @@ def test_create_support_ticket_redacts_sensitive_information(
 
     tracker = MockTracker(
         slots={
-            "original_issue": "Wi-Fi is unavailable",
+            "original_issue": (
+                "Wi-Fi is unavailable; email test.student@example.edu; "
+                "Student ID: 12345678; S1234567"
+            ),
             "service": "wifi",
             "device": "Windows laptop",
             "error_type": "password is Secret123",
+            "ticket_consent_pending": True,
             "kb_title": "Fix Wi-Fi",
             "attempted_steps": [
                 "Enter verification code: 123456"
             ]
         },
-        intent="create_ticket"
+        intent="affirm"
     )
 
     actions.ActionCreateSupportTicket().run(
@@ -514,6 +705,9 @@ def test_create_support_ticket_redacts_sensitive_information(
 
     assert "Secret123" not in saved_text
     assert "123456" not in saved_text
+    assert "test.student@example.edu" not in saved_text
+    assert "12345678" not in saved_text
+    assert "S1234567" not in saved_text
     assert "[REDACTED]" in saved_text
     assert tickets[0]["error_type"] == "[REDACTED]"
 

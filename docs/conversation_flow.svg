@@ -1,0 +1,94 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1120" height="920" viewBox="0 0 1120 920" role="img" aria-labelledby="title desc">
+  <title id="title">Campus IT Helpdesk Assistant conversation flow</title>
+  <desc id="desc">The assistant identifies a supported service, confirms device and symptom, retrieves a suitable local guide, guides the user through ordered steps, asks whether the issue is resolved when all steps are complete, and requests consent before a simulated ticket. Unmatched requests can be clarified; restart and correction are supported.</desc>
+  <defs>
+    <marker id="arrow" markerWidth="10" markerHeight="10" refX="8" refY="5" orient="auto">
+      <path d="M0,0 L10,5 L0,10 z" fill="#46627f"/>
+    </marker>
+    <style>
+      .node { fill: #fff; stroke: #315477; stroke-width: 2; rx: 12; }
+      .decision { fill: #fff8e6; stroke: #b7791f; stroke-width: 2; }
+      .end { fill: #eefbf4; stroke: #32805a; stroke-width: 2; rx: 18; }
+      .flow { fill: none; stroke: #46627f; stroke-width: 2.3; marker-end: url(#arrow); }
+      .branch { fill: none; stroke: #8b5aa4; stroke-width: 2; stroke-dasharray: 7 5; marker-end: url(#arrow); }
+      .heading { font: 700 25px Arial, sans-serif; fill: #17324d; }
+      .label { font: 700 15px Arial, sans-serif; fill: #17324d; text-anchor: middle; }
+      .small { font: 13px Arial, sans-serif; fill: #43566b; text-anchor: middle; }
+      .tag { font: 12px Arial, sans-serif; fill: #674080; }
+    </style>
+  </defs>
+  <rect width="1120" height="920" fill="#f4f7fb"/>
+  <text x="560" y="45" class="heading" text-anchor="middle">Campus IT Helpdesk Assistant — Conversation Flow</text>
+
+  <rect x="440" y="72" width="240" height="58" class="end"/>
+  <text x="560" y="107" class="label">Start / describe IT issue</text>
+  <rect x="440" y="164" width="240" height="66" class="node"/>
+  <text x="560" y="191" class="label">Identify service category</text>
+  <text x="560" y="213" class="small">Wi-Fi · LMS · audio/video</text>
+  <path d="M560 130 V159" class="flow"/>
+
+  <rect x="440" y="260" width="240" height="66" class="node"/>
+  <text x="560" y="287" class="label">Confirm device and symptom</text>
+  <text x="560" y="309" class="small">Allow clarification or correction</text>
+  <path d="M560 230 V255" class="flow"/>
+
+  <polygon points="560,356 680,405 560,454 440,405" class="decision"/>
+  <text x="560" y="400" class="label">Suitable local guide match?</text>
+  <text x="560" y="420" class="small">Category + device + symptom</text>
+  <path d="M560 326 V351" class="flow"/>
+
+  <rect x="90" y="370" width="230" height="70" class="node"/>
+  <text x="205" y="399" class="label">Clarify / safe fallback</text>
+  <text x="205" y="421" class="small">Do not invent an article</text>
+  <path d="M440 405 H325" class="branch"/>
+  <text x="372" y="393" class="tag">No</text>
+  <path d="M205 370 V196 H435" class="branch"/>
+  <text x="216" y="355" class="tag">Retry or correct</text>
+
+  <rect x="440" y="480" width="240" height="68" class="node"/>
+  <text x="560" y="508" class="label">Present one guide step</text>
+  <text x="560" y="530" class="small">Show source and progress</text>
+  <path d="M560 454 V475" class="flow"/>
+  <text x="575" y="470" class="tag">Yes</text>
+
+  <polygon points="560,580 680,628 560,676 440,628" class="decision"/>
+  <text x="560" y="624" class="label">More steps remaining?</text>
+  <text x="560" y="644" class="small">If none, check resolution</text>
+  <path d="M560 548 V575" class="flow"/>
+  <path d="M680 628 H740 V514 H685" class="branch"/>
+  <text x="698" y="615" class="tag">Yes</text>
+
+  <polygon points="560,700 680,748 560,796 440,748" class="decision"/>
+  <text x="560" y="744" class="label">Issue resolved?</text>
+  <text x="560" y="764" class="small">After final troubleshooting step</text>
+  <path d="M560 676 V695" class="flow"/>
+  <text x="575" y="692" class="tag">No more steps</text>
+
+  <rect x="820" y="712" width="220" height="70" class="end"/>
+  <text x="930" y="741" class="label">Confirm resolution</text>
+  <text x="930" y="763" class="small">End without a ticket</text>
+  <path d="M680 748 H815" class="flow"/>
+  <text x="737" y="736" class="tag">Yes</text>
+
+  <rect x="440" y="820" width="240" height="66" class="node"/>
+  <text x="560" y="847" class="label">Review summary / consent</text>
+  <text x="560" y="869" class="small">No write before explicit yes</text>
+  <path d="M560 796 V815" class="flow"/>
+  <text x="575" y="812" class="tag">No / unresolved</text>
+
+  <rect x="80" y="820" width="230" height="66" class="end"/>
+  <text x="195" y="847" class="label">Create local ticket</text>
+  <text x="195" y="869" class="small">Simulated; consented only</text>
+  <path d="M440 853 H315" class="flow"/>
+  <text x="367" y="841" class="tag">Yes</text>
+
+  <rect x="820" y="820" width="220" height="66" class="end"/>
+  <text x="930" y="847" class="label">No ticket created</text>
+  <text x="930" y="869" class="small">User declines consent</text>
+  <path d="M680 853 H815" class="flow"/>
+  <text x="738" y="841" class="tag">No</text>
+
+  <path d="M320 405 H370 V293 H435" class="branch"/>
+  <text x="378" y="350" class="tag">Clarify / correct</text>
+  <text x="36" y="905" class="small" text-anchor="start">Restart clears conversation slots; service handover is not sent to real IT staff.</text>
+</svg>

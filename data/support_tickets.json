@@ -243,5 +243,209 @@
         ],
         "outcome": "Unresolved - simulated handover requested",
         "status": "Simulated - not sent to IT staff"
+    },
+    {
+        "reference": "CIT-E9DE28E5",
+        "created_at": "2026-12-29T08:12:57.119544+00:00",
+        "consent_obtained": true,
+        "consent_at": "2026-12-29T08:12:57.119544+00:00",
+        "consent_method": "affirmative_response_to_consent_prompt",
+        "issue": "I have a Wi-Fi connectivity issue",
+        "service": "wifi",
+        "error_type": "no internet",
+        "summary": {
+            "issue": "I have a Wi-Fi connectivity issue",
+            "service": "wifi",
+            "device": "Windows laptop",
+            "symptom": "no internet",
+            "article": "Windows laptop connected but no internet",
+            "steps_attempted": [
+                "Check whether other websites or services are also unavailable.",
+                "Disconnect from the campus Wi-Fi and reconnect.",
+                "Restart the browser and check the connection again.",
+                "Use the Windows network troubleshooter if the issue continues."
+            ],
+            "outcome": "Unresolved - simulated handover requested"
+        },
+        "device": "Windows laptop",
+        "article": "Windows laptop connected but no internet",
+        "steps_attempted": [
+            "Check whether other websites or services are also unavailable.",
+            "Disconnect from the campus Wi-Fi and reconnect.",
+            "Restart the browser and check the connection again.",
+            "Use the Windows network troubleshooter if the issue continues."
+        ],
+        "outcome": "Unresolved - simulated handover requested",
+        "status": "Simulated - not sent to IT staff"
+    },
+    {
+        "reference": "CIT-E1CEFDFC",
+        "created_at": "2026-12-29T09:24:20.149284+00:00",
+        "consent_obtained": true,
+        "consent_at": "2026-12-29T09:24:20.149284+00:00",
+        "consent_method": "affirmative_response_to_consent_prompt",
+        "issue": "I have a Wi-Fi connectivity issue",
+        "service": "wifi",
+        "error_type": "connection failure",
+        "summary": {
+            "issue": "I have a Wi-Fi connectivity issue",
+            "service": "wifi",
+            "device": "iPhone",
+            "symptom": "connection failure",
+            "article": "iPhone cannot connect to campus Wi-Fi",
+            "steps_attempted": [
+                "Open Settings and select Wi-Fi.",
+                "Make sure Wi-Fi is enabled.",
+                "Select the campus network and enter your authorised credentials.",
+                "If necessary, forget the network and reconnect."
+            ],
+            "outcome": "Unresolved - simulated handover requested"
+        },
+        "device": "iPhone",
+        "article": "iPhone cannot connect to campus Wi-Fi",
+        "steps_attempted": [
+            "Open Settings and select Wi-Fi.",
+            "Make sure Wi-Fi is enabled.",
+            "Select the campus network and enter your authorised credentials.",
+            "If necessary, forget the network and reconnect."
+        ],
+        "outcome": "Unresolved - simulated handover requested",
+        "status": "Simulated - not sent to IT staff"
+    },
+    {
+        "reference": "CIT-277CF4F2",
+        "created_at": "2026-12-29T09:26:47.533403+00:00",
+        "consent_obtained": true,
+        "consent_at": "2026-12-29T09:26:47.533403+00:00",
+        "consent_method": "affirmative_response_to_consent_prompt",
+        "issue": "I have a learning platform issue",
+        "service": "lms",
+        "error_type": null,
+        "summary": {
+            "issue": "I have a learning platform issue",
+            "service": "lms",
+            "device": "Android phone",
+            "symptom": "",
+            "article": "Android phone displays a blank learning-platform page",
+            "steps_attempted": [
+                "Refresh the page and check the internet connection.",
+                "Close and reopen the browser.",
+                "Update the browser to its latest supported version.",
+                "Try accessing the platform using another supported browser."
+            ],
+            "outcome": "Unresolved - simulated handover requested"
+        },
+        "device": "Android phone",
+        "article": "Android phone displays a blank learning-platform page",
+        "steps_attempted": [
+            "Refresh the page and check the internet connection.",
+            "Close and reopen the browser.",
+            "Update the browser to its latest supported version.",
+            "Try accessing the platform using another supported browser."
+        ],
+        "outcome": "Unresolved - simulated handover requested",
+        "status": "Simulated - not sent to IT staff"
+    },
+    {
+        "reference": "CIT-A13B694C",
+        "created_at": "2026-12-29T09:30:48.439493+00:00",
+        "consent_obtained": true,
+        "consent_at": "2026-12-29T09:30:48.439493+00:00",
+        "consent_method": "affirmative_response_to_consent_prompt",
+        "issue": "I have a learning platform issue",
+        "service": "lms",
+        "error_type": null,
+        "summary": {
+            "issue": "I have a learning platform issue",
+            "service": "lms",
+            "device": "Android phone",
+            "symptom": "",
+            "article": "Android phone displays a blank learning-platform page",
+            "steps_attempted": [
+                "Refresh the page and check the internet connection.",
+                "Close and reopen the browser.",
+                "Update the browser to its latest supported version.",
+                "Try accessing the platform using another supported browser."
+            ],
+            "outcome": "Unresolved - simulated handover requested"
+        },
+        "device": "Android phone",
+        "article": "Android phone displays a blank learning-platform page",
+        "steps_attempted": [
+            "Refresh the page and check the internet connection.",
+            "Close and reopen the browser.",
+            "Update the browser to its latest supported version.",
+            "Try accessing the platform using another supported browser."
+        ],
+        "outcome": "Unresolved - simulated handover requested",
+        "status": "Simulated - not sent to IT staff"
+    },
+    {
+        "reference": "CIT-A362C138",
+        "created_at": "2026-12-29T09:31:25.683224+00:00",
+        "consent_obtained": true,
+        "consent_at": "2026-12-29T09:31:25.683224+00:00",
+        "consent_method": "affirmative_response_to_consent_prompt",
+        "issue": "I have a learning platform issue",
+        "service": "lms",
+        "error_type": "upload failure",
+        "summary": {
+            "issue": "I have a learning platform issue",
+            "service": "lms",
+            "device": "Windows laptop",
+            "symptom": "upload failure",
+            "article": "Windows laptop cannot upload an assignment",
+            "steps_attempted": [
+                "Check the assignment deadline and submission availability.",
+                "Confirm that the file type and size meet the displayed requirements.",
+                "Rename the file using a simple filename and try uploading again.",
+                "Wait for the submission confirmation before closing the page."
+            ],
+            "outcome": "Unresolved - simulated handover requested"
+        },
+        "device": "Windows laptop",
+        "article": "Windows laptop cannot upload an assignment",
+        "steps_attempted": [
+            "Check the assignment deadline and submission availability.",
+            "Confirm that the file type and size meet the displayed requirements.",
+            "Rename the file using a simple filename and try uploading again.",
+            "Wait for the submission confirmation before closing the page."
+        ],
+        "outcome": "Unresolved - simulated handover requested",
+        "status": "Simulated - not sent to IT staff"
+    },
+    {
+        "reference": "CIT-9253EFB6",
+        "created_at": "2026-12-29T13:50:30.108392+00:00",
+        "consent_obtained": true,
+        "consent_at": "2026-12-29T13:50:30.108392+00:00",
+        "consent_method": "affirmative_response_to_consent_prompt",
+        "issue": "I have a learning platform issue",
+        "service": "lms",
+        "error_type": null,
+        "summary": {
+            "issue": "I have a learning platform issue",
+            "service": "lms",
+            "device": "Android phone",
+            "symptom": "",
+            "article": "Android phone displays a blank learning-platform page",
+            "steps_attempted": [
+                "Refresh the page and check the internet connection.",
+                "Close and reopen the browser.",
+                "Update the browser to its latest supported version.",
+                "Try accessing the platform using another supported browser."
+            ],
+            "outcome": "Unresolved - simulated handover requested"
+        },
+        "device": "Android phone",
+        "article": "Android phone displays a blank learning-platform page",
+        "steps_attempted": [
+            "Refresh the page and check the internet connection.",
+            "Close and reopen the browser.",
+            "Update the browser to its latest supported version.",
+            "Try accessing the platform using another supported browser."
+        ],
+        "outcome": "Unresolved - simulated handover requested",
+        "status": "Simulated - not sent to IT staff"
     }
 ]

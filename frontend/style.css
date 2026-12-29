@@ -220,6 +220,37 @@ input:focus-visible {
     border-bottom-right-radius: 3px;
 }
 
+.solution-card {
+    width: min(80%, 620px);
+    border: 1px solid #cbd5e1;
+    border-left: 4px solid #2563eb;
+    border-radius: 10px;
+    background: #f8fafc;
+}
+
+.solution-card h4 {
+    margin: 4px 0 8px;
+    color: #12345a;
+    font-size: 15px;
+}
+
+.solution-card p {
+    margin-bottom: 6px;
+}
+
+.solution-card-label {
+    color: #475569;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+}
+
+.solution-card ol {
+    margin: 8px 0 0 20px;
+    line-height: 1.6;
+}
+
 .quick-replies {
     display: flex;
     flex-wrap: wrap;
@@ -355,6 +386,10 @@ input:focus-visible {
 
     .message {
         max-width: 90%;
+    }
+
+    .solution-card {
+        width: 90%;
     }
 
     .input-area {
