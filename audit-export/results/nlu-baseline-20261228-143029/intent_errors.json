@@ -1,0 +1,106 @@
+[
+  {
+    "text": "Until next time",
+    "intent": "goodbye",
+    "intent_prediction": {
+      "name": "clarify",
+      "confidence": 0.5837793350219727
+    }
+  },
+  {
+    "text": "Catch you another time",
+    "intent": "goodbye",
+    "intent_prediction": {
+      "name": "issue_not_resolved",
+      "confidence": 0.7245743274688721
+    }
+  },
+  {
+    "text": "You have understood correctly",
+    "intent": "affirm",
+    "intent_prediction": {
+      "name": "deny",
+      "confidence": 0.5911581516265869
+    }
+  },
+  {
+    "text": "That answer is accurate",
+    "intent": "affirm",
+    "intent_prediction": {
+      "name": "correct_information",
+      "confidence": 0.44567441940307617
+    }
+  },
+  {
+    "text": "What is the weather tomorrow?",
+    "intent": "out_of_scope",
+    "intent_prediction": {
+      "name": "help",
+      "confidence": 0.6007524728775024
+    }
+  },
+  {
+    "text": "Help me order a pizza",
+    "intent": "out_of_scope",
+    "intent_prediction": {
+      "name": "help",
+      "confidence": 0.40445584058761597
+    }
+  },
+  {
+    "text": "asdf qwerty zzzz",
+    "intent": "nlu_fallback",
+    "intent_prediction": {
+      "name": "affirm",
+      "confidence": 0.36372438073158264
+    }
+  },
+  {
+    "text": "blargh flibber random",
+    "intent": "nlu_fallback",
+    "intent_prediction": {
+      "name": "out_of_scope",
+      "confidence": 0.6293864250183105
+    }
+  },
+  {
+    "text": "???? ??? ??",
+    "intent": "nlu_fallback",
+    "intent_prediction": {
+      "name": "affirm",
+      "confidence": 0.3386836051940918
+    }
+  },
+  {
+    "text": "The connection has returned to normal",
+    "intent": "issue_resolved",
+    "intent_prediction": {
+      "name": "wifi_issue",
+      "confidence": 0.278812438249588
+    }
+  },
+  {
+    "text": "The classroom display is functioning again",
+    "intent": "issue_resolved",
+    "intent_prediction": {
+      "name": "lms_issue",
+      "confidence": 0.6019122004508972
+    }
+  },
+  {
+    "text": "I prefer not to have a ticket recorded",
+    "intent": "decline_ticket",
+    "intent_prediction": {
+      "name": "create_ticket",
+      "confidence": 0.5670878887176514
+    }
+  },
+  {
+    "text": "No support reference is required",
+    "intent": "decline_ticket",
+    "intent_prediction": {
+      "name": "create_ticket",
+      "confidence": 0.9583753943443298
+    }
+  }
+]

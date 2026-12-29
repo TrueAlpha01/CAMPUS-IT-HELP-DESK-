@@ -2,9 +2,9 @@
 
 ## Abstract
 
-This report presents the design and implementation of a context-aware, offline conversational support prototype for Northbridge University, a fictional campus used only for demonstration. The system uses Rasa Open Source, Rasa SDK custom actions, a versioned JSON knowledge base and an accessible HTML/CSS/JavaScript interface. It supports Wi-Fi, learning-platform and classroom audio/video problems, ordered troubleshooting, slot correction, safe fallback and consent-based local ticket creation. The implementation also avoids requests for passwords or authentication codes and does not claim to contact real staff.
+This report documents an offline helpdesk prototype built with Rasa Open Source, SDK actions, a local JSON knowledge base and a web interface. It supports Wi-Fi, LMS and classroom AV issues through troubleshooting steps, context correction, fallback and consent-based simulated tickets. Northbridge University and its support data are fictional; the prototype neither contacts real IT staff nor asks for passwords or authentication codes.
 
-An evaluation used 449 training examples, 63 held-out classifiable NLU utterances and 3 separate fallback cases, 22 dialogue stories and 23 action tests. The current held-out NLU run reported 90.48% intent accuracy and 90.69% intent macro F1; the dialogue run completed 22/22 conversations and 69/69 actions correctly. NLU and dialogue tests revealed that confidence and extraction remain imperfect, particularly for affirmation/denial and entity-rich phrases, so the application uses clarification rather than unsupported inference.
+Evaluation on 29 December 2026 used model `20261229-133006-grim-minute.tar.gz`. The 453 training examples and 64 held-out utterances had zero exact normalized text-and-intent overlaps; three separate out-of-domain strings were not scored. Intent accuracy was 95.31% and macro F1 95.19%; entity macro F1 was 66.67% over 15 spans. All 31 action tests and all 22 dialogue stories (74/74 actions) passed after device, symptom, consent and escalation corrections.
 
 ## 1. Problem and Scope
 
@@ -12,36 +12,44 @@ Campus technology problems can interrupt teaching, study and assessment. Student
 
 The prototype addresses initial troubleshooting only. It is not connected to university authentication, network infrastructure or a real ticket system. Guidance is stored as fictional demonstration content and is labelled with a local source and review date. The project has three complete categories: Wi-Fi, LMS and AV. These boundaries allow the system to acknowledge uncertainty and avoid inventing campus policies.
 
+Password-related input is treated as sensitive. The assistant tells users to navigate independently to their institution's official site and verified reset page, warns not to enter secrets in chat, and offers a consented simulated handover. It cannot verify an approved campus reset procedure, provide a campus URL or change an account. Meeting support covers microphone, camera and audio faults, not joining or controlling a live meeting.
+
 ## 2. Research and Interaction Approaches
 
-Task-oriented dialogue systems combine natural-language understanding, dialogue state and application actions to complete bounded tasks (Jurafsky and Martin, 2025). Rasa separates intent and entity recognition from dialogue policy, allowing a dialogue to be predicted from conversation state and rules to enforce privacy and consent transitions. This is appropriate for troubleshooting, where predictable sequences such as symptom clarification and resolution confirmation must remain controllable.
+Task-oriented dialogue systems combine natural-language understanding, dialogue state and application actions to complete bounded tasks (Jurafsky and Martin, 2025). Rasa separates intent and entity recognition from dialogue policy, allowing a dialogue to be predicted from conversation state and rules to enforce privacy and consent transitions. This is appropriate for troubleshooting, where predictable sequences such as symptom clarification and resolution confirmation must remain controllable. Luger and Sellen (2016) found that users may hold unrealistic expectations of conversational systems and need clear capability boundaries; this prototype therefore describes itself as an academic simulation and avoids autonomous claims about campus services.
 
 Form-led interfaces reduce ambiguity by asking a limited set of required questions. Open-ended question-answering can feel natural but may produce unsupported responses when evidence is missing. For this project, a hybrid model was selected: open-ended text is accepted for intent recognition, while structured slots collect service, device and symptom. Quick replies make common answers easy to select, and free text remains available for corrections.
+
+This choice differs from a pure form in two ways: ordinary text can initiate a journey, and category/device/symptom choices can appear as quick replies during the journey. It differs from free-answer chat by rejecting an unsupported knowledge match and requiring slot confirmation. The comparison makes form-led recovery the control mechanism while retaining natural typed entry. It is evidence-led: a valid source-labelled record is required before ordered steps are shown.
 
 The choice follows conversational design research that identifies feedback, progress and recovery as essential to trust (Bickmore and Cassell, 2001). NLU confidence cannot itself prove factual correctness, so zero-match and multiple-match states require explicit recovery. The system should say "I cannot verify this" rather than generate advice.
 
 Accessibility influenced the interface: buttons use text labels, the input supports keyboard operation, responses are exposed in a live conversation log and category cards provide visible alternative entry points. WCAG 2.2 recommends perceivable, operable and understandable interfaces and visible keyboard focus (W3C, 2023). These principles are addressed through semantic HTML, focus styles, clear status text and user-controlled actions.
 
-Privacy is also a design requirement. The brief prohibits passwords and authentication codes. The action server therefore includes a privacy notice and redaction patterns for password-like phrases and six-digit codes before local storage. GDPR principles such as data minimisation, purpose limitation and access/deletion are reflected through minimal fields and a reset/delete utility, although this local prototype does not establish regulatory compliance (European Commission, 2018).
+Privacy is also a design requirement. The brief prohibits passwords and authentication codes. The action server therefore includes a privacy notice and redaction patterns for password-like phrases and six-digit codes before local storage. It is important to distinguish overconfident privacy presentation from actual compliance: pattern redaction may miss sensitive forms, and local JSON storage does not provide institutional access control or encrypted audit trails. GDPR principles such as data minimisation, purpose limitation and deletion are reflected through minimal fields and a reset utility, although this local prototype does not establish regulatory compliance (European Commission, 2018).
 
 ## 3. Requirements and Acceptance Criteria
 
-The functional requirements include support-request intake, context capture, knowledge-grounded retrieval, stepwise troubleshooting and simulated escalation. The prototype recognises 21 ordinary intents and uses the system-level fallback for low-confidence messages. The original examples exceed 12 per intent. Three entities capture service, device and error category.
+The functional requirements include support-request intake, context capture, knowledge-grounded retrieval, stepwise troubleshooting and simulated escalation. The prototype recognises 21 ordinary intents and uses the system-level fallback for low-confidence messages. Each intent has at least 12 training examples (minimum: 12). Three entities capture service, device and error category.
 
 The minimum and current requirements are measured as follows:
 
 | Area | Acceptance criterion | Evidence |
 |---|---|---|
-| Intents | At least 10 intents with at least 12 examples | 21 intents; 449 examples; 63 classifiable holdout examples plus 3 fallback cases; no exact held-out overlap |
+| Intents | At least 10 intents with at least 12 examples | 21 intents; 453 training examples; 64 classifiable held-out examples plus 3 separately stored fallback strings; 0 exact normalized text-and-intent overlaps |
 | Knowledge | At least 30 records in three categories | 40 active records: 13 Wi-Fi, 15 LMS, 12 AV |
 | Context | Collect and correct service, device and symptom | Text slots, custom actions and correction flows |
 | Steps | Ordered help and confirmation after each step | `kb_steps`, `step_index` and `attempted_steps` |
 | Escalation | Consent, summary and local reference | Review text, Yes/No buttons and CIT- record |
 | Privacy | No passwords or verification codes | Visible notice and ticket redaction |
 | Dialogue | Clarification, restart, fallback and resolution | Rules, stories and action tests |
-| Performance | Median REST response 3 seconds or less | 25-request benchmark; observed median 67.26 ms and p95 88.20 ms |
+| Performance | Median REST response 3 seconds or less | Live 20-request benchmark: median 55.05 ms, p95 60.46 ms |
 
 Reliability is supported by JSON parsing guards, required-record validation, exact symptom matching, modular actions and unit tests. Missing files return an empty list or a clear recovery message rather than a crash. Device selection prevents an exact guide from being replaced by an unrelated generic result.
+
+### 3.1 Learning-Outcome and Assessment Alignment
+
+LO1 is evidenced by the mixed text/button interface, slot capture and clarification. LO2 is addressed through the form-led/open-text comparison, privacy and advice risks, and measured NLU weaknesses. LO3 is evidenced by the prototype, technical rationale and evaluation. The requirements table, flow source, tests and README map to the assessment criteria; they do not prove institutional readiness.
 
 ## 4. Architecture
 
@@ -59,19 +67,25 @@ The knowledge matcher derives a category from the service, text or intent. It no
 
 Slots preserve `service`, `device`, `error_type`, `original_issue`, knowledge-base steps, progress and ticket state. Custom capture action resets stale context when a new issue begins. The correction action updates only relevant values, avoiding an unnecessary restart.
 
+![Figure 1. System architecture of the Campus IT Helpdesk Assistant](docs/system_architecture.svg)
+
+*Figure 1. System architecture. Source: Author's own implementation (2026).*
+
 ## 5. Interface and Conversation Design
 
-The frontend is a two-column information and chat layout on larger screens and collapses for smaller screens. It includes category cards, a typed input, Send and Restart controls, bot/user message styles and quick-reply buttons. A current-issue panel displays service, device, symptom, guide, progress and escalation status.
+The responsive frontend has category cards, typed input, Send and Restart controls, quick replies and a current-issue panel for service, device, guide, progress and escalation status. The assistant presents one source-labelled troubleshooting step at a time and confirms whether the issue is resolved.
 
-The chat presents one troubleshooting step at a time. The next-step action shows a title, progress count and source, then asks for completion feedback. Resolution is confirmed with explicit Yes/No choices. This prevents a long instruction list from overwhelming the user and makes progress observable.
+Wi-Fi, LMS and AV paths capture device and symptom, retrieve only a suitable local guide, support corrections and clarify ambiguous requests. An unresolved journey shows a reviewable summary and requires explicit consent before a simulated local record is written.
 
-Three complete journeys were implemented:
+![Figure 2. Conversation flow including clarification and consent branches](docs/conversation_flow.svg)
 
-- **Wi-Fi:** the assistant captures the device and may clarify a connection, internet, disconnection or authentication symptom. It retrieves a device-specific guide.
-- **LMS:** the assistant captures a login, loading, login-loop or assignment symptom. A phone or laptop can be selected and a context-specific article retrieved.
-- **AV:** the assistant offers microphone, camera, audio or projector options and can remain unresolved. A reviewable summary is then shown before the local ticket action.
+*Figure 2. Conversation flow. Source: Author's own implementation (2026).*
 
-At least one mid-conversation correction is supported. A user may change "Windows laptop" to "Mac", and a subsequent search uses the corrected slot. Ambiguous LMS requests receive category-specific choices rather than an invented guide.
+The editable Mermaid source is `docs/conversation_flow.mmd`.
+
+![Figure 3. Genuine screenshot of the running assistant's LMS intake](docs/screenshots/chatbot-interface.png)
+
+*Figure 3. Live browser exchange showing the privacy reminder and device choices. No ticket-consent response was sent.*
 
 ## 6. Implementation and Safety
 
@@ -79,78 +93,114 @@ The knowledge base stores an ID, title, category, device, error type, keywords, 
 
 The retrieval action is deliberately conservative. It will return no article when the category, device or symptom cannot be matched reliably. It may ask for a symptom, identify that a guide is not suitable for the selected device, or request further detail. It never claims that a procedure is institutionally verified unless the source field confirms it is a local demonstration source.
 
-Ticket creation has two valid consent paths: an explicit create-ticket request or an affirmative response to the consent prompt. Any other request is rejected without file changes. The ticket summary contains issue category, selected device, symptom, guide, attempted steps and outcome. Sensitive text is redacted and the status is `"Simulated - not sent to IT staff"`.
+Direct create-ticket or human-support requests first display a reviewable summary and set consent pending; they do not write a record immediately. Only an affirmative response to that prompt creates the record. Any other request is rejected without file changes. The ticket summary contains issue category, selected device, symptom, guide, attempted steps and outcome. Sensitive text is redacted and the status is `"Simulated - not sent to IT staff"`.
 
-Availability and file failures have visible fallbacks. The frontend reports connection errors. The action server handles malformed JSON and unwritable ticket storage. Invalid slot values are converted to safe defaults rather than used to create a ticket.
+The tracked `data/support_tickets.example.json` is an empty seed. If the ignored runtime file is absent, the action starts from an empty list and creates it only on an explicitly consented write.
+
+For sensitive-help requests the action stores only the generic issue label “Account-access or password-reset assistance requested,” never the user's raw wording. The response gives a safe route to the institution's verified self-service page but explicitly cannot verify campus-specific instructions. File and connection failures have recovery messages; malformed or unavailable records do not become fabricated advice.
 
 ## 7. Testing Strategy
 
-Action tests cover knowledge-base loading, missing and malformed files, article matching, no-match clarification (including the LMS-specific options), step progression, consent, redaction, reset behaviour, ticket creation and typo-tolerant category/general-intent recovery. The final unit run passed 23/23 tests. `rasa data validate`, Python compilation and the frontend JavaScript syntax check also completed successfully. Core and NLU tests are separate, preventing a unit test from masking a dialogue or classification defect.
+The 31 action tests cover knowledge loading, matching, correction, clarification, steps, consent, redaction, reset, ticket creation and fallback recovery; all passed. `rasa data validate` found no story-structure conflicts. Current NLU and Core reports are in `results/nlu-current-20261229-1330/` and `results/core-current-20261229-1330/`.
 
-The held-out NLU set contains 63 classifiable examples with no exact overlap with training data and covers 21 trainable intents. Three additional gibberish or out-of-domain cases are kept separately because FallbackClassifier is confidence-based rather than a supervised intent. Rasa test NLU generated intent and entity reports and confusion matrices. The latest model run produced intent accuracy 0.904762, macro precision 0.929365, macro recall 0.904762 and macro F1 0.906916.
+### Model Evaluation Performance
 
-Entity evaluation covered 15 manually labelled spans and reported an overall span accuracy of 95.69%, but macro F1 was only 62.30%. Class-level F1 was 26.67% for `error_type`, 72.73% for `device` and 87.50% for `service`; the low `error_type` precision (18.18%) is the clearest weakness. These small per-class supports limit generalisation. The results support keeping user confirmation and clarification in the retrieval path rather than trusting a predicted entity as fact.
+| Measure | Result |
+|---|---:|
+| Intent accuracy | 95.3125% (61/64) |
+| Intent macro precision | 95.6349% |
+| Intent macro recall | 95.2381% |
+| Intent macro F1 | 95.1927% |
+| Entity accuracy | 95.7672% |
+| Entity macro precision | 51.2821% |
+| Entity macro recall | 100.0000% |
+| Entity macro F1 | 66.6667% |
+| Dialogue story accuracy | 22/22 (100.0000%) |
+| Dialogue action accuracy | 74/74 (100.0000%) |
 
-Dialogue testing used 22 stories. The latest Rasa core run reported 22/22 correct conversations and 69/69 correct actions, with no story warnings. A repeatable live REST audit also passed 16/16 cases: six standard resolutions, generic AV intake, Wi-Fi and LMS ambiguity, correction, interruption, unresolved AV consent, ticket decline, security-sensitive input, restart and unknown-symptom fallback. This evidence is stored in `results/current-rest-e2e.json` and should be reproduced on the recorded hardware and model version for a final demonstration.
+Source: latest NLU and Core evaluation reports, 29 December 2026.
 
-The complete REST audit should cover Wi-Fi, LMS, AV, clarification, correction, interruption, resolution, consent, decline, security fallback and restart. The current latency benchmark recorded 25 successful requests with median 67.26 ms and p95 88.20 ms, below the 3-second target on this local run. It does not guarantee production performance or document the full hardware yet.
+![Figure 4. Intent classification confusion matrix](results/nlu-current-20261229-1330/intent_confusion_matrix.png)
+
+*Figure 4. Held-out intent predictions. Source: Author's own Rasa evaluation (29 December 2026).*
+
+![Figure 5. Entity recognition confusion matrix](results/nlu-current-20261229-1330/DIETClassifier_confusion_matrix.png)
+
+*Figure 5. Entity recognition errors. Source: Author's own Rasa evaluation (29 December 2026).*
+
+![Figure 6. Dialogue story confusion matrix](results/core-current-20261229-1330/story_confusion_matrix.png)
+
+*Figure 6. Dialogue actions on the supplied story set. Source: Author's own Rasa evaluation (29 December 2026).*
+
+The training YAML has 453 examples across 21 intents (minimum 12 per intent). The held-out set has 64 labeled examples: three per intent except `wifi_issue` (four). Exact normalized text-and-intent overlap is zero. Three strings in `tests/nlu_fallback_cases.json` are separate out-of-domain examples, not part of the supervised score.
+
+On the held-out NLU test, the saved model produced accuracy 95.3125% (61/64), macro precision 95.6349%, recall 95.2381% and F1 95.1927%. Two semantic pairs, greet/goodbye and deny/affirm, account for small held-out confusions, while one request-human utterance was confused with ticket creation. With only three or four examples per intent, these are small-set results, not estimates of general-population accuracy.
+
+For 15 annotated entity spans, entity accuracy was 95.7672%, macro precision 51.2821%, recall 100.0000% and F1 66.6667%. F1 was 50.00% for `error_type` (4 spans), 70.00% for `service` (7) and 80.00% for `device` (4). The small supports make these labels unsuitable as evidence for factual certainty; the system continues asking for missing context and confirmation.
+
+The NLU evaluation used the saved model rather than retraining during the test command. Accuracy is the share of correct predictions; macro scores weight each intent equally, regardless of its support. Because each intent has only three or four held-out examples, one changed prediction can substantially alter a class score. The three out-of-domain examples are stored separately and were not submitted to this supervised evaluation, so this report makes no numerical claim about fallback accuracy. Results are reproducible from the named model and the included test YAML, but a broader, independently collected test set is needed before drawing general conclusions.
+
+The latest model passed 22/22 Rasa Core stories and predicted 74/74 actions (100% on this story set). This measures story prediction on the supplied stories, not recruited-user task success.
+
+| Live output | Saved value |
+|---|---:|
+| REST cases passed | 17/17 (0 failed) |
+| Successful latency requests | 20/20 |
+| Mean response latency | 55.66 ms |
+| Median response latency | 55.05 ms |
+| 95th-percentile latency | 60.46 ms |
+| Minimum / maximum latency | 51.65 / 63.15 ms |
+
+The REST audit and latency benchmark used model `20261229-133006-grim-minute.tar.gz`; these are local, repeatable measurements, not production guarantees.
 
 ### 7.1 NLU Quality and Retrieval Traceability
 
-Intent metrics are useful, but task completion is the more important outcome for this application. A message can have a high-confidence intent and still be under-specified for retrieval. The prototype therefore treats an intent as a starting state, not as proof that the exact article is known. Each search uses service, device, symptom and original text, and it rejects a zero-match or conflicting candidate set.
-
-Entity extraction should be reviewed with real examples rather than only aggregate scores. The project stores entity values only as short slot labels. Because service and device terms overlap with ordinary nouns, a user may say "I use campus Wi-Fi on my Mac" in a way that the classifier assigns only part of the useful context. The application therefore asks for missing values and allows correction.
-
-Macro averaging is appropriate because it gives each intent equal weight, but a single aggregate can conceal failures in rare intents. The confusion matrix and intent-error file should be inspected during revision. Future work should add negative examples for ambiguous words such as "platform," "camera," "network" and "work," plus different sentence orders and mobile-device terms.
-
-Entity F1 should be analysed at the span level. A device label is only useful if both the value and boundaries are stable. For example, "Windows laptop" should remain a complete device value rather than being split into an operating-system fragment and an unrelated word. Lookup or regex patterns may supplement DIET for small, closed vocabularies, but they should not bypass slot confirmation.
+The 64-example set is too small to establish broad intent performance; its errors involve semantically close intents. Macro averages can conceal rare-case failures. Entity F1 is weak, especially for `error_type`, so retain confirmation and correction rather than treating extracted slots as facts.
 
 The result is a controlled classification architecture rather than an end-to-end generative system. It is possible to explain which record was selected and why. This traceability is valuable for an academic helpdesk and supports both maintainability and the prohibition on unsupported advice.
 
 ## 8. Expert Heuristic Review
 
-Recruitment was not feasible in the available implementation cycle, so the project includes a documented three-persona expert heuristic desk review in `evaluation/heuristic_review_template.md`. It is not a volunteer-user study and must not be reported as one. The personas are: (1) a new student with Wi-Fi on Windows, (2) a returning student using a phone for LMS access and (3) a lecturer using classroom AV equipment. The recorded review identified sensitive ticket-field leakage and informed the full-field redaction revision, along with category-specific clarification and visible escalation status.
-
-The review should record navigation, turn count, trust, clarity, accessibility and any revision. One design revision already evidenced in the interface is the separation of category-specific clarification menus. This prevents an LMS question from receiving Wi-Fi-only choices and directly addresses an ambiguous-request failure.
-
-To keep evidence honest, each persona review should include the date, model version, scenario, observations and resulting change. No real credentials or personal identifiers should be collected.
+No volunteers were recruited. A 29 December REST retest used `20261229-133006-grim-minute.tar.gz` with Wi-Fi, LMS and AV personas. It tested heuristic navigation, context retention and safe recovery, but it is not usability evidence from users. A consented participant protocol, participant information sheet, task script and anonymised results template are included in `evaluation/`. They require participant recruitment, consent, task observation and reported completion/error data before a volunteer study can be claimed.
 
 ## 9. Deployment and Reproducibility
 
-The project is designed for Python 3.10 with Rasa 3.6.21 and Rasa SDK 3.6.2. Installation, Rasa training, action/API/frontend startup and tests are documented in the README. The local endpoints are port 5055 for actions, 5005 for REST and 8000 for the frontend.
+The evaluated model is `models/20261229-133006-grim-minute.tar.gz` (SHA-256 `73985197abf51755803d4e01533c47909e95853a3bf6e2d1d2c61d40b8013abd`), included in the ZIP. A reproducibility training log is in `results/training-evidence-20261229/`; it is not the evaluated archive. The project uses Python 3.10, Rasa 3.6.21 and Rasa SDK 3.6.2; services use ports 5055, 5005 and 8000.
 
-The recommended startup sequence is:
+Evaluation host: Ubuntu 22.04.5 LTS under WSL2, kernel `6.18.58.1-microsoft-standard-WSL2`, x86_64; AMD Ryzen 5 5500U with Radeon Graphics (6 cores / 12 threads) and 7.4 GiB guest-visible memory. Python 3.10.12.
+
+Start each command in its own terminal:
 
 ```bash
-source rasa-env/bin/activate
-python -m pip install -r requirements.txt
-rasa train
-rasa run actions --port 5055
-rasa run --enable-api --cors '*' --port 5005
+source rasa-env/bin/activate && rasa train
+source rasa-env/bin/activate && rasa run actions --port 5055
+source rasa-env/bin/activate && rasa run --enable-api --cors '*' --port 5005
 python -m http.server 8000 --directory frontend
 ```
 
-The project should be demonstrated from localhost. CORS is intentionally permissive for local use and must be restricted for deployment. The local record reset utility requires confirmation and can preserve a dated backup.
+The project should be demonstrated from localhost. CORS is permissive for local use and must be restricted for deployment. The reset utility requires confirmation and creates a dated backup.
 
 ## 10. Critical Discussion
 
 The strongest aspect of the implementation is separation of factual support content from conversational logic. This makes the source traceable and prevents every answer from becoming an uncontrolled language-model response. Rule-based consent and fallback are also safer than relying on one probabilistic policy to decide whether to store personal information.
 
-Limitations remain. Intent accuracy is below a production target, and entity errors can reduce retrieval quality. Some articles contain future demonstration dates relative to the current local environment and must not be interpreted as actual university evidence. The knowledge base is static, so it cannot report live outages or authentication status.
+Limitations remain: the held-out score uses 64 examples and entity macro F1 is 66.67%. The scripted persona review also found that device information in free text was not used to skip device confirmation. Knowledge-base review dates are metadata, not proof of official guidance, and static content cannot report outages or authentication status.
 
-Usability was not established through recruited testing, and the observed latency is local-only. The interface can be improved with visible step cards, stronger contrast in edge states and an explicit correction confirmation. The action server is a prototype; it has no authentication, encryption-at-rest or audit trail suitable for institutional deployment.
+Usability was not established through recruited testing, and latency is local-only. The action server has no authentication, encryption-at-rest or audit trail suitable for institutional deployment.
 
-Privacy controls are useful but incomplete. Redaction is pattern-based and may miss sensitive forms. Chat tracker state is transient in this demonstration, but a real system would require retention controls, access control and deletion policies. GDPR is a useful design lens, not proof of compliance.
+Redaction is pattern-based and may miss sensitive forms. A real service would need authenticated access, protected transport and storage, retention limits, access logging, deletion procedures and verified handover. GDPR is a design lens, not proof of compliance.
 
 ## 11. Conclusions
 
-The project demonstrates a working Rasa conversational assistant that meets the core functional and technical scope. It has 40 source-labelled records, three service categories, context retention, ordered steps, correction, safe fallback and consent-based local escalation. Unit tests, core stories and a held-out NLU set provide repeatable evidence, while the local frontend makes the behavior observable.
+The project is a Rasa prototype with **453 NLU training examples across 21 intents** and a separate **40-record knowledge base** (13 Wi-Fi, 15 LMS, 12 AV). It implements context retention, ordered steps, correction, fallback and consent-based simulated escalation. All 31 action tests, 22 dialogue stories and 17 live REST cases pass, but the small held-out set prevents a claim of flawless performance.
 
 The implementation should not be presented as a real IT service or evidence of institutional policy. Its principal contribution is a traceable, controlled design: users receive local guidance, ambiguous cases ask for clarification and unresolved issues require explicit consent. Future work should improve entity extraction, conduct genuine volunteer or documented persona evaluations, secure the action endpoint and integrate only with approved university systems.
 
 ## References
 
 Bickmore, T. and Cassell, J. (2001) 'Relational agents: a model and implementation of building user trust', *Proceedings of the SIGCHI Conference on Human Factors in Computing Systems*, pp. 396-403.
+
+Luger, E. and Sellen, A. (2016) '“Like having a really bad PA”: the gulf between user expectation and experience of conversational agents', *Proceedings of the 2016 CHI Conference on Human Factors in Computing Systems*, pp. 5286–5297. doi: 10.1145/2858036.2858288.
 
 European Commission (2018) *What is GDPR, the EU's new data protection law?* Brussels: European Commission.
 

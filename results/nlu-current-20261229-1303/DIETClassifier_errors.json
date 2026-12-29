@@ -1,0 +1,199 @@
+[
+  {
+    "text": "Wireless internet keeps disconnecting",
+    "entities": [
+      {
+        "start": 0,
+        "end": 17,
+        "value": "Wireless internet",
+        "entity": "service"
+      }
+    ],
+    "predicted_entities": [
+      {
+        "entity": "service",
+        "start": 0,
+        "end": 17,
+        "confidence_entity": 0.6510514616966248,
+        "value": "Wireless internet",
+        "extractor": "DIETClassifier"
+      },
+      {
+        "entity": "error_type",
+        "start": 24,
+        "end": 37,
+        "confidence_entity": 0.970231294631958,
+        "value": "disconnecting",
+        "extractor": "DIETClassifier",
+        "processors": [
+          "EntitySynonymMapper"
+        ]
+      }
+    ]
+  },
+  {
+    "text": "My university network has no connection",
+    "entities": [],
+    "predicted_entities": [
+      {
+        "entity": "service",
+        "start": 3,
+        "end": 21,
+        "confidence_entity": 0.9937829375267029,
+        "value": "university network",
+        "extractor": "DIETClassifier",
+        "processors": [
+          "EntitySynonymMapper"
+        ]
+      },
+      {
+        "entity": "service",
+        "start": 26,
+        "end": 39,
+        "confidence_entity": 0.66,
+        "value": "no connection",
+        "extractor": "DIETClassifier"
+      }
+    ]
+  },
+  {
+    "text": "My wireless connection appears to be broken",
+    "entities": [],
+    "predicted_entities": [
+      {
+        "entity": "service",
+        "start": 3,
+        "end": 22,
+        "confidence_entity": 0.5800929069519043,
+        "value": "wireless connection",
+        "extractor": "DIETClassifier",
+        "processors": [
+          "EntitySynonymMapper"
+        ]
+      }
+    ]
+  },
+  {
+    "text": "The online course portal will not load",
+    "entities": [
+      {
+        "start": 4,
+        "end": 24,
+        "value": "online course portal",
+        "entity": "service"
+      }
+    ],
+    "predicted_entities": [
+      {
+        "entity": "service",
+        "start": 4,
+        "end": 24,
+        "confidence_entity": 0.8446645140647888,
+        "value": "online course portal",
+        "extractor": "DIETClassifier"
+      },
+      {
+        "entity": "error_type",
+        "start": 25,
+        "end": 38,
+        "confidence_entity": 0.670253574848175,
+        "value": "will not load",
+        "extractor": "DIETClassifier",
+        "processors": [
+          "EntitySynonymMapper"
+        ]
+      }
+    ]
+  },
+  {
+    "text": "My lecture audio output has disappeared",
+    "entities": [],
+    "predicted_entities": [
+      {
+        "entity": "error_type",
+        "start": 11,
+        "end": 23,
+        "confidence_entity": 0.9798136353492737,
+        "value": "audio output",
+        "extractor": "DIETClassifier"
+      },
+      {
+        "entity": "error_type",
+        "start": 28,
+        "end": 39,
+        "confidence_entity": 0.44776615500450134,
+        "value": "disappeared",
+        "extractor": "DIETClassifier"
+      }
+    ]
+  },
+  {
+    "text": "The classroom projector shows no picture",
+    "entities": [
+      {
+        "start": 30,
+        "end": 40,
+        "value": "no picture",
+        "entity": "error_type"
+      }
+    ],
+    "predicted_entities": [
+      {
+        "entity": "device",
+        "start": 4,
+        "end": 23,
+        "confidence_entity": 0.6065521836280823,
+        "value": "classroom projector",
+        "extractor": "DIETClassifier"
+      },
+      {
+        "entity": "error_type",
+        "start": 30,
+        "end": 32,
+        "confidence_entity": 0.9962840676307678,
+        "value": "no",
+        "extractor": "DIETClassifier"
+      },
+      {
+        "entity": "device",
+        "start": 33,
+        "end": 40,
+        "confidence_entity": 0.7364372611045837,
+        "value": "picture",
+        "extractor": "DIETClassifier"
+      }
+    ]
+  },
+  {
+    "text": "My webcam is not detected in a meeting",
+    "entities": [
+      {
+        "start": 13,
+        "end": 25,
+        "value": "not detected",
+        "entity": "error_type"
+      }
+    ],
+    "predicted_entities": [
+      {
+        "entity": "device",
+        "start": 3,
+        "end": 9,
+        "confidence_entity": 0.9824602603912354,
+        "value": "webcam",
+        "extractor": "DIETClassifier",
+        "processors": [
+          "EntitySynonymMapper"
+        ]
+      },
+      {
+        "entity": "error_type",
+        "start": 13,
+        "end": 16,
+        "confidence_entity": 0.9991536140441895,
+        "value": "not",
+        "extractor": "DIETClassifier"
+      }
+    ]
+  }
+]

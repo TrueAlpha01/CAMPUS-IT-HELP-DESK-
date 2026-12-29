@@ -1,0 +1,160 @@
+
+version: "3.1"
+
+intents:
+  - greet
+  - goodbye
+  - help
+  - affirm
+  - deny
+  - wifi_issue
+  - lms_issue
+  - av_issue
+  - provide_feedback
+  - request_human
+  - request_sensitive_help
+  - clarify
+  - correct_information
+  - inform
+  - restart
+  - out_of_scope
+  - nlu_fallback
+  - step_completed
+  - issue_resolved
+  - issue_not_resolved
+  - create_ticket
+  - decline_ticket
+
+entities:
+  - service
+  - device
+  - error_type
+
+slots:
+  service:
+    type: text
+    influence_conversation: true
+    mappings:
+      - type: from_entity
+        entity: service
+
+  device:
+    type: text
+    influence_conversation: true
+    mappings:
+      - type: from_entity
+        entity: device
+
+  error_type:
+    type: text
+    influence_conversation: true
+    mappings:
+      - type: from_entity
+        entity: error_type
+
+  original_issue:
+    type: text
+    influence_conversation: false
+    mappings:
+      - type: custom
+
+  kb_steps:
+    type: any
+    influence_conversation: false
+    mappings:
+      - type: custom
+
+  step_index:
+    type: float
+    initial_value: 0
+    influence_conversation: false
+    mappings:
+      - type: custom
+
+  attempted_steps:
+    type: any
+    initial_value: []
+    influence_conversation: false
+    mappings:
+      - type: custom
+
+  kb_source:
+    type: text
+    influence_conversation: false
+    mappings:
+      - type: custom
+
+  kb_title:
+    type: text
+    influence_conversation: false
+    mappings:
+      - type: custom
+
+  kb_found:
+    type: bool
+    initial_value: false
+    influence_conversation: false
+    mappings:
+      - type: custom
+
+  ticket_reference:
+    type: text
+    influence_conversation: false
+    mappings:
+      - type: custom
+
+responses:
+  utter_greet:
+    - text: "Hello! I'm your Campus IT Helpdesk Assistant. What IT issue can I help you with?"
+
+  utter_help:
+    - text: "I can help with campus Wi-Fi, learning-platform access, and meeting audio or video problems. You can also request a simulated support handover."
+
+  utter_ask_service:
+    - text: "Which campus IT service are you having trouble with: Wi-Fi, learning platform, or audio/video?"
+
+  utter_ask_device:
+    - text: "Which device are you using: Windows laptop, Mac, Android phone, or iPhone?"
+
+  utter_ask_error_type:
+    - text: "What error or symptom are you experiencing? Please describe what happens."
+
+  utter_goodbye:
+    - text: "Goodbye! If you need further IT assistance, you can return to this helpdesk."
+
+  utter_ask_resolution:
+    - text: "Did these troubleshooting steps resolve your issue?"
+
+  utter_clarify:
+    - text: "I need a little more information to help accurately. Could you describe the problem?"
+
+  utter_out_of_scope:
+    - text: "I can only assist with the campus IT services covered by this prototype."
+
+  utter_fallback:
+    - text: "I'm not confident I understood that. Could you rephrase your IT issue?"
+
+  utter_privacy_notice:
+    - text: "Please do not share passwords, authentication codes, or sensitive personal information."
+
+  utter_restart:
+    - text: "Let's start again. What campus IT issue would you like help with?"
+
+  utter_sensitive_help:
+    - text: "For your security, please do not share passwords, authentication codes, or private account details. I can help with general account-access troubleshooting."
+
+  utter_human_handover:
+    - text: "I can prepare a simulated support handover summary. This prototype does not contact real IT staff."
+
+  utter_feedback:
+    - text: "Thank you for your feedback. It will help improve this helpdesk prototype."
+
+actions:
+  - action_search_knowledge_base
+  - action_run_next_step
+  - action_create_support_ticket
+  - action_reset_conversation
+
+session_config:
+  session_expiration_time: 60
+  carry_over_slots_to_new_session: true

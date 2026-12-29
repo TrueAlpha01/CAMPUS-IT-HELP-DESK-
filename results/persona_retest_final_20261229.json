@@ -1,0 +1,49 @@
+{
+  "date": "2026-12-29",
+  "model": "20261229-133006-grim-minute.tar.gz",
+  "method": "Live REST heuristic retest using three synthetic personas. User-interface keyboard traversal was not automated.",
+  "personas": [
+    {
+      "persona": "Wi-Fi",
+      "navigation": "Issue -> privacy notice -> device -> symptom -> guide -> four steps -> resolution",
+      "instruction_clarity": "Clear privacy notice, explicit device/symptom choices and one step at a time",
+      "trust_features": "Fictional-source label, privacy reminder, progress and explicit resolution",
+      "keyboard_accessibility": "Not tested",
+      "context_retention": "Windows laptop and Wi-Fi guide were retained through four steps",
+      "error_recovery": "Unsupported symptom produced a safe no-match message and requested clarification/support",
+      "turns": 8,
+      "outcome": "Pass: guide reached and issue resolved",
+      "observations": "A valid quick-reply symptom payload is required; typed symptom labels do not populate the structured symptom slot.",
+      "revision": "No runtime change. Keep quick-reply symptom payloads and improve free-text symptom extraction or add stronger guidance.",
+      "retest": "Required after a free-text symptom extraction change"
+    },
+    {
+      "persona": "LMS",
+      "navigation": "Issue -> privacy notice -> Android phone -> guide -> four steps -> unresolved -> consent review -> decline",
+      "instruction_clarity": "Clear source-labelled solution card and step-by-step completion controls",
+      "trust_features": "Privacy reminder, reviewable summary, explicit consent and no-record confirmation",
+      "keyboard_accessibility": "Not tested",
+      "context_retention": "Android phone and LMS guide remained selected through all four steps",
+      "error_recovery": "Unsupported symptom produced a safe no-match message without fabricated instructions",
+      "turns": 8,
+      "outcome": "Pass: all steps shown; unresolved journey declined consent and created no ticket",
+      "observations": "The LMS path was complete and the consent boundary was clear.",
+      "revision": "No runtime change.",
+      "retest": "Retest after any consent or ticket-storage change"
+    },
+    {
+      "persona": "AV",
+      "navigation": "Issue -> privacy notice -> device -> symptom -> guide -> four steps -> resolution",
+      "instruction_clarity": "Clear AV symptom choices and source-labelled projector guide",
+      "trust_features": "Privacy reminder, demonstration source and explicit resolution",
+      "keyboard_accessibility": "Not tested",
+      "context_retention": "Windows laptop and projector guide were retained through four steps",
+      "error_recovery": "Unsupported symptom produced a safe no-match message and requested clarification/support",
+      "turns": 8,
+      "outcome": "Pass: projector guide reached and issue resolved",
+      "observations": "The valid structured symptom payload was necessary to retrieve the guide.",
+      "revision": "No runtime change. Improve free-text symptom extraction or make structured selection guidance more prominent.",
+      "retest": "Required after a free-text symptom extraction change"
+    }
+  ]
+}

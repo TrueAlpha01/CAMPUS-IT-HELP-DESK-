@@ -1,0 +1,120 @@
+version: "3.1"
+
+stories:
+
+- story: Test 1 - Greeting and help
+  steps:
+  - user: "Hello"
+    intent: greet
+  - action: utter_greet
+  - user: "What can you help me with?"
+    intent: help
+  - action: utter_help
+
+- story: Test 2 - Wi-Fi troubleshooting
+  steps:
+  - user: "My campus Wi-Fi is not working"
+    intent: wifi_issue
+  - action: utter_privacy_notice
+  - action: utter_ask_device
+  - user: "I am using a Windows laptop"
+    intent: inform
+  - action: action_search_knowledge_base
+  - action: action_run_next_step
+  - action: utter_ask_resolution
+
+- story: Test 3 - LMS troubleshooting
+  steps:
+  - user: "I cannot access the learning platform"
+    intent: lms_issue
+  - action: utter_privacy_notice
+  - action: utter_ask_device
+  - user: "I am using a MacBook"
+    intent: inform
+  - action: action_search_knowledge_base
+  - action: action_run_next_step
+  - action: utter_ask_resolution
+
+- story: Test 4 - Audio video troubleshooting
+  steps:
+  - user: "My meeting microphone is not working"
+    intent: av_issue
+  - action: utter_privacy_notice
+  - action: utter_ask_device
+  - user: "I am using a Windows laptop"
+    intent: inform
+  - action: action_search_knowledge_base
+  - action: action_run_next_step
+  - action: utter_ask_resolution
+
+- story: Test 5 - Resolved issue
+  steps:
+  - user: "My Wi-Fi is not connecting"
+    intent: wifi_issue
+  - action: utter_privacy_notice
+  - action: utter_ask_device
+  - user: "I am using a Windows laptop"
+    intent: inform
+  - action: action_search_knowledge_base
+  - action: action_run_next_step
+  - action: utter_ask_resolution
+  - user: "Yes, it is working now"
+    intent: affirm
+  - action: utter_feedback
+
+- story: Test 6 - Unresolved issue
+  steps:
+  - user: "My campus Wi-Fi is not working"
+    intent: wifi_issue
+  - action: utter_privacy_notice
+  - action: utter_ask_device
+  - user: "I am using a Windows laptop"
+    intent: inform
+  - action: action_search_knowledge_base
+  - action: action_run_next_step
+  - action: utter_ask_resolution
+  - user: "No, it is still not working"
+    intent: deny
+  - action: utter_human_handover
+  - action: action_create_support_ticket
+
+- story: Test 7 - Incomplete issue clarification
+  steps:
+  - user: "I am having an IT problem"
+    intent: clarify
+  - action: utter_ask_error_type
+
+- story: Test 8 - User corrects information
+  steps:
+  - user: "I want to correct my device information"
+    intent: correct_information
+  - action: utter_clarify
+  - user: "I am using a MacBook"
+    intent: inform
+  - action: action_search_knowledge_base
+  - action: action_run_next_step
+
+- story: Test 9 - User requests human support
+  steps:
+  - user: "I want to speak to IT support"
+    intent: request_human
+  - action: utter_human_handover
+  - action: action_create_support_ticket
+
+- story: Test 10 - Sensitive information protection
+  steps:
+  - user: "I need help with my password"
+    intent: request_sensitive_help
+  - action: utter_sensitive_help
+
+- story: Test 11 - Out of scope request
+  steps:
+  - user: "Can you help me book a flight?"
+    intent: out_of_scope
+  - action: utter_out_of_scope
+
+- story: Test 12 - Unclear message fallback
+  steps:
+  - user: "asdfgh random message"
+    intent: nlu_fallback
+  - action: utter_fallback

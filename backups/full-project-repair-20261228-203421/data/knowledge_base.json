@@ -1,0 +1,728 @@
+[
+    {
+        "id": "WIFI001",
+        "title": "Windows laptop cannot connect to campus Wi-Fi",
+        "category": "wifi",
+        "device": "Windows laptop",
+        "error_type": "connection failure",
+        "keywords": [
+            "wifi",
+            "wireless",
+            "internet"
+        ],
+        "steps": [
+            "Check that Wi-Fi is enabled in Windows Settings.",
+            "Select the campus Wi-Fi network from the available networks.",
+            "If the network is already saved, forget it and reconnect using your authorised campus credentials.",
+            "Restart the laptop and try connecting again."
+        ],
+        "source": "Northbridge University IT Helpdesk - Wi-Fi Guide",
+        "last_reviewed": "2026-11-23",
+        "status": "active"
+    },
+    {
+        "id": "WIFI002",
+        "title": "Mac cannot connect to campus Wi-Fi",
+        "category": "wifi",
+        "device": "Mac",
+        "error_type": "connection failure",
+        "keywords": [
+            "wifi",
+            "wireless",
+            "mac",
+            "internet"
+        ],
+        "steps": [
+            "Open System Settings and select Wi-Fi.",
+            "Check that Wi-Fi is switched on.",
+            "Select the campus network and reconnect using your authorised credentials.",
+            "Restart the Mac if the connection still fails."
+        ],
+        "source": "Northbridge University IT Helpdesk - Wi-Fi Guide",
+        "last_reviewed": "2026-11-23",
+        "status": "active"
+    },
+    {
+        "id": "WIFI003",
+        "title": "Android phone cannot connect to campus Wi-Fi",
+        "category": "wifi",
+        "device": "Android phone",
+        "error_type": "connection failure",
+        "keywords": [
+            "wifi",
+            "android",
+            "wireless"
+        ],
+        "steps": [
+            "Open Settings and select Network and Internet or Connections.",
+            "Make sure Wi-Fi is enabled.",
+            "Select the campus network and enter your authorised credentials.",
+            "Toggle Wi-Fi off and on, then reconnect."
+        ],
+        "source": "Northbridge University IT Helpdesk - Mobile Wi-Fi Guide",
+        "last_reviewed": "2026-11-23",
+        "status": "active"
+    },
+    {
+        "id": "WIFI004",
+        "title": "iPhone cannot connect to campus Wi-Fi",
+        "category": "wifi",
+        "device": "iPhone",
+        "error_type": "connection failure",
+        "keywords": [
+            "wifi",
+            "iphone",
+            "ios",
+            "wireless"
+        ],
+        "steps": [
+            "Open Settings and select Wi-Fi.",
+            "Make sure Wi-Fi is enabled.",
+            "Select the campus network and enter your authorised credentials.",
+            "If necessary, forget the network and reconnect."
+        ],
+        "source": "Northbridge University IT Helpdesk - Mobile Wi-Fi Guide",
+        "last_reviewed": "2026-11-23",
+        "status": "active"
+    },
+    {
+        "id": "WIFI005",
+        "title": "Windows laptop connected but no internet",
+        "category": "wifi",
+        "device": "Windows laptop",
+        "error_type": "no internet",
+        "keywords": [
+            "wifi",
+            "internet",
+            "connected",
+            "offline"
+        ],
+        "steps": [
+            "Check whether other websites or services are also unavailable.",
+            "Disconnect from the campus Wi-Fi and reconnect.",
+            "Restart the browser and check the connection again.",
+            "Use the Windows network troubleshooter if the issue continues."
+        ],
+        "source": "Northbridge University IT Helpdesk - Connectivity Guide",
+        "last_reviewed": "2026-11-23",
+        "status": "active"
+    },
+    {
+        "id": "WIFI006",
+        "title": "Mac connected but no internet",
+        "category": "wifi",
+        "device": "Mac",
+        "error_type": "no internet",
+        "keywords": [
+            "wifi",
+            "internet",
+            "offline",
+            "mac"
+        ],
+        "steps": [
+            "Check whether the campus network shows as connected.",
+            "Disconnect and reconnect to the campus Wi-Fi.",
+            "Restart the browser and test another website.",
+            "Restart the Mac if internet access remains unavailable."
+        ],
+        "source": "Northbridge University IT Helpdesk - Connectivity Guide",
+        "last_reviewed": "2026-11-23",
+        "status": "active"
+    },
+    {
+        "id": "WIFI007",
+        "title": "Android phone repeatedly disconnects from Wi-Fi",
+        "category": "wifi",
+        "device": "Android phone",
+        "error_type": "frequent disconnection",
+        "keywords": [
+            "wifi",
+            "disconnect",
+            "android",
+            "unstable"
+        ],
+        "steps": [
+            "Check whether the phone is within campus Wi-Fi coverage.",
+            "Turn Wi-Fi off and back on.",
+            "Forget the campus network and reconnect.",
+            "Restart the phone and test the connection."
+        ],
+        "source": "Northbridge University IT Helpdesk - Mobile Wi-Fi Guide",
+        "last_reviewed": "2026-11-23",
+        "status": "active"
+    },
+    {
+        "id": "WIFI008",
+        "title": "iPhone repeatedly disconnects from Wi-Fi",
+        "category": "wifi",
+        "device": "iPhone",
+        "error_type": "frequent disconnection",
+        "keywords": [
+            "wifi",
+            "disconnect",
+            "iphone",
+            "unstable"
+        ],
+        "steps": [
+            "Check the Wi-Fi signal strength.",
+            "Toggle Wi-Fi off and on in Settings.",
+            "Forget the campus network and reconnect.",
+            "Restart the iPhone and check again."
+        ],
+        "source": "Northbridge University IT Helpdesk - Mobile Wi-Fi Guide",
+        "last_reviewed": "2026-11-23",
+        "status": "active"
+    },
+    {
+        "id": "WIFI009",
+        "title": "Windows laptop reports incorrect Wi-Fi password",
+        "category": "wifi",
+        "device": "Windows laptop",
+        "error_type": "authentication failure",
+        "keywords": [
+            "wifi",
+            "password",
+            "authentication",
+            "login"
+        ],
+        "steps": [
+            "Check that the correct campus network has been selected.",
+            "Verify that the authorised account credentials are being entered correctly.",
+            "Forget the saved network and reconnect.",
+            "Contact the campus IT helpdesk if authentication continues to fail. Never share your password in this chat."
+        ],
+        "source": "Northbridge University IT Helpdesk - Authentication Guide",
+        "last_reviewed": "2026-11-23",
+        "status": "active"
+    },
+    {
+        "id": "WIFI010",
+        "title": "Mac reports Wi-Fi authentication failure",
+        "category": "wifi",
+        "device": "Mac",
+        "error_type": "authentication failure",
+        "keywords": [
+            "wifi",
+            "authentication",
+            "login",
+            "mac"
+        ],
+        "steps": [
+            "Confirm that you selected the correct campus Wi-Fi network.",
+            "Check your authorised account credentials without sharing them.",
+            "Remove the saved campus network and reconnect.",
+            "Contact IT support if the authentication error remains."
+        ],
+        "source": "Northbridge University IT Helpdesk - Authentication Guide",
+        "last_reviewed": "2026-11-23",
+        "status": "active"
+    },
+    {
+        "id": "LMS001",
+        "title": "Windows laptop cannot access the learning platform",
+        "category": "lms",
+        "device": "Windows laptop",
+        "error_type": "access failure",
+        "keywords": [
+            "lms",
+            "learning platform",
+            "portal",
+            "access",
+            "login"
+        ],
+        "steps": [
+            "Check that the laptop has an active internet connection.",
+            "Open the official university learning-platform address.",
+            "Try signing in again using your authorised university account.",
+            "If access still fails, try a private browser window."
+        ],
+        "source": "Northbridge University IT Helpdesk - LMS Access Guide",
+        "last_reviewed": "2026-11-23",
+        "status": "active"
+    },
+    {
+        "id": "LMS002",
+        "title": "Mac cannot access the learning platform",
+        "category": "lms",
+        "device": "Mac",
+        "error_type": "access failure",
+        "keywords": [
+            "lms",
+            "learning platform",
+            "portal",
+            "mac"
+        ],
+        "steps": [
+            "Check the Mac internet connection.",
+            "Open the official university learning-platform address.",
+            "Try signing in with your authorised university account.",
+            "Try another supported browser if the problem continues."
+        ],
+        "source": "Northbridge University IT Helpdesk - LMS Access Guide",
+        "last_reviewed": "2026-11-23",
+        "status": "active"
+    },
+    {
+        "id": "LMS003",
+        "title": "Android phone cannot load course materials",
+        "category": "lms",
+        "device": "Android phone",
+        "error_type": "page loading failure",
+        "keywords": [
+            "lms",
+            "course",
+            "materials",
+            "android",
+            "loading"
+        ],
+        "steps": [
+            "Check that the phone has a stable internet connection.",
+            "Refresh the learning-platform page.",
+            "Update the browser or university learning application.",
+            "Try opening the course material in another supported browser."
+        ],
+        "source": "Northbridge University IT Helpdesk - Course Access Guide",
+        "last_reviewed": "2026-11-23",
+        "status": "active"
+    },
+    {
+        "id": "LMS004",
+        "title": "iPhone cannot load course materials",
+        "category": "lms",
+        "device": "iPhone",
+        "error_type": "page loading failure",
+        "keywords": [
+            "lms",
+            "course",
+            "materials",
+            "iphone",
+            "loading"
+        ],
+        "steps": [
+            "Check the iPhone internet connection.",
+            "Refresh the course page.",
+            "Update the browser or learning application.",
+            "Try accessing the material using another supported browser."
+        ],
+        "source": "Northbridge University IT Helpdesk - Course Access Guide",
+        "last_reviewed": "2026-11-23",
+        "status": "active"
+    },
+    {
+        "id": "LMS005",
+        "title": "Windows laptop displays a learning-platform login loop",
+        "category": "lms",
+        "device": "Windows laptop",
+        "error_type": "login loop",
+        "keywords": [
+            "lms",
+            "login",
+            "loop",
+            "session",
+            "windows"
+        ],
+        "steps": [
+            "Close all learning-platform browser tabs.",
+            "Open a new private browser window.",
+            "Visit the official learning-platform address and sign in again.",
+            "If the issue continues, clear the browser cache and cookies for the university site."
+        ],
+        "source": "Northbridge University IT Helpdesk - Login Troubleshooting Guide",
+        "last_reviewed": "2026-11-23",
+        "status": "active"
+    },
+    {
+        "id": "LMS006",
+        "title": "Mac displays a learning-platform login loop",
+        "category": "lms",
+        "device": "Mac",
+        "error_type": "login loop",
+        "keywords": [
+            "lms",
+            "login",
+            "loop",
+            "session",
+            "mac"
+        ],
+        "steps": [
+            "Close the learning-platform tabs.",
+            "Open a private browsing window.",
+            "Sign in again through the official university portal.",
+            "Clear the university site's browser data if the issue persists."
+        ],
+        "source": "Northbridge University IT Helpdesk - Login Troubleshooting Guide",
+        "last_reviewed": "2026-11-23",
+        "status": "active"
+    },
+    {
+        "id": "LMS007",
+        "title": "Windows laptop cannot upload an assignment",
+        "category": "lms",
+        "device": "Windows laptop",
+        "error_type": "upload failure",
+        "keywords": [
+            "lms",
+            "assignment",
+            "upload",
+            "submission",
+            "file"
+        ],
+        "steps": [
+            "Check the assignment deadline and submission availability.",
+            "Confirm that the file type and size meet the displayed requirements.",
+            "Rename the file using a simple filename and try uploading again.",
+            "Wait for the submission confirmation before closing the page."
+        ],
+        "source": "Northbridge University IT Helpdesk - Assignment Submission Guide",
+        "last_reviewed": "2026-11-23",
+        "status": "active"
+    },
+    {
+        "id": "LMS008",
+        "title": "Mac cannot upload an assignment",
+        "category": "lms",
+        "device": "Mac",
+        "error_type": "upload failure",
+        "keywords": [
+            "lms",
+            "assignment",
+            "upload",
+            "submission",
+            "mac"
+        ],
+        "steps": [
+            "Check that the assignment submission link is still available.",
+            "Confirm the file format and size requirements.",
+            "Try uploading the file from a supported browser.",
+            "Check for a submission receipt or confirmation message."
+        ],
+        "source": "Northbridge University IT Helpdesk - Assignment Submission Guide",
+        "last_reviewed": "2026-11-23",
+        "status": "active"
+    },
+    {
+        "id": "LMS009",
+        "title": "Android phone displays a blank learning-platform page",
+        "category": "lms",
+        "device": "Android phone",
+        "error_type": "blank page",
+        "keywords": [
+            "lms",
+            "blank",
+            "page",
+            "android",
+            "browser"
+        ],
+        "steps": [
+            "Refresh the page and check the internet connection.",
+            "Close and reopen the browser.",
+            "Update the browser to its latest supported version.",
+            "Try accessing the platform using another supported browser."
+        ],
+        "source": "Northbridge University IT Helpdesk - Mobile LMS Guide",
+        "last_reviewed": "2026-11-23",
+        "status": "active"
+    },
+    {
+        "id": "LMS010",
+        "title": "iPhone displays a blank learning-platform page",
+        "category": "lms",
+        "device": "iPhone",
+        "error_type": "blank page",
+        "keywords": [
+            "lms",
+            "blank",
+            "page",
+            "iphone",
+            "browser"
+        ],
+        "steps": [
+            "Refresh the page and check the internet connection.",
+            "Close and reopen the browser.",
+            "Check for available browser or application updates.",
+            "Try opening the platform in another supported browser."
+        ],
+        "source": "Northbridge University IT Helpdesk - Mobile LMS Guide",
+        "last_reviewed": "2026-11-23",
+        "status": "active"
+    },
+    {
+        "id": "AV001",
+        "title": "Windows laptop microphone not working in meetings",
+        "category": "av",
+        "device": "Windows laptop",
+        "error_type": "microphone failure",
+        "keywords": [
+            "audio",
+            "microphone",
+            "meeting",
+            "windows",
+            "sound"
+        ],
+        "steps": [
+            "Check that the microphone is not physically muted.",
+            "Open Windows Settings and check the selected input device.",
+            "Check that microphone access is enabled for the meeting application.",
+            "Leave and rejoin the meeting to test the microphone."
+        ],
+        "source": "Northbridge University IT Helpdesk - Meeting Audio Guide",
+        "last_reviewed": "2026-11-23",
+        "status": "active"
+    },
+    {
+        "id": "AV002",
+        "title": "Mac microphone not working in meetings",
+        "category": "av",
+        "device": "Mac",
+        "error_type": "microphone failure",
+        "keywords": [
+            "audio",
+            "microphone",
+            "meeting",
+            "mac"
+        ],
+        "steps": [
+            "Check that the microphone is not muted.",
+            "Open System Settings and review microphone permissions.",
+            "Select the correct microphone in the meeting application.",
+            "Restart the meeting application and test again."
+        ],
+        "source": "Northbridge University IT Helpdesk - Meeting Audio Guide",
+        "last_reviewed": "2026-11-23",
+        "status": "active"
+    },
+    {
+        "id": "AV003",
+        "title": "Windows laptop camera not detected",
+        "category": "av",
+        "device": "Windows laptop",
+        "error_type": "camera not detected",
+        "keywords": [
+            "camera",
+            "webcam",
+            "video",
+            "windows",
+            "meeting"
+        ],
+        "steps": [
+            "Check that the camera is not covered or disabled by a physical switch.",
+            "Open Windows Settings and review camera privacy permissions.",
+            "Check that the correct camera is selected in the meeting application.",
+            "Close other applications that may be using the camera."
+        ],
+        "source": "Northbridge University IT Helpdesk - Video Guide",
+        "last_reviewed": "2026-11-23",
+        "status": "active"
+    },
+    {
+        "id": "AV004",
+        "title": "Mac camera not detected",
+        "category": "av",
+        "device": "Mac",
+        "error_type": "camera not detected",
+        "keywords": [
+            "camera",
+            "webcam",
+            "video",
+            "mac",
+            "meeting"
+        ],
+        "steps": [
+            "Check that the camera is not physically covered.",
+            "Open System Settings and review camera permissions.",
+            "Confirm that the correct camera is selected in the meeting application.",
+            "Quit other applications that might be using the camera."
+        ],
+        "source": "Northbridge University IT Helpdesk - Video Guide",
+        "last_reviewed": "2026-11-23",
+        "status": "active"
+    },
+    {
+        "id": "AV005",
+        "title": "Windows laptop has no meeting audio",
+        "category": "av",
+        "device": "Windows laptop",
+        "error_type": "no audio",
+        "keywords": [
+            "audio",
+            "sound",
+            "speaker",
+            "meeting",
+            "windows"
+        ],
+        "steps": [
+            "Check the system volume and confirm that mute is disabled.",
+            "Open Windows sound settings and select the correct output device.",
+            "Check the speaker selection inside the meeting application.",
+            "Leave and rejoin the meeting to test the audio."
+        ],
+        "source": "Northbridge University IT Helpdesk - Meeting Audio Guide",
+        "last_reviewed": "2026-11-23",
+        "status": "active"
+    },
+    {
+        "id": "AV006",
+        "title": "Mac has no meeting audio",
+        "category": "av",
+        "device": "Mac",
+        "error_type": "no audio",
+        "keywords": [
+            "audio",
+            "sound",
+            "speaker",
+            "meeting",
+            "mac"
+        ],
+        "steps": [
+            "Check the Mac volume and mute settings.",
+            "Open System Settings and select the correct sound output.",
+            "Check the speaker selection in the meeting application.",
+            "Restart the meeting application and test again."
+        ],
+        "source": "Northbridge University IT Helpdesk - Meeting Audio Guide",
+        "last_reviewed": "2026-11-23",
+        "status": "active"
+    },
+    {
+        "id": "AV007",
+        "title": "Android phone meeting microphone problem",
+        "category": "av",
+        "device": "Android phone",
+        "error_type": "microphone failure",
+        "keywords": [
+            "audio",
+            "microphone",
+            "android",
+            "meeting"
+        ],
+        "steps": [
+            "Check that the meeting microphone is not muted.",
+            "Open Android application settings and review microphone permission.",
+            "Select the correct microphone option if the application provides one.",
+            "Close and reopen the meeting application."
+        ],
+        "source": "Northbridge University IT Helpdesk - Mobile Meeting Guide",
+        "last_reviewed": "2026-11-23",
+        "status": "active"
+    },
+    {
+        "id": "AV008",
+        "title": "iPhone meeting microphone problem",
+        "category": "av",
+        "device": "iPhone",
+        "error_type": "microphone failure",
+        "keywords": [
+            "audio",
+            "microphone",
+            "iphone",
+            "meeting"
+        ],
+        "steps": [
+            "Check that the meeting microphone is not muted.",
+            "Open iPhone Settings and review the meeting application's microphone permission.",
+            "Disconnect any external audio device and test the built-in microphone.",
+            "Close and reopen the meeting application."
+        ],
+        "source": "Northbridge University IT Helpdesk - Mobile Meeting Guide",
+        "last_reviewed": "2026-11-23",
+        "status": "active"
+    },
+    {
+        "id": "AV009",
+        "title": "Android phone camera not working in meetings",
+        "category": "av",
+        "device": "Android phone",
+        "error_type": "camera not detected",
+        "keywords": [
+            "camera",
+            "video",
+            "android",
+            "meeting"
+        ],
+        "steps": [
+            "Check that the camera is not being used by another application.",
+            "Review camera permission for the meeting application.",
+            "Close and reopen the meeting application.",
+            "Restart the phone if the camera is still unavailable."
+        ],
+        "source": "Northbridge University IT Helpdesk - Mobile Meeting Guide",
+        "last_reviewed": "2026-11-23",
+        "status": "active"
+    },
+    {
+        "id": "AV010",
+        "title": "iPhone camera not working in meetings",
+        "category": "av",
+        "device": "iPhone",
+        "error_type": "camera not detected",
+        "keywords": [
+            "camera",
+            "video",
+            "iphone",
+            "meeting"
+        ],
+        "steps": [
+            "Check that the camera is not being used by another application.",
+            "Review camera permission in iPhone Settings.",
+            "Close and reopen the meeting application.",
+            "Restart the iPhone if the camera remains unavailable."
+        ],
+        "source": "Northbridge University IT Helpdesk - Mobile Meeting Guide",
+        "last_reviewed": "2026-11-23",
+        "status": "active"
+    },
+    {
+        "id": "lms-general-login",
+        "title": "Unable to log in to the university LMS",
+        "category": "lms",
+        "device": "Any",
+        "error_type": "access failure",
+        "keywords": [
+            "lms",
+            "login",
+            "log in",
+            "access",
+            "learning platform",
+            "portal",
+            "sign in"
+        ],
+        "steps": [
+            "Check that your internet connection is working by opening another website.",
+            "Open the official university LMS address in your browser.",
+            "Check that you are using your university account username.",
+            "Try opening the LMS in a private or incognito browser window.",
+            "Clear the browser cache and cookies, then try signing in again.",
+            "If the problem continues, contact the university IT helpdesk. Do not share your password."
+        ],
+        "source": "Northbridge University IT Helpdesk - LMS Guide",
+        "last_reviewed": "2026-12-25",
+        "status": "active"
+    },
+    {
+        "id": "av-projector-display",
+        "title": "Projector not displaying anything",
+        "category": "av",
+        "device": "Any",
+        "error_type": "projector display failure",
+        "keywords": [
+            "projector",
+            "display",
+            "screen",
+            "blank",
+            "hdmi",
+            "presentation",
+            "video"
+        ],
+        "steps": [
+            "Check that the projector is powered on and its power indicator is lit.",
+            "Check that the projector lens cover is removed.",
+            "Confirm that the HDMI or other display cable is securely connected at both ends.",
+            "Use the projector input or source button to select the correct connected input.",
+            "On a Windows laptop, press Windows + P and select Duplicate or Extend.",
+            "If there is still no display, try another approved cable or input and contact the campus AV helpdesk."
+        ],
+        "source": "Northbridge University IT Helpdesk - AV Guide",
+        "last_reviewed": "2026-12-25",
+        "status": "active"
+    }
+]

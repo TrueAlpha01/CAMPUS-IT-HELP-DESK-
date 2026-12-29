@@ -1,0 +1,87 @@
+{
+  "total": 16,
+  "passed": 16,
+  "failed": 0,
+  "cases": [
+    {
+      "case": "wifi_windows",
+      "passed": true,
+      "detail": "guide=Windows laptop cannot connect to campus Wi-Fi; completed=4/4"
+    },
+    {
+      "case": "wifi_iphone",
+      "passed": true,
+      "detail": "guide=iPhone repeatedly disconnects from Wi-Fi; completed=4/4"
+    },
+    {
+      "case": "lms_windows",
+      "passed": true,
+      "detail": "guide=Windows laptop cannot access the learning platform; completed=4/4"
+    },
+    {
+      "case": "lms_iphone",
+      "passed": true,
+      "detail": "guide=iPhone cannot load course materials; completed=4/4"
+    },
+    {
+      "case": "lms_mac",
+      "passed": true,
+      "detail": "guide=Mac cannot upload an assignment; completed=4/4"
+    },
+    {
+      "case": "av_android",
+      "passed": true,
+      "detail": "guide=Android phone meeting microphone problem; completed=4/4"
+    },
+    {
+      "case": "Generic AV intake",
+      "passed": true,
+      "detail": "service=av"
+    },
+    {
+      "case": "Ambiguous Wi-Fi",
+      "passed": true,
+      "detail": "options_present=True"
+    },
+    {
+      "case": "Ambiguous LMS",
+      "passed": true,
+      "detail": "options_present=True"
+    },
+    {
+      "case": "Mid-conversation correction",
+      "passed": true,
+      "detail": "device=Mac"
+    },
+    {
+      "case": "Interruption context reset",
+      "passed": true,
+      "detail": "service=lms, device=None"
+    },
+    {
+      "case": "AV unresolved consented ticket",
+      "passed": true,
+      "detail": "reference=CIT-2197D73B"
+    },
+    {
+      "case": "Ticket decline",
+      "passed": true,
+      "detail": "records 8->8"
+    },
+    {
+      "case": "Security-sensitive safeguard",
+      "passed": true,
+      "detail": "consent_pending=True"
+    },
+    {
+      "case": "Restart reset",
+      "passed": true,
+      "detail": "context cleared"
+    },
+    {
+      "case": "Unknown symptom no-match",
+      "passed": true,
+      "detail": "kb_found=False"
+    }
+  ]
+}

@@ -1,0 +1,38 @@
+version: "3.1"
+stories:
+- story: E2E 10 - Learning platform troubleshooting (/home/sanju/campus-it-helpdesk/tests/test_stories.yml)
+  steps:
+  - intent: lms_issue
+  - action: utter_privacy_notice
+  - action: utter_ask_device  # predicted: action_capture_original_issue
+  - intent: inform
+  - action: action_search_knowledge_base
+  - action: action_run_next_step
+- story: E2E 11 - Audio video troubleshooting (/home/sanju/campus-it-helpdesk/tests/test_stories.yml)
+  steps:
+  - intent: av_issue
+  - action: utter_privacy_notice
+  - action: utter_ask_device  # predicted: action_capture_original_issue
+  - intent: inform
+  - action: action_search_knowledge_base
+  - action: action_run_next_step
+- story: E2E 14 - Issue remains unresolved (/home/sanju/campus-it-helpdesk/tests/test_stories.yml)
+  steps:
+  - action: utter_ask_resolution
+  - intent: issue_not_resolved
+  - action: utter_human_handover  # predicted: action_ask_ticket_consent
+- story: E2E 16 - User declines a ticket (/home/sanju/campus-it-helpdesk/tests/test_stories.yml)
+  steps:
+  - intent: decline_ticket
+  - action: utter_goodbye  # predicted: action_decline_support_ticket
+- story: E2E 09 - Wi-Fi troubleshooting with symptom clarification (/home/sanju/campus-it-helpdesk/tests/test_stories.yml)
+  steps:
+  - intent: wifi_issue
+  - action: utter_privacy_notice
+  - action: utter_ask_device  # predicted: action_capture_original_issue
+  - intent: inform
+  - action: action_search_knowledge_base
+  - action: action_listen  # predicted: action_run_next_step
+  - intent: inform
+  - action: action_search_knowledge_base
+  - action: action_run_next_step

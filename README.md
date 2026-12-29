@@ -8,16 +8,16 @@ A local academic prototype using Rasa Open Source, Rasa SDK custom actions, a lo
 
 ## Current implementation
 
-- NLU training intents: 21; training examples: 449; minimum examples per intent: 12.
-- Held-out NLU examples: 63 classifiable intents plus 3 separate fallback cases; training/test overlap: 0.
+- NLU training intents: 21; training examples: 453; minimum examples per intent: 12.
+- Held-out NLU examples: 64 labeled utterances plus 3 separate out-of-domain strings; exact normalized text-and-intent overlap: 0.
 - Local KB records: 40 — Wi-Fi 13, LMS 15, AV 12.
 - Device/symptom retrieval matrix: 52/52 passed.
-- Action unit tests: 23 passed.
-- Core dialogue stories: 22/22 conversations and 69/69 actions passed.
-- REST end-to-end cases: 16/16 passed in `results/current-rest-e2e.json`.
-- NLU accuracy: 0.9047619047619048; macro precision: 0.9293650793650793; macro recall: 0.9047619047619048; macro F1: 0.9069160997732427.
-- Entity macro F1: 0.6229797979797981 across 15 manually labelled spans.
-- Response latency: median 67.26 ms; p95 88.20 ms over 25 benchmark requests.
+- Action unit tests: 31 passed.
+- Latest Core evaluation (`20261229-133006-grim-minute.tar.gz`): 22/22 conversations correct; 74/74 actions correct.
+- Latest live REST audit: 17/17 cases passed in `results/current-rest-e2e.json`.
+- Current held-out NLU (64 examples): accuracy 95.3125%; macro precision 95.6349%; macro recall 95.2381%; macro F1 95.1927%.
+- Current entity report: macro F1 66.6667% across 15 labeled spans.
+- Live latency benchmark (20 requests): median 55.05 ms; p95 60.46 ms.
 
 ## Architecture and files
 
@@ -25,11 +25,20 @@ A local academic prototype using Rasa Open Source, Rasa SDK custom actions, a lo
 - `domain.yml`, `data/rules.yml`, `data/stories.yml`: intents, slots, responses and dialogue routing.
 - `actions/actions.py`: local retrieval, context handling, ordered troubleshooting, consent summary and local ticket persistence.
 - `data/knowledge_base.json`: versioned local demonstration records with category, device, symptom, steps and source labels.
-- `data/support_tickets.json`: synthetic support records only; no remote ticket submission.
+- `data/support_tickets.example.json`: empty JSON seed for the local ticket file. If `data/support_tickets.json` is absent, the action server starts with an empty list and creates the file only after explicit consent.
+- `data/support_tickets.json`: ignored runtime data; synthetic support records only, with no remote ticket submission.
 - `frontend/`: local browser interface with human-readable quick replies and current-issue/escalation status.
 - `tests/`: custom action tests, held-out NLU examples and dialogue stories.
-- `docs/conversation_flow.mmd`: editable Mermaid conversation-flow source.
-- `evaluation/heuristic_review_template.md`: completed three-persona expert heuristic desk review; this is not a volunteer-user study.
+- `docs/system_architecture.mmd` and `docs/conversation_flow.mmd`: editable Mermaid diagram sources; matching SVG renderings are in `docs/`.
+- `evaluation/heuristic_review_template.md` and `results/persona_review_final_20261229.json`: desk-review method and final-model prompt results, not a volunteer-user study.
+- `evaluation/usability_study_protocol.md`, `evaluation/participant_information_sheet.md` and `evaluation/usability_results_template.csv`: consented volunteer-testing protocol and anonymised results template. No participant data are claimed.
+
+## Final model and evaluation environment
+
+- Final evaluated model: `models/20261229-133006-grim-minute.tar.gz` (33,139,805 bytes; SHA-256 `73985197abf51755803d4e01533c47909e95853a3bf6e2d1d2c61d40b8013abd`). It is included in `campus-it-helpdesk-project.zip`; the running server can also load it directly with `--model`.
+- The latest evaluation results and their plots are in `results/nlu-current-20261229-1330/` and `results/core-current-20261229-1330/`.
+- Evaluation host: Ubuntu 22.04.5 LTS under WSL2, Linux kernel `6.18.58.1-microsoft-standard-WSL2`, x86_64; AMD Ryzen 5 5500U with Radeon Graphics (6 cores / 12 threads), 7.4 GiB guest-visible memory; Python 3.10.12, Rasa 3.6.21 and Rasa SDK 3.6.2.
+- A reproducibility training log is stored at `results/training-evidence-20261229/rasa-train.log`. It is a rerun with the project sources, not the original console log for the evaluated archive.
 
 ## Environment and installation
 
@@ -72,7 +81,7 @@ rasa test nlu --nlu tests/nlu_test.yml
 rasa test core --stories tests/test_stories.yml
 ```
 
-This audit run generated detailed logs and metrics under `results/full-project-audit-20261228-220448`. The live REST evaluation includes service journeys, clarification, correction, interruption, ticket consent/decline, restart, security fallback, unknown-symptom fallback and a 20-request latency sample. Failed cases and warnings are listed in `full_project_audit.md`.
+The 29 Dec held-out NLU and dialogue reports are in `results/nlu-current-20261229-1330/` and `results/core-current-20261229-1330/`. Earlier audit snapshots are retained under `results/full-project-audit-*`; their figures are historical and should not be treated as results for the current model.
 
 ## Simulated record privacy and deletion
 
@@ -80,4 +89,4 @@ Ticket creation requires explicit consent and displays a reviewable summary firs
 
 ## Submission evidence status
 
-The report is within the 2,500–3,000-word limit. It uses the current 449-example training set, 63-example held-out NLU set, 3 separate fallback cases, 22-story core test, 20 action tests and 16-case live REST audit. The completed [three-persona heuristic desk review](/home/sanju/campus-it-helpdesk/evaluation/heuristic_review_template.md) is not represented as volunteer-user testing. Final submission still requires the student signature/declaration fields, the BSBI/Canvas template, embedded screenshots and a GitHub repository link.
+The report uses the latest 453-example training set, 64-example held-out NLU set and 31 action tests. It records the 22/22 story result, fresh 17-case REST audit, 20-request latency benchmark, final-model heuristic retest, saved evaluation plots and a genuine screenshot of one live LMS exchange. Volunteer usability testing is provided as a consented protocol/template; no participant evidence is claimed. Final submission still requires real volunteer data if required by the assessment, student declarations, the BSBI/Canvas template, additional scenario screenshots and a GitHub repository link.

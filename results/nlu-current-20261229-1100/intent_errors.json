@@ -1,0 +1,26 @@
+[
+  {
+    "text": "Your interpretation is incorrect",
+    "intent": "deny",
+    "intent_prediction": {
+      "name": "affirm",
+      "confidence": 0.6246967315673828
+    }
+  },
+  {
+    "text": "Please arrange a support handover",
+    "intent": "request_human",
+    "intent_prediction": {
+      "name": "decline_ticket",
+      "confidence": 0.5053332448005676
+    }
+  },
+  {
+    "text": "The same error appears after trying that",
+    "intent": "issue_not_resolved",
+    "intent_prediction": {
+      "name": "deny",
+      "confidence": 0.29379352927207947
+    }
+  }
+]

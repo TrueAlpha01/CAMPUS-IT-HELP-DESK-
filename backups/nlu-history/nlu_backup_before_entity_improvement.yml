@@ -1,0 +1,258 @@
+version: "3.1"
+
+nlu:
+
+- intent: greet
+  examples: |
+    - hello
+    - hi
+    - hey
+    - good morning
+    - good afternoon
+    - good evening
+    - hello there
+    - hi helpdesk
+    - hey assistant
+    - good day
+    - greetings
+    - I need some IT assistance
+
+- intent: goodbye
+  examples: |
+    - goodbye
+    - bye
+    - see you later
+    - that's all for now, goodbye
+    - thank you, goodbye
+    - have a good day, goodbye
+    - I am closing this helpdesk conversation
+    - talk to you later, bye
+    - bye for now
+    - I am leaving the helpdesk now
+    - catch you later, goodbye
+    - I will end this conversation now
+
+- intent: affirm
+  examples: |
+    - yes
+    - correct
+    - that is right
+    - yes please
+    - absolutely
+    - sure
+    - that worked
+    - the issue is fixed
+    - it is working now
+    - yes that solved it
+    - everything is fine now
+    - the problem has been resolved
+
+- intent: deny
+  examples: |
+    - no
+    - no thanks
+    - that is incorrect
+    - not really
+    - that did not work
+    - the issue is still there
+    - it is not fixed
+    - no that did not help
+    - the problem remains
+    - I still have the same issue
+    - unfortunately not
+    - the suggested solution failed
+
+- intent: help
+  examples: |
+    - help
+    - what can you do?
+    - show me the available services
+    - what can you help me with?
+    - explain your features
+    - I need help using this assistant
+    - what problems can you solve?
+    - tell me about this helpdesk
+    - which IT issues are supported?
+    - how does this assistant work?
+    - can you guide me?
+    - show me what support is available
+
+- intent: wifi_issue
+  examples: |
+    - campus [Wi-Fi](service) is [not working](error_type)
+    - I cannot connect to [university Wi-Fi](service)
+    - my [Wi-Fi](service) keeps [disconnecting](error_type)
+    - I have [no internet](error_type) on campus
+    - [eduroam](service) is [not connecting](error_type)
+    - the [wireless network](service) is [unavailable](error_type)
+    - [Wi-Fi](service) says connected but there is [no internet](error_type)
+    - I cannot access the [campus network](service)
+    - my [laptop](device) cannot find the [Wi-Fi](service)
+    - the [campus internet](service) is [very slow](error_type)
+    - my [wireless connection](service) keeps [dropping](error_type)
+    - I cannot access the [university wireless network](service)
+
+- intent: lms_issue
+  examples: |
+    - I cannot log in to the [learning platform](service)
+    - the [learning portal](service) is [not opening](error_type)
+    - my [LMS](service) login keeps [failing](error_type)
+    - the [student portal](service) says [access denied](error_type)
+    - my [learning platform](service) account is [locked](error_type)
+    - the [course page](service) is [not loading](error_type)
+    - I get an [error](error_type) when opening the [LMS](service)
+    - my [online classroom](service) is [unavailable](error_type)
+    - the [learning system](service) keeps [logging me out](error_type)
+    - I cannot access my lecture materials
+    - my online course page is not working
+    - the university learning website will not load
+
+- intent: av_issue
+  examples: |
+    - my [microphone](device) is [not working](error_type)
+    - my [camera](device) is [not detected](error_type)
+    - there is [no sound](error_type) during the lecture
+    - my [speakers](device) are [not producing audio](error_type)
+    - the video meeting camera is [black](error_type)
+    - I [cannot hear](error_type) the lecturer
+    - my [headset](device) is [not connecting](error_type)
+    - the meeting application has [no audio](error_type)
+    - my [webcam](device) is [not working](error_type)
+    - the [projector](device) is [not displaying anything](error_type)
+    - the classroom microphone has stopped working
+    - I cannot hear audio during an online meeting
+
+- intent: inform
+  examples: |
+    - I am using a [Windows laptop](device)
+    - my device is a [MacBook](device)
+    - I have an [Android phone](device)
+    - I am using an [iPhone](device)
+    - it is a [Windows 11 computer](device)
+    - I use [macOS](device)
+    - my operating system is [Windows](device)
+    - the device I am using is [Android](device)
+    - I am on [iOS](device)
+    - the error says [access denied](error_type)
+    - I get an [authentication error](error_type)
+    - it says [connection timed out](error_type)
+
+- intent: clarify
+  examples: |
+    - could you explain that?
+    - what information do you need?
+    - can you clarify your question?
+    - I do not understand what you mean
+    - could you be more specific?
+    - which details should I provide?
+    - can you explain the instructions again?
+    - I am not sure what you are asking
+    - what should I do next?
+    - can you repeat the question?
+    - please explain that in simpler words
+    - I need more information before answering
+
+- intent: correct_information
+  examples: |
+    - I need to revise the device details I shared
+    - I need to correct my previous answer
+    - that information was incorrect
+    - I selected the wrong device
+    - please change my previous response
+    - I made a mistake in my earlier answer
+    - actually I am using a different device
+    - can I update the information I provided?
+    - I want to correct my device details
+    - my previous answer was wrong
+    - let me provide the correct information
+    - I need to amend the device I reported
+
+- intent: provide_feedback
+  examples: |
+    - I would like to leave some feedback
+    - your instructions were helpful
+    - the guidance was confusing
+    - I have a comment about this assistant
+    - I want to share my experience
+    - the troubleshooting steps were useful
+    - your response could be clearer
+    - I am happy with the support
+    - I have a suggestion for improvement
+    - the instructions were difficult to follow
+    - I would like to rate this interaction
+    - here is my feedback
+
+- intent: request_human
+  examples: |
+    - I need to speak to a support person
+    - please connect me with IT support
+    - I want human assistance
+    - can someone help me with this issue?
+    - Could a technician take over this case?
+    - I would like this issue reviewed by support staff
+    - can I contact the helpdesk staff?
+    - I would like to escalate this issue
+    - this problem needs further support
+    - I need someone to review my problem
+    - please prepare a support ticket
+    - please escalate this case to a technician
+
+- intent: restart
+  examples: |
+    - start again
+    - restart this conversation
+    - Could you clear this support conversation?
+    - Please begin a fresh troubleshooting session
+    - I want to start over
+    - reset this session
+    - forget the current troubleshooting steps
+    - can we restart?
+    - start a new support session
+    - go back to the beginning
+    - reset our conversation
+    - could we reset the helpdesk flow?
+
+- intent: out_of_scope
+  examples: |
+    - I need advice about gardening
+    - Find me a restaurant for dinner
+    - Can you suggest a weekend activity?
+    - tell me a joke
+    - what is the latest football score?
+    - help me book a flight
+    - write a poem for me
+    - what is the capital of France?
+    - recommend a movie
+    - can you help me with cooking?
+    - what are today's news headlines?
+    - explain quantum mechanics to me
+
+- intent: nlu_fallback
+  examples: |
+    - asdfghjkl
+    - qwertyuiop
+    - zxcvbnm
+    - blorpt xyz
+    - flibber jabber
+    - 123xyz nonsense
+    - %%^^&&**
+    - ???!!!???
+    - xqzplm
+    - brrt kzzp
+    - @@@ ###
+    - zzzqwert nonsense
+
+- intent: request_sensitive_help
+  examples: |
+    - I need help protecting my university login
+    - I entered a one-time code into an unfamiliar page
+    - Someone may have seen my sign-in details
+    - I forgot my university password
+    - I shared my authentication code by mistake
+    - should I tell you my login details?
+    - I need help with a private account
+    - I entered my password into the wrong place
+    - someone asked me for my verification code
+    - I want to reset my account password
+    - my login credentials may have been exposed
+    - how can I protect my university account?

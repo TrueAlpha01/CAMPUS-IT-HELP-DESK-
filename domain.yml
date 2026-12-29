@@ -151,9 +151,7 @@ responses:
   utter_restart:
   - text: Let's start again. What campus IT issue would you like help with?
   utter_sensitive_help:
-  - text: For your security, please do not share passwords, authentication codes, or private account details. I can help with general account-access troubleshooting. If you still need support, I can prepare a simulated local support summary for your review; no record is created unless you consent, and no real IT staff are notified.
-  utter_human_handover:
-  - text: I can prepare a simulated support handover summary. This prototype does not contact real IT staff.
+  - text: "For a password reset, go directly to your institution's official website or a saved, verified self-service password-reset page and follow its instructions. I cannot verify a campus-specific reset page or reset your account. Do not enter your password or authentication code in this chat. If you suspect account compromise or cannot use self-service, contact IT through a verified university channel. I can prepare a simulated local support summary for your review; no record is created unless you consent, and no real IT staff are notified."
   utter_feedback:
   - text: Thank you for your feedback. It will help improve this helpdesk prototype.
   utter_issue_resolved:

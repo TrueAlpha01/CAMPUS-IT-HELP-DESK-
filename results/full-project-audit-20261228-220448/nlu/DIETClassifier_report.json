@@ -1,0 +1,42 @@
+{
+  "service": {
+    "precision": 0.6363636363636364,
+    "recall": 1.0,
+    "f1-score": 0.7777777777777778,
+    "support": 7,
+    "confused_with": {}
+  },
+  "device": {
+    "precision": 0.5714285714285714,
+    "recall": 1.0,
+    "f1-score": 0.7272727272727273,
+    "support": 4,
+    "confused_with": {}
+  },
+  "error_type": {
+    "precision": 0.25,
+    "recall": 0.75,
+    "f1-score": 0.375,
+    "support": 4,
+    "confused_with": {}
+  },
+  "micro avg": {
+    "precision": 0.4666666666666667,
+    "recall": 0.9333333333333333,
+    "f1-score": 0.6222222222222223,
+    "support": 15
+  },
+  "macro avg": {
+    "precision": 0.48593073593073594,
+    "recall": 0.9166666666666666,
+    "f1-score": 0.6266835016835017,
+    "support": 15
+  },
+  "weighted avg": {
+    "precision": 0.5160173160173159,
+    "recall": 0.9333333333333333,
+    "f1-score": 0.6569023569023569,
+    "support": 15
+  },
+  "accuracy": 0.955026455026455
+}

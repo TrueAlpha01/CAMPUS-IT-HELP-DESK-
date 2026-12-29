@@ -1,0 +1,83 @@
+
+version: "3.1"
+
+stories:
+
+  - story: greet and ask for help
+    steps:
+      - intent: greet
+      - action: utter_greet
+      - intent: help
+      - action: utter_help
+
+  - story: Wi-Fi troubleshooting
+    steps:
+      - intent: wifi_issue
+      - action: utter_privacy_notice
+      - action: action_search_knowledge_base
+
+  - story: LMS troubleshooting
+    steps:
+      - intent: lms_issue
+      - action: utter_privacy_notice
+      - action: action_search_knowledge_base
+
+  - story: Audio and video troubleshooting
+    steps:
+      - intent: av_issue
+      - action: utter_privacy_notice
+      - action: action_search_knowledge_base
+
+  - story: Issue resolved successfully
+    steps:
+      - action: utter_ask_resolution
+      - intent: affirm
+      - action: utter_feedback
+
+  - story: Issue not resolved and create ticket
+    steps:
+      - action: utter_ask_resolution
+      - intent: deny
+      - action: utter_human_handover
+      - action: action_create_support_ticket
+
+  - story: User requests human support
+    steps:
+      - intent: request_human
+      - action: utter_human_handover
+      - action: action_create_support_ticket
+
+  - story: User requests sensitive help
+    steps:
+      - intent: request_sensitive_help
+      - action: utter_sensitive_help
+
+  - story: User corrects information
+    steps:
+      - intent: correct_information
+      - action: utter_clarify
+
+  - story: User provides feedback
+    steps:
+      - intent: provide_feedback
+      - action: utter_feedback
+
+  - story: User asks for clarification
+    steps:
+      - intent: clarify
+      - action: utter_ask_error_type
+
+  - story: Out of scope request
+    steps:
+      - intent: out_of_scope
+      - action: utter_out_of_scope
+
+  - story: Unclear user message
+    steps:
+      - intent: nlu_fallback
+      - action: utter_fallback
+
+  - story: Goodbye
+    steps:
+      - intent: goodbye
+      - action: utter_goodbye

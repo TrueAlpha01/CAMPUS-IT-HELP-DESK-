@@ -1,0 +1,226 @@
+[
+  {
+    "text": "A pleasant day to you",
+    "intent": "greet",
+    "intent_prediction": {
+      "name": "out_of_scope",
+      "confidence": 0.2897753417491913
+    }
+  },
+  {
+    "text": "Until next time",
+    "intent": "goodbye",
+    "intent_prediction": {
+      "name": "clarify",
+      "confidence": 0.9430711269378662
+    }
+  },
+  {
+    "text": "I am signing off now",
+    "intent": "goodbye",
+    "intent_prediction": {
+      "name": "inform",
+      "confidence": 0.2448413074016571
+    }
+  },
+  {
+    "text": "Catch you another time",
+    "intent": "goodbye",
+    "intent_prediction": {
+      "name": "clarify",
+      "confidence": 0.36842265725135803
+    }
+  },
+  {
+    "text": "Yes, that is what I mean",
+    "intent": "affirm",
+    "intent_prediction": {
+      "name": "clarify",
+      "confidence": 0.75523841381073
+    }
+  },
+  {
+    "text": "That answer is accurate",
+    "intent": "affirm",
+    "intent_prediction": {
+      "name": "correct_information",
+      "confidence": 0.805792510509491
+    }
+  },
+  {
+    "text": "No, that is not what I meant",
+    "intent": "deny",
+    "intent_prediction": {
+      "name": "clarify",
+      "confidence": 0.5771329998970032
+    }
+  },
+  {
+    "text": "Your interpretation is incorrect",
+    "intent": "deny",
+    "intent_prediction": {
+      "name": "wifi_issue",
+      "confidence": 0.6281987428665161
+    }
+  },
+  {
+    "text": "I need assistance from the IT team",
+    "intent": "request_human",
+    "intent_prediction": {
+      "name": "greet",
+      "confidence": 0.5612133145332336
+    }
+  },
+  {
+    "text": "Help me order a pizza",
+    "intent": "out_of_scope",
+    "intent_prediction": {
+      "name": "help",
+      "confidence": 0.7041402459144592
+    }
+  },
+  {
+    "text": "asdf qwerty zzzz",
+    "intent": "nlu_fallback",
+    "intent_prediction": {
+      "name": "request_human",
+      "confidence": 0.00022456359874922782
+    }
+  },
+  {
+    "text": "blargh flibber random",
+    "intent": "nlu_fallback",
+    "intent_prediction": {
+      "name": "inform",
+      "confidence": 0.03993270918726921
+    }
+  },
+  {
+    "text": "???? ??? ??",
+    "intent": "nlu_fallback",
+    "intent_prediction": {
+      "name": "affirm",
+      "confidence": 0.00030195637373253703
+    }
+  },
+  {
+    "text": "I have finished following that instruction",
+    "intent": "step_completed",
+    "intent_prediction": {
+      "name": "provide_feedback",
+      "confidence": 0.9708361625671387
+    }
+  },
+  {
+    "text": "The current troubleshooting step is complete",
+    "intent": "step_completed",
+    "intent_prediction": {
+      "name": "restart",
+      "confidence": 0.9965633749961853
+    }
+  },
+  {
+    "text": "I carried out the action you suggested",
+    "intent": "step_completed",
+    "intent_prediction": {
+      "name": "inform",
+      "confidence": 0.3718666732311249
+    }
+  },
+  {
+    "text": "The connection has returned to normal",
+    "intent": "issue_resolved",
+    "intent_prediction": {
+      "name": "av_issue",
+      "confidence": 0.5974392294883728
+    }
+  },
+  {
+    "text": "I can access the course materials successfully now",
+    "intent": "issue_resolved",
+    "intent_prediction": {
+      "name": "lms_issue",
+      "confidence": 0.9837362170219421
+    }
+  },
+  {
+    "text": "The classroom display is functioning again",
+    "intent": "issue_resolved",
+    "intent_prediction": {
+      "name": "av_issue",
+      "confidence": 0.9932625889778137
+    }
+  },
+  {
+    "text": "The same error appears after trying that",
+    "intent": "issue_not_resolved",
+    "intent_prediction": {
+      "name": "av_issue",
+      "confidence": 0.3194318115711212
+    }
+  },
+  {
+    "text": "I still cannot access the university service",
+    "intent": "issue_not_resolved",
+    "intent_prediction": {
+      "name": "deny",
+      "confidence": 0.6435766816139221
+    }
+  },
+  {
+    "text": "The troubleshooting instructions did not resolve anything",
+    "intent": "issue_not_resolved",
+    "intent_prediction": {
+      "name": "restart",
+      "confidence": 0.8538858890533447
+    }
+  },
+  {
+    "text": "Please open a helpdesk case for this problem",
+    "intent": "create_ticket",
+    "intent_prediction": {
+      "name": "request_human",
+      "confidence": 0.9832453727722168
+    }
+  },
+  {
+    "text": "I authorise creation of a local simulated ticket",
+    "intent": "create_ticket",
+    "intent_prediction": {
+      "name": "request_human",
+      "confidence": 0.8868076801300049
+    }
+  },
+  {
+    "text": "Generate a support reference for my unresolved issue",
+    "intent": "create_ticket",
+    "intent_prediction": {
+      "name": "request_human",
+      "confidence": 0.7056558132171631
+    }
+  },
+  {
+    "text": "Please do not open a support case",
+    "intent": "decline_ticket",
+    "intent_prediction": {
+      "name": "request_human",
+      "confidence": 0.9859813451766968
+    }
+  },
+  {
+    "text": "I prefer not to have a ticket recorded",
+    "intent": "decline_ticket",
+    "intent_prediction": {
+      "name": "request_human",
+      "confidence": 0.8593241572380066
+    }
+  },
+  {
+    "text": "No support reference is required",
+    "intent": "decline_ticket",
+    "intent_prediction": {
+      "name": "request_human",
+      "confidence": 0.40597692131996155
+    }
+  }
+]

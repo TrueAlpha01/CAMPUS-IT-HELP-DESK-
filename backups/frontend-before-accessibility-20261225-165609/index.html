@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Campus IT Helpdesk Assistant</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <div class="app-container">
+
+        <header class="header">
+            <div class="brand">
+                <div class="brand-icon">IT</div>
+                <div>
+                    <h1>Campus IT Helpdesk</h1>
+                    <p>Digital Learning Support Assistant</p>
+                </div>
+            </div>
+            <div class="status">
+                <span class="status-dot"></span>
+                Assistant
+            </div>
+        </header>
+
+        <main class="main-content">
+
+            <section class="welcome-section">
+                <h2>How can we help you today?</h2>
+                <p>
+                    Get assistance with campus technology, connectivity
+                    and digital learning services.
+                </p>
+            </section>
+
+            <section class="category-section">
+                <h3>Select an IT support category</h3>
+
+                <div class="category-grid">
+
+                    <button class="category-card" data-message="I have a Wi-Fi connectivity issue">
+                        <span class="category-icon">Wi-Fi</span>
+                        <strong>Wi-Fi & Network</strong>
+                        <small>Internet and campus network problems</small>
+                    </button>
+
+                    <button class="category-card" data-message="I have a learning platform issue">
+                        <span class="category-icon">LMS</span>
+                        <strong>Learning Platform</strong>
+                        <small>Login and online course portal problems</small>
+                    </button>
+
+                    <button class="category-card" data-message="I have an audio or video issue">
+                        <span class="category-icon">AV</span>
+                        <strong>Audio & Video</strong>
+                        <small>Microphone, camera and projector problems</small>
+                    </button>
+
+                </div>
+            </section>
+
+            <section class="chat-section">
+
+                <div class="chat-heading">
+                    <h3>Chat with the Assistant</h3>
+                    <button id="restartButton" class="restart-button">
+                        Restart conversation
+                    </button>
+                </div>
+
+                <div id="chatMessages" class="chat-messages">
+                    <div class="message bot-message">
+                        Hello! I'm your Campus IT Helpdesk Assistant.
+                        What IT issue can I help you with?
+                    </div>
+                </div>
+
+                <div class="input-area">
+                    <input
+                        type="text"
+                        id="messageInput"
+                        placeholder="Describe your IT issue..."
+                        autocomplete="off"
+                    >
+                    <button id="sendButton">Send</button>
+                </div>
+
+                <p id="connectionStatus" class="connection-status">
+                    Connecting to the helpdesk assistant...
+                </p>
+
+            </section>
+
+            <section class="privacy-notice">
+                <strong>Privacy reminder</strong>
+                <p>
+                    Do not share passwords, authentication codes
+                    or sensitive personal information.
+                </p>
+            </section>
+
+        </main>
+
+        <footer class="footer">
+            <p>
+                Campus IT Helpdesk Assistant | Academic Prototype
+            </p>
+            <p>
+                Support handovers are simulated and are not sent to real IT staff.
+            </p>
+        </footer>
+
+    </div>
+
+    <script src="app.js"></script>
+
+</body>
+</html>

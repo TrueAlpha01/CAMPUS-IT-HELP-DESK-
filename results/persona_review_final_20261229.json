@@ -1,0 +1,53 @@
+{
+  "date": "2026-12-29",
+  "model": "20261229-133006-grim-minute.tar.gz",
+  "method": "Three isolated live REST prompts, one per synthetic persona; no ticket-consent response was sent.",
+  "personas": [
+    {
+      "persona": "Windows Wi-Fi student",
+      "prompt": "My Windows laptop cannot connect to campus Wi-Fi.",
+      "observed_replies": [
+        "Please do not share passwords, authentication codes, or sensitive personal information.",
+        "Which device are you using?"
+      ],
+      "device_choices": [
+        "Windows laptop",
+        "Mac",
+        "Android phone",
+        "iPhone"
+      ],
+      "finding": "Privacy reminder and recovery choices were clear; the assistant still required an explicit device selection despite the device being in the prompt."
+    },
+    {
+      "persona": "Phone-based LMS student",
+      "prompt": "I cannot open my course page on my phone.",
+      "observed_replies": [
+        "Please do not share passwords, authentication codes, or sensitive personal information.",
+        "Which device are you using?"
+      ],
+      "device_choices": [
+        "Windows laptop",
+        "Mac",
+        "Android phone",
+        "iPhone"
+      ],
+      "finding": "The privacy reminder and device choices were available; the phone mention was not used to skip device clarification."
+    },
+    {
+      "persona": "Classroom lecturer",
+      "prompt": "The classroom projector is not displaying anything.",
+      "observed_replies": [
+        "Please do not share passwords, authentication codes, or sensitive personal information.",
+        "Which device are you using?"
+      ],
+      "device_choices": [
+        "Windows laptop",
+        "Mac",
+        "Android phone",
+        "iPhone"
+      ],
+      "finding": "The assistant asked for a device before giving guidance; this avoids an unsupported article but adds a clarification turn."
+    }
+  ],
+  "limitations": "Scripted desk review only; not recruited-user evidence, task-completion testing, or satisfaction measurement."
+}
