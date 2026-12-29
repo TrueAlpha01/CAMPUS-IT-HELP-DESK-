@@ -1,0 +1,247 @@
+[
+    {
+        "reference": "CIT-F9C330B5",
+        "created_at": "2026-11-23T15:51:07.125459+00:00",
+        "issue": "Campus IT issue",
+        "service": null,
+        "device": "Not specified",
+        "steps_attempted": [],
+        "outcome": "Unresolved - simulated handover requested",
+        "status": "Simulated - not sent to IT staff"
+    },
+    {
+        "reference": "CIT-FADDA223",
+        "created_at": "2026-11-23T15:51:19.538548+00:00",
+        "issue": "Campus IT issue",
+        "service": null,
+        "device": "Not specified",
+        "steps_attempted": [],
+        "outcome": "Unresolved - simulated handover requested",
+        "status": "Simulated - not sent to IT staff"
+    },
+    {
+        "reference": "CIT-91FE9FF9",
+        "created_at": "2026-12-26T12:00:02.899454+00:00",
+        "issue": "The classroom projector is not displaying anything",
+        "service": null,
+        "device": "Windows laptop",
+        "article": "Projector not displaying anything",
+        "steps_attempted": [
+            "Check that the projector is powered on and its power indicator is lit.",
+            "Check that the projector lens cover is removed.",
+            "Confirm that the HDMI or other display cable is securely connected at both ends.",
+            "Use the projector input or source button to select the correct connected input.",
+            "On a Windows laptop, press Windows + P and select Duplicate or Extend.",
+            "If there is still no display, try another approved cable or input and contact the campus AV helpdesk."
+        ],
+        "outcome": "Unresolved - simulated handover requested",
+        "status": "Simulated - not sent to IT staff"
+    },
+    {
+        "reference": "CIT-D5C1DE3F",
+        "created_at": "2026-12-26T15:28:26.383468+00:00",
+        "consent_obtained": true,
+        "consent_at": "2026-12-26T15:28:26.383468+00:00",
+        "consent_method": "affirmative_response_to_consent_prompt",
+        "issue": "Campus IT issue",
+        "service": null,
+        "device": "Not specified",
+        "article": "",
+        "steps_attempted": [],
+        "outcome": "Unresolved - simulated handover requested",
+        "status": "Simulated - not sent to IT staff"
+    },
+    {
+        "reference": "CIT-FD63107C",
+        "created_at": "2026-12-28T13:18:49.503556+00:00",
+        "consent_obtained": true,
+        "consent_at": "2026-12-28T13:18:49.503556+00:00",
+        "consent_method": "affirmative_response_to_consent_prompt",
+        "issue": "I have a Wi-Fi connectivity issue",
+        "service": "wifi",
+        "device": "Windows laptop",
+        "article": "Windows laptop cannot connect to campus Wi-Fi",
+        "steps_attempted": [
+            "Check that Wi-Fi is enabled in Windows Settings.",
+            "Select the campus Wi-Fi network from the available networks.",
+            "If the network is already saved, forget it and reconnect using your authorised campus credentials.",
+            "Restart the laptop and try connecting again."
+        ],
+        "outcome": "Unresolved - simulated handover requested",
+        "status": "Simulated - not sent to IT staff"
+    },
+    {
+        "reference": "CIT-D207EE24",
+        "created_at": "2026-12-28T17:12:59.409639+00:00",
+        "consent_obtained": true,
+        "consent_at": "2026-12-28T17:12:59.409639+00:00",
+        "consent_method": "affirmative_response_to_consent_prompt",
+        "issue": "I have a Wi-Fi connectivity issue",
+        "service": "wifi",
+        "error_type": "connection failure",
+        "summary": {
+            "issue": "I have a Wi-Fi connectivity issue",
+            "service": "wifi",
+            "device": "Windows laptop",
+            "symptom": "connection failure",
+            "article": "Windows laptop cannot connect to campus Wi-Fi",
+            "steps_attempted": [
+                "Check that Wi-Fi is enabled in Windows Settings.",
+                "Select the campus Wi-Fi network from the available networks.",
+                "If the network is already saved, forget it and reconnect using your authorised campus credentials.",
+                "Restart the laptop and try connecting again."
+            ],
+            "outcome": "Unresolved - simulated handover requested"
+        },
+        "device": "Windows laptop",
+        "article": "Windows laptop cannot connect to campus Wi-Fi",
+        "steps_attempted": [
+            "Check that Wi-Fi is enabled in Windows Settings.",
+            "Select the campus Wi-Fi network from the available networks.",
+            "If the network is already saved, forget it and reconnect using your authorised campus credentials.",
+            "Restart the laptop and try connecting again."
+        ],
+        "outcome": "Unresolved - simulated handover requested",
+        "status": "Simulated - not sent to IT staff"
+    },
+    {
+        "reference": "CIT-7639E336",
+        "created_at": "2026-12-28T17:35:04.070509+00:00",
+        "consent_obtained": true,
+        "consent_at": "2026-12-28T17:35:04.070509+00:00",
+        "consent_method": "affirmative_response_to_consent_prompt",
+        "issue": "/lms_issue",
+        "service": "lms",
+        "error_type": "access failure",
+        "summary": {
+            "issue": "/lms_issue",
+            "service": "lms",
+            "device": "Android phone",
+            "symptom": "access failure",
+            "article": "Unable to log in to the university LMS",
+            "steps_attempted": [
+                "Check that your internet connection is working by opening another website.",
+                "Open the official university LMS address in your browser.",
+                "Check that you are using your university account username.",
+                "Try opening the LMS in a private or incognito browser window.",
+                "Clear the browser cache and cookies, then try signing in again.",
+                "If the problem continues, contact the university IT helpdesk. Do not share your [REDACTED]"
+            ],
+            "outcome": "Unresolved - simulated handover requested"
+        },
+        "device": "Android phone",
+        "article": "Unable to log in to the university LMS",
+        "steps_attempted": [
+            "Check that your internet connection is working by opening another website.",
+            "Open the official university LMS address in your browser.",
+            "Check that you are using your university account username.",
+            "Try opening the LMS in a private or incognito browser window.",
+            "Clear the browser cache and cookies, then try signing in again.",
+            "If the problem continues, contact the university IT helpdesk. Do not share your [REDACTED]"
+        ],
+        "outcome": "Unresolved - simulated handover requested",
+        "status": "Simulated - not sent to IT staff"
+    },
+    {
+        "reference": "CIT-FF4CE629",
+        "created_at": "2026-12-28T17:35:43.750617+00:00",
+        "consent_obtained": true,
+        "consent_at": "2026-12-28T17:35:43.750617+00:00",
+        "consent_method": "affirmative_response_to_consent_prompt",
+        "issue": "/av_issue",
+        "service": "av",
+        "error_type": "camera not detected",
+        "summary": {
+            "issue": "/av_issue",
+            "service": "av",
+            "device": "Android phone",
+            "symptom": "camera not detected",
+            "article": "Android phone camera not working in meetings",
+            "steps_attempted": [
+                "Check that the camera is not being used by another application.",
+                "Review camera permission for the meeting application.",
+                "Close and reopen the meeting application.",
+                "Restart the phone if the camera is still unavailable."
+            ],
+            "outcome": "Unresolved - simulated handover requested"
+        },
+        "device": "Android phone",
+        "article": "Android phone camera not working in meetings",
+        "steps_attempted": [
+            "Check that the camera is not being used by another application.",
+            "Review camera permission for the meeting application.",
+            "Close and reopen the meeting application.",
+            "Restart the phone if the camera is still unavailable."
+        ],
+        "outcome": "Unresolved - simulated handover requested",
+        "status": "Simulated - not sent to IT staff"
+    },
+    {
+        "reference": "CIT-445E05E9",
+        "created_at": "2026-12-29T04:19:01.989306+00:00",
+        "consent_obtained": true,
+        "consent_at": "2026-12-29T04:19:01.989306+00:00",
+        "consent_method": "affirmative_response_to_consent_prompt",
+        "issue": "I have a Wi-Fi connectivity issue",
+        "service": "wifi",
+        "error_type": "authentication failure",
+        "summary": {
+            "issue": "I have a Wi-Fi connectivity issue",
+            "service": "wifi",
+            "device": "Windows laptop",
+            "symptom": "authentication failure",
+            "article": "Windows laptop reports incorrect Wi-Fi password",
+            "steps_attempted": [
+                "Check that the correct campus network has been selected.",
+                "Verify that the authorised account credentials are being entered correctly.",
+                "Forget the saved network and reconnect.",
+                "Contact the campus IT helpdesk if authentication continues to fail. Never share your [REDACTED] this chat."
+            ],
+            "outcome": "Unresolved - simulated handover requested"
+        },
+        "device": "Windows laptop",
+        "article": "Windows laptop reports incorrect Wi-Fi password",
+        "steps_attempted": [
+            "Check that the correct campus network has been selected.",
+            "Verify that the authorised account credentials are being entered correctly.",
+            "Forget the saved network and reconnect.",
+            "Contact the campus IT helpdesk if authentication continues to fail. Never share your [REDACTED] this chat."
+        ],
+        "outcome": "Unresolved - simulated handover requested",
+        "status": "Simulated - not sent to IT staff"
+    },
+    {
+        "reference": "CIT-C82FEC33",
+        "created_at": "2026-12-29T04:19:39.094918+00:00",
+        "consent_obtained": true,
+        "consent_at": "2026-12-29T04:19:39.094918+00:00",
+        "consent_method": "affirmative_response_to_consent_prompt",
+        "issue": "I have a Wi-Fi connectivity issue",
+        "service": "wifi",
+        "error_type": "connection failure",
+        "summary": {
+            "issue": "I have a Wi-Fi connectivity issue",
+            "service": "wifi",
+            "device": "Windows laptop",
+            "symptom": "connection failure",
+            "article": "Windows laptop cannot connect to campus Wi-Fi",
+            "steps_attempted": [
+                "Check that Wi-Fi is enabled in Windows Settings.",
+                "Select the campus Wi-Fi network from the available networks.",
+                "If the network is already saved, forget it and reconnect using your authorised campus credentials.",
+                "Restart the laptop and try connecting again."
+            ],
+            "outcome": "Unresolved - simulated handover requested"
+        },
+        "device": "Windows laptop",
+        "article": "Windows laptop cannot connect to campus Wi-Fi",
+        "steps_attempted": [
+            "Check that Wi-Fi is enabled in Windows Settings.",
+            "Select the campus Wi-Fi network from the available networks.",
+            "If the network is already saved, forget it and reconnect using your authorised campus credentials.",
+            "Restart the laptop and try connecting again."
+        ],
+        "outcome": "Unresolved - simulated handover requested",
+        "status": "Simulated - not sent to IT staff"
+    }
+]

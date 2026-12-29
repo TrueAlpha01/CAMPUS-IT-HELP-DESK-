@@ -1,0 +1,23 @@
+nohup: ignoring input
+/home/sanju/campus-it-helpdesk/rasa-env/lib/python3.10/site-packages/rasa/core/tracker_store.py:1044: MovedIn20Warning: Deprecated API features detected! These feature(s) are not compatible with SQLAlchemy 2.0. To prevent incompatible upgrades prior to updating applications, ensure requirements files are pinned to "sqlalchemy<2.0". Set environment variable SQLALCHEMY_WARN_20=1 to show all deprecation warnings.  Set environment variable SQLALCHEMY_SILENCE_UBER_WARNING=1 to silence this message. (Background on SQLAlchemy 2.0 at: https://sqlalche.me/e/b8d9)
+  Base: DeclarativeMeta = declarative_base()
+/home/sanju/campus-it-helpdesk/rasa-env/lib/python3.10/site-packages/rasa/shared/utils/validation.py:134: DeprecationWarning: pkg_resources is deprecated as an API. See https://setuptools.pypa.io/en/latest/pkg_resources.html
+  import pkg_resources
+/home/sanju/campus-it-helpdesk/rasa-env/lib/python3.10/site-packages/pkg_resources/__init__.py:3117: DeprecationWarning: Deprecated call to `pkg_resources.declare_namespace('mpl_toolkits')`.
+Implementing implicit namespace packages (as specified in PEP 420) is preferred to `pkg_resources.declare_namespace`. See https://setuptools.pypa.io/en/latest/references/keywords.html#keyword-namespace-packages
+  declare_namespace(pkg)
+/home/sanju/campus-it-helpdesk/rasa-env/lib/python3.10/site-packages/pkg_resources/__init__.py:3117: DeprecationWarning: Deprecated call to `pkg_resources.declare_namespace('ruamel')`.
+Implementing implicit namespace packages (as specified in PEP 420) is preferred to `pkg_resources.declare_namespace`. See https://setuptools.pypa.io/en/latest/references/keywords.html#keyword-namespace-packages
+  declare_namespace(pkg)
+/home/sanju/campus-it-helpdesk/rasa-env/lib/python3.10/site-packages/sanic_cors/extension.py:39: DeprecationWarning: distutils Version classes are deprecated. Use packaging.version instead.
+  SANIC_VERSION = LooseVersion(sanic_version)
+2026-12-28 13:21:22 INFO     rasa_sdk.endpoint  - Starting action endpoint server...
+2026-12-28 13:21:22 INFO     rasa_sdk.executor  - Registered function for 'action_capture_original_issue'.
+2026-12-28 13:21:22 INFO     rasa_sdk.executor  - Registered function for 'action_search_knowledge_base'.
+2026-12-28 13:21:22 INFO     rasa_sdk.executor  - Registered function for 'action_run_next_step'.
+2026-12-28 13:21:22 INFO     rasa_sdk.executor  - Registered function for 'action_ask_ticket_consent'.
+2026-12-28 13:21:22 INFO     rasa_sdk.executor  - Registered function for 'action_decline_support_ticket'.
+2026-12-28 13:21:22 INFO     rasa_sdk.executor  - Registered function for 'action_create_support_ticket'.
+2026-12-28 13:21:22 INFO     rasa_sdk.executor  - Registered function for 'action_reset_conversation'.
+2026-12-28 13:21:22 INFO     rasa_sdk.endpoint  - Starting plugins...
+2026-12-28 13:21:22 INFO     rasa_sdk.endpoint  - Action endpoint is up and running on http://0.0.0.0:5055

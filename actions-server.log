@@ -1,0 +1,130 @@
+/home/sanju/campus-it-helpdesk/rasa-env/lib/python3.10/site-packages/rasa/core/tracker_store.py:1044: MovedIn20Warning: Deprecated API features detected! These feature(s) are not compatible with SQLAlchemy 2.0. To prevent incompatible upgrades prior to updating applications, ensure requirements files are pinned to "sqlalchemy<2.0". Set environment variable SQLALCHEMY_WARN_20=1 to show all deprecation warnings.  Set environment variable SQLALCHEMY_SILENCE_UBER_WARNING=1 to silence this message. (Background on SQLAlchemy 2.0 at: https://sqlalche.me/e/b8d9)
+  Base: DeclarativeMeta = declarative_base()
+/home/sanju/campus-it-helpdesk/rasa-env/lib/python3.10/site-packages/rasa/shared/utils/validation.py:134: DeprecationWarning: pkg_resources is deprecated as an API. See https://setuptools.pypa.io/en/latest/pkg_resources.html
+  import pkg_resources
+/home/sanju/campus-it-helpdesk/rasa-env/lib/python3.10/site-packages/pkg_resources/__init__.py:3117: DeprecationWarning: Deprecated call to `pkg_resources.declare_namespace('mpl_toolkits')`.
+Implementing implicit namespace packages (as specified in PEP 420) is preferred to `pkg_resources.declare_namespace`. See https://setuptools.pypa.io/en/latest/references/keywords.html#keyword-namespace-packages
+  declare_namespace(pkg)
+/home/sanju/campus-it-helpdesk/rasa-env/lib/python3.10/site-packages/pkg_resources/__init__.py:3117: DeprecationWarning: Deprecated call to `pkg_resources.declare_namespace('ruamel')`.
+Implementing implicit namespace packages (as specified in PEP 420) is preferred to `pkg_resources.declare_namespace`. See https://setuptools.pypa.io/en/latest/references/keywords.html#keyword-namespace-packages
+  declare_namespace(pkg)
+/home/sanju/campus-it-helpdesk/rasa-env/lib/python3.10/site-packages/sanic_cors/extension.py:39: DeprecationWarning: distutils Version classes are deprecated. Use packaging.version instead.
+  SANIC_VERSION = LooseVersion(sanic_version)
+2026-12-28 22:14:54 INFO     rasa_sdk.endpoint  - Starting action endpoint server...
+2026-12-28 22:14:54 INFO     rasa_sdk.executor  - Registered function for 'action_capture_original_issue'.
+2026-12-28 22:14:54 INFO     rasa_sdk.executor  - Registered function for 'action_search_knowledge_base'.
+2026-12-28 22:14:54 INFO     rasa_sdk.executor  - Registered function for 'action_run_next_step'.
+2026-12-28 22:14:54 INFO     rasa_sdk.executor  - Registered function for 'action_ask_ticket_consent'.
+2026-12-28 22:14:54 INFO     rasa_sdk.executor  - Registered function for 'action_decline_support_ticket'.
+2026-12-28 22:14:54 INFO     rasa_sdk.executor  - Registered function for 'action_create_support_ticket'.
+2026-12-28 22:14:54 INFO     rasa_sdk.executor  - Registered function for 'action_reset_conversation'.
+2026-12-28 22:14:54 INFO     rasa_sdk.endpoint  - Starting plugins...
+2026-12-28 22:14:54 INFO     rasa_sdk.endpoint  - Action endpoint is up and running on http://0.0.0.0:5055
+2026-12-28 22:15:34 ERROR    rasa_sdk.endpoint  - Exception occurred during execution of request <Request: GET />
+Traceback (most recent call last):
+  File "/home/sanju/campus-it-helpdesk/rasa-env/lib/python3.10/site-packages/sanic_routing/router.py", line 79, in resolve
+    route, param_basket = self.find_route(
+  File "", line 9, in find_route
+sanic_routing.exceptions.NotFound: Not Found
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "/home/sanju/campus-it-helpdesk/rasa-env/lib/python3.10/site-packages/sanic_routing/router.py", line 79, in resolve
+    route, param_basket = self.find_route(
+  File "", line 9, in find_route
+sanic_routing.exceptions.NotFound: Not Found
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "/home/sanju/campus-it-helpdesk/rasa-env/lib/python3.10/site-packages/sanic/router.py", line 38, in _get
+    return self.resolve(
+  File "/home/sanju/campus-it-helpdesk/rasa-env/lib/python3.10/site-packages/sanic_routing/router.py", line 90, in resolve
+    return self.resolve(
+  File "/home/sanju/campus-it-helpdesk/rasa-env/lib/python3.10/site-packages/sanic_routing/router.py", line 96, in resolve
+    raise self.exception(str(e), path=path)
+sanic_routing.exceptions.NotFound: Not Found
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "handle_request", line 26, in handle_request
+    from socket import socket
+  File "/home/sanju/campus-it-helpdesk/rasa-env/lib/python3.10/site-packages/sanic/router.py", line 66, in get
+    return self._get(path, method, host)
+  File "/home/sanju/campus-it-helpdesk/rasa-env/lib/python3.10/site-packages/sanic/router.py", line 44, in _get
+    raise NotFound("Requested URL {} not found".format(e.path))
+sanic.exceptions.NotFound: Requested URL  not found
+2026-12-28 22:24:03 ERROR    rasa_sdk.endpoint  - Exception occurred during execution of request <Request: GET />
+Traceback (most recent call last):
+  File "/home/sanju/campus-it-helpdesk/rasa-env/lib/python3.10/site-packages/sanic_routing/router.py", line 79, in resolve
+    route, param_basket = self.find_route(
+  File "", line 9, in find_route
+sanic_routing.exceptions.NotFound: Not Found
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "/home/sanju/campus-it-helpdesk/rasa-env/lib/python3.10/site-packages/sanic_routing/router.py", line 79, in resolve
+    route, param_basket = self.find_route(
+  File "", line 9, in find_route
+sanic_routing.exceptions.NotFound: Not Found
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "/home/sanju/campus-it-helpdesk/rasa-env/lib/python3.10/site-packages/sanic/router.py", line 38, in _get
+    return self.resolve(
+  File "/home/sanju/campus-it-helpdesk/rasa-env/lib/python3.10/site-packages/sanic_routing/router.py", line 90, in resolve
+    return self.resolve(
+  File "/home/sanju/campus-it-helpdesk/rasa-env/lib/python3.10/site-packages/sanic_routing/router.py", line 96, in resolve
+    raise self.exception(str(e), path=path)
+sanic_routing.exceptions.NotFound: Not Found
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "handle_request", line 26, in handle_request
+    from socket import socket
+  File "/home/sanju/campus-it-helpdesk/rasa-env/lib/python3.10/site-packages/sanic/router.py", line 66, in get
+    return self._get(path, method, host)
+  File "/home/sanju/campus-it-helpdesk/rasa-env/lib/python3.10/site-packages/sanic/router.py", line 44, in _get
+    raise NotFound("Requested URL {} not found".format(e.path))
+sanic.exceptions.NotFound: Requested URL  not found
+2026-12-28 23:04:13 ERROR    rasa_sdk.endpoint  - Exception occurred during execution of request <Request: GET />
+Traceback (most recent call last):
+  File "/home/sanju/campus-it-helpdesk/rasa-env/lib/python3.10/site-packages/sanic_routing/router.py", line 79, in resolve
+    route, param_basket = self.find_route(
+  File "", line 9, in find_route
+sanic_routing.exceptions.NotFound: Not Found
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "/home/sanju/campus-it-helpdesk/rasa-env/lib/python3.10/site-packages/sanic_routing/router.py", line 79, in resolve
+    route, param_basket = self.find_route(
+  File "", line 9, in find_route
+sanic_routing.exceptions.NotFound: Not Found
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "/home/sanju/campus-it-helpdesk/rasa-env/lib/python3.10/site-packages/sanic/router.py", line 38, in _get
+    return self.resolve(
+  File "/home/sanju/campus-it-helpdesk/rasa-env/lib/python3.10/site-packages/sanic_routing/router.py", line 90, in resolve
+    return self.resolve(
+  File "/home/sanju/campus-it-helpdesk/rasa-env/lib/python3.10/site-packages/sanic_routing/router.py", line 96, in resolve
+    raise self.exception(str(e), path=path)
+sanic_routing.exceptions.NotFound: Not Found
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "handle_request", line 26, in handle_request
+    from socket import socket
+  File "/home/sanju/campus-it-helpdesk/rasa-env/lib/python3.10/site-packages/sanic/router.py", line 66, in get
+    return self._get(path, method, host)
+  File "/home/sanju/campus-it-helpdesk/rasa-env/lib/python3.10/site-packages/sanic/router.py", line 44, in _get
+    raise NotFound("Requested URL {} not found".format(e.path))
+sanic.exceptions.NotFound: Requested URL  not found

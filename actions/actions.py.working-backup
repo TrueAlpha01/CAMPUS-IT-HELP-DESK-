@@ -1,0 +1,272 @@
+
+import json
+import uuid
+from pathlib import Path
+from datetime import datetime, timezone
+
+from rasa_sdk import Action, Tracker
+from rasa_sdk.executor import CollectingDispatcher
+from rasa_sdk.events import SlotSet
+
+
+# Project data directory
+DATA_DIR = Path(__file__).resolve().parent.parent / "data"
+
+KNOWLEDGE_BASE_FILE = DATA_DIR / "knowledge_base.json"
+TICKETS_FILE = DATA_DIR / "support_tickets.json"
+
+
+def load_knowledge_base():
+    """Load the local knowledge base safely."""
+    if not KNOWLEDGE_BASE_FILE.exists():
+        return []
+
+    try:
+        with open(KNOWLEDGE_BASE_FILE, "r", encoding="utf-8") as file:
+            data = json.load(file)
+
+        return data if isinstance(data, list) else []
+
+    except (json.JSONDecodeError, OSError):
+        return []
+
+
+def normalise(value):
+    """Convert text to a comparable lowercase value."""
+    return str(value or "").strip().lower()
+
+
+def find_best_article(service, device, error_type):
+    """Find the best matching local troubleshooting article."""
+    articles = load_knowledge_base()
+
+    if not articles:
+        return None
+
+    service = normalise(service)
+    device = normalise(device)
+    error_type = normalise(error_type)
+
+    best_article = None
+    best_score = 0
+
+    for article in articles:
+        score = 0
+
+        category = normalise(article.get("category"))
+        article_device = normalise(article.get("device"))
+        article_error = normalise(article.get("error_type"))
+
+        keywords = [
+            normalise(keyword)
+            for keyword in article.get("keywords", [])
+        ]
+
+        if service and service in category:
+            score += 3
+
+        if device and (
+            device == article_device
+            or device in article_device
+            or article_device in device
+        ):
+            score += 2
+
+        if error_type and (
+            error_type == article_error
+            or error_type in article_error
+            or article_error in error_type
+        ):
+            score += 3
+
+        if service and service in keywords:
+            score += 1
+
+        if score > best_score:
+            best_score = score
+            best_article = article
+
+    # Do not return a weak or uncertain match.
+    if best_score < 3:
+        return None
+
+    return best_article
+
+
+class ActionSearchKnowledgeBase(Action):
+    """Search the local campus IT knowledge base."""
+
+    def name(self):
+        return "action_search_knowledge_base"
+
+    def run(self, dispatcher, tracker, domain):
+        service = tracker.get_slot("service")
+        device = tracker.get_slot("device")
+        error_type = tracker.get_slot("error_type")
+
+        article = find_best_article(service, device, error_type)
+
+        if article is None:
+            dispatcher.utter_message(
+                text=(
+                    "I could not find a sufficiently reliable match "
+                    "in the local knowledge base. Could you describe "
+                    "the error or symptom in more detail?"
+                )
+            )
+            return [
+                SlotSet("kb_steps", None),
+                SlotSet("step_index", 0.0),
+                SlotSet("kb_source", None),
+                SlotSet("kb_title", None),
+            ]
+
+        steps = article.get("steps", [])
+
+        if not isinstance(steps, list) or not steps:
+            dispatcher.utter_message(
+                text="The matching knowledge-base article has no troubleshooting steps available."
+            )
+            return []
+
+        dispatcher.utter_message(
+            text=f"I found a relevant guide: {article.get('title', 'Campus IT guide')}."
+        )
+
+        return [
+            SlotSet("kb_steps", steps),
+            SlotSet("step_index", 0.0),
+            SlotSet("kb_source", article.get("source", "Local campus IT knowledge base")),
+            SlotSet("kb_title", article.get("title", "Campus IT guide")),
+        ]
+
+
+class ActionRunNextStep(Action):
+    """Present troubleshooting steps one at a time."""
+
+    def name(self):
+        return "action_run_next_step"
+
+    def run(self, dispatcher, tracker, domain):
+        steps = tracker.get_slot("kb_steps") or []
+        step_index = int(tracker.get_slot("step_index") or 0)
+
+        if not steps:
+            dispatcher.utter_message(
+                text="I do not have troubleshooting steps available yet. Please describe your issue again."
+            )
+            return []
+
+        if step_index >= len(steps):
+            dispatcher.utter_message(
+                text="You have reached the end of the available troubleshooting steps."
+            )
+            return []
+
+        step = steps[step_index]
+
+        dispatcher.utter_message(
+            text=f"Step {step_index + 1}: {step}"
+        )
+
+        source = tracker.get_slot("kb_source")
+
+        if source:
+            dispatcher.utter_message(
+                text=f"Source: {source}"
+            )
+
+        return [
+            SlotSet("step_index", float(step_index + 1))
+        ]
+
+
+class ActionCreateSupportTicket(Action):
+    """Create a simulated ticket stored locally as JSON."""
+
+    def name(self):
+        return "action_create_support_ticket"
+
+    def run(self, dispatcher, tracker, domain):
+        DATA_DIR.mkdir(parents=True, exist_ok=True)
+
+        ticket_reference = "CIT-" + uuid.uuid4().hex[:8].upper()
+
+        issue = (
+            tracker.get_slot("error_type")
+            or tracker.get_slot("service")
+            or "Campus IT issue"
+        )
+
+        device = tracker.get_slot("device") or "Not specified"
+
+        attempted_steps = tracker.get_slot("kb_steps") or []
+        completed_steps = int(tracker.get_slot("step_index") or 0)
+
+        ticket = {
+            "reference": ticket_reference,
+            "created_at": datetime.now(timezone.utc).isoformat(),
+            "issue": issue,
+            "service": tracker.get_slot("service"),
+            "device": device,
+            "steps_attempted": attempted_steps[:completed_steps],
+            "outcome": "Unresolved - simulated handover requested",
+            "status": "Simulated - not sent to IT staff"
+        }
+
+        tickets = []
+
+        if TICKETS_FILE.exists():
+            try:
+                with open(TICKETS_FILE, "r", encoding="utf-8") as file:
+                    existing_data = json.load(file)
+
+                if isinstance(existing_data, list):
+                    tickets = existing_data
+
+            except (json.JSONDecodeError, OSError):
+                tickets = []
+
+        tickets.append(ticket)
+
+        try:
+            with open(TICKETS_FILE, "w", encoding="utf-8") as file:
+                json.dump(tickets, file, indent=4, ensure_ascii=False)
+
+        except OSError:
+            dispatcher.utter_message(
+                text="I could not save the simulated support ticket locally."
+            )
+            return []
+
+        dispatcher.utter_message(
+            text=(
+                f"Your simulated support ticket has been created. "
+                f"Reference: {ticket_reference}. "
+                "It is stored locally in this prototype and has NOT "
+                "been sent to real IT staff."
+            )
+        )
+
+        return [
+            SlotSet("ticket_reference", ticket_reference)
+        ]
+
+
+class ActionResetConversation(Action):
+    """Clear troubleshooting information for a fresh conversation."""
+
+    def name(self):
+        return "action_reset_conversation"
+
+    def run(self, dispatcher, tracker, domain):
+        return [
+            SlotSet("service", None),
+            SlotSet("device", None),
+            SlotSet("error_type", None),
+            SlotSet("kb_steps", None),
+            SlotSet("step_index", 0.0),
+            SlotSet("kb_source", None),
+            SlotSet("kb_title", None),
+            SlotSet("ticket_reference", None),
+        ]
