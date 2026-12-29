@@ -1,0 +1,41 @@
+# Python environments
+rasa-env/
+venv/
+.venv/
+
+# Python cache
+__pycache__/
+*.py[cod]
+.pytest_cache/
+
+# Rasa
+.rasa/
+models/*.tar.gz
+
+# Credentials
+.env
+.env.*
+!.env.example
+credentials.yml
+
+# Runtime files
+data/support_tickets.json
+*.sqlite
+*.db
+*.log
+*.pid
+
+# Backups
+*.backup*
+*.bak
+*.before-*
+*restart-conflict*
+
+# Archives
+*.zip
+
+# Windows metadata
+*:Zone.Identifier
+
+# Temporary files
+.DS_Store

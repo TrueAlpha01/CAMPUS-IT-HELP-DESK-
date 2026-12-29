@@ -1,0 +1,26 @@
+[
+  {
+    "text": "A pleasant day to you",
+    "intent": "greet",
+    "intent_prediction": {
+      "name": "goodbye",
+      "confidence": 0.4203846752643585
+    }
+  },
+  {
+    "text": "Until next time",
+    "intent": "goodbye",
+    "intent_prediction": {
+      "name": "greet",
+      "confidence": 0.3219960629940033
+    }
+  },
+  {
+    "text": "Please arrange a support handover",
+    "intent": "request_human",
+    "intent_prediction": {
+      "name": "create_ticket",
+      "confidence": 0.5625889897346497
+    }
+  }
+]

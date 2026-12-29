@@ -1,0 +1,25 @@
+flowchart TD
+    A[Greeting or support request] --> B{Supported service?}
+    B -->|Wi-Fi| C[Capture issue and privacy notice]
+    B -->|LMS| C
+    B -->|Audio / video| C
+    B -->|Out of scope| Z[Safe fallback]
+    C --> D[Capture or correct device]
+    D --> E[Capture or clarify symptom]
+    E --> F{Verified local KB match?}
+    F -->|No| G[Explain cannot verify; clarify or request support]
+    F -->|Yes| H[Show source-labelled guide and ordered step]
+    H --> I{Step completed?}
+    I -->|No / unclear| E
+    I -->|Yes| J[Record step and show next step]
+    J --> K{Steps remaining?}
+    K -->|Yes| H
+    K -->|No| L{Issue resolved?}
+    L -->|Yes| M[Record positive outcome]
+    L -->|No| N[Show reviewable support summary]
+    N --> O{Explicit consent?}
+    O -->|Yes| P[Create local simulated ticket and reference]
+    O -->|No| Q[No ticket created]
+    D --> R[Correction without restart]
+    R --> E
+    C --> S[Restart clears slots]

@@ -1,0 +1,50 @@
+[
+  {
+    "text": "A pleasant day to you",
+    "intent": "greet",
+    "intent_prediction": {
+      "name": "clarify",
+      "confidence": 0.1832568198442459
+    }
+  },
+  {
+    "text": "Until next time",
+    "intent": "goodbye",
+    "intent_prediction": {
+      "name": "clarify",
+      "confidence": 0.6156924962997437
+    }
+  },
+  {
+    "text": "That answer is accurate",
+    "intent": "affirm",
+    "intent_prediction": {
+      "name": "deny",
+      "confidence": 0.26804760098457336
+    }
+  },
+  {
+    "text": "Your interpretation is incorrect",
+    "intent": "deny",
+    "intent_prediction": {
+      "name": "affirm",
+      "confidence": 0.8157145977020264
+    }
+  },
+  {
+    "text": "My learning account is having problems",
+    "intent": "lms_issue",
+    "intent_prediction": {
+      "name": "issue_resolved",
+      "confidence": 0.46900638937950134
+    }
+  },
+  {
+    "text": "The same error appears after trying that",
+    "intent": "issue_not_resolved",
+    "intent_prediction": {
+      "name": "affirm",
+      "confidence": 0.4952649176120758
+    }
+  }
+]

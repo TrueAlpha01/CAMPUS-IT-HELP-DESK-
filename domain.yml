@@ -1,0 +1,179 @@
+version: '3.1'
+intents:
+- greet
+- goodbye
+- help
+- affirm
+- deny
+- wifi_issue
+- lms_issue
+- av_issue
+- provide_feedback
+- request_human
+- request_sensitive_help
+- clarify
+- correct_information
+- inform
+- restart
+- out_of_scope
+- nlu_fallback
+- step_completed
+- issue_resolved
+- issue_not_resolved
+- create_ticket
+- decline_ticket
+entities:
+- service
+- device
+- error_type
+slots:
+  service:
+    type: text
+    influence_conversation: true
+    mappings:
+    - type: from_entity
+      entity: service
+  device:
+    type: text
+    influence_conversation: true
+    mappings:
+    - type: from_entity
+      entity: device
+  error_type:
+    type: text
+    influence_conversation: true
+    mappings:
+    - type: from_entity
+      entity: error_type
+  original_issue:
+    type: text
+    influence_conversation: false
+    mappings:
+    - type: custom
+  kb_steps:
+    type: any
+    influence_conversation: false
+    mappings:
+    - type: custom
+  step_index:
+    type: float
+    initial_value: 0
+    influence_conversation: false
+    mappings:
+    - type: custom
+  attempted_steps:
+    type: any
+    initial_value: []
+    influence_conversation: false
+    mappings:
+    - type: custom
+  kb_source:
+    type: text
+    influence_conversation: false
+    mappings:
+    - type: custom
+  kb_title:
+    type: text
+    influence_conversation: false
+    mappings:
+    - type: custom
+  clarification_pending:
+    type: bool
+    initial_value: false
+    influence_conversation: true
+    mappings:
+    - type: custom
+  kb_found:
+    type: bool
+    initial_value: false
+    influence_conversation: false
+    mappings:
+    - type: custom
+  ticket_reference:
+    type: text
+    influence_conversation: false
+    mappings:
+    - type: custom
+  ticket_consent:
+    type: bool
+    initial_value: false
+    influence_conversation: false
+    mappings:
+    - type: custom
+  ticket_consent_pending:
+    type: bool
+    initial_value: false
+    influence_conversation: true
+    mappings:
+    - type: custom
+responses:
+  utter_greet:
+  - text: Hello! I'm your Campus IT Helpdesk Assistant. What IT issue can I help you with?
+  utter_help:
+  - text: I can help with campus Wi-Fi, learning-platform access, and meeting audio or video problems. You can also request a simulated support handover.
+  utter_ask_service:
+  - text: Which campus IT service are you having trouble with?
+    buttons:
+    - title: Wi-Fi and network
+      payload: /wifi_issue
+    - title: Learning platform
+      payload: /lms_issue
+    - title: Audio and video
+      payload: /av_issue
+  utter_ask_device:
+  - text: Which device are you using?
+    buttons:
+    - title: Windows laptop
+      payload: /inform{{"device":"Windows laptop"}}
+    - title: Mac
+      payload: /inform{{"device":"Mac"}}
+    - title: Android phone
+      payload: /inform{{"device":"Android phone"}}
+    - title: iPhone
+      payload: /inform{{"device":"iPhone"}}
+  utter_ask_error_type:
+  - text: What symptom or error are you seeing? Describe what happens, but do not include passwords or authentication codes.
+  utter_goodbye:
+  - text: Goodbye! If you need further IT assistance, you can return to this helpdesk.
+  utter_ask_resolution:
+  - text: Have the troubleshooting steps resolved the issue?
+    buttons:
+    - title: Yes, the issue is resolved
+      payload: /issue_resolved
+    - title: No, it is still unresolved
+      payload: /issue_not_resolved
+  utter_clarify:
+  - text: You can correct the current issue without restarting. Tell me the corrected device (Windows laptop, Mac, Android phone or iPhone) or the corrected symptom, and I will update the existing troubleshooting context.
+  utter_out_of_scope:
+  - text: I can only assist with the campus IT services covered by this prototype.
+  utter_privacy_notice:
+  - text: Please do not share passwords, authentication codes, or sensitive personal information.
+  utter_restart:
+  - text: Let's start again. What campus IT issue would you like help with?
+  utter_sensitive_help:
+  - text: "For a password reset, go directly to your institution's official website or a saved, verified self-service password-reset page and follow its instructions. I cannot verify a campus-specific reset page or reset your account. Do not enter your password or authentication code in this chat. If you suspect account compromise or cannot use self-service, contact IT through a verified university channel. I can prepare a simulated local support summary for your review; no record is created unless you consent, and no real IT staff are notified."
+  utter_feedback:
+  - text: Thank you for your feedback. It will help improve this helpdesk prototype.
+  utter_issue_resolved:
+  - text: Thank you for confirming. I'm glad the troubleshooting resolved your issue. You can choose another campus IT service or restart the conversation if you need further help.
+    buttons:
+    - title: Wi-Fi and network
+      payload: /wifi_issue
+    - title: Learning platform
+      payload: /lms_issue
+    - title: Audio and video
+      payload: /av_issue
+    - title: Restart conversation
+      payload: /restart
+actions:
+- action_handle_fallback
+- action_capture_original_issue
+- action_search_knowledge_base
+- action_run_next_step
+- action_create_support_ticket
+- action_ask_ticket_consent
+- action_decline_support_ticket
+- action_reset_conversation
+session_config:
+  session_expiration_time: 60
+  carry_over_slots_to_new_session: true

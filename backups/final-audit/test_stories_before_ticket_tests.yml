@@ -1,0 +1,151 @@
+version: "3.1"
+
+stories:
+
+- story: E2E 01 - Greeting
+  steps:
+  - user: "Hello"
+    intent: greet
+  - action: utter_greet
+
+- story: E2E 02 - Help and supported services
+  steps:
+  - user: "What can you help me with?"
+    intent: help
+  - action: utter_help
+  - action: utter_ask_service
+
+- story: E2E 03 - Goodbye
+  steps:
+  - user: "Goodbye"
+    intent: goodbye
+  - action: utter_goodbye
+
+- story: E2E 04 - Sensitive information protection
+  steps:
+  - user: "I need help with my password"
+    intent: request_sensitive_help
+  - action: utter_sensitive_help
+
+- story: E2E 05 - User feedback
+  steps:
+  - user: "Your instructions were useful"
+    intent: provide_feedback
+  - action: utter_feedback
+
+- story: E2E 06 - Out of scope request
+  steps:
+  - user: "Can you help me book a flight?"
+    intent: out_of_scope
+  - action: utter_out_of_scope
+
+- story: E2E 07 - Unclear message fallback
+  steps:
+  - user: "asdfgh random message"
+    intent: nlu_fallback
+  - action: utter_fallback
+
+- story: E2E 08 - Restart conversation
+  steps:
+  - user: "Start this conversation over"
+    intent: restart
+  - action: action_restart
+  - action: utter_restart
+
+- story: E2E 09 - Wi-Fi troubleshooting
+  steps:
+  - user: "My campus Wi-Fi is not working"
+    intent: wifi_issue
+  - action: utter_privacy_notice
+  - action: utter_ask_device
+  - user: "I am using a Windows laptop"
+    intent: inform
+    entities:
+    - device: "Windows laptop"
+  - action: action_search_knowledge_base
+  - action: action_run_next_step
+
+- story: E2E 10 - Learning platform troubleshooting
+  steps:
+  - user: "I cannot access the learning platform"
+    intent: lms_issue
+  - action: utter_privacy_notice
+  - action: utter_ask_device
+  - user: "I am using a MacBook"
+    intent: inform
+    entities:
+    - device: "MacBook"
+  - action: action_search_knowledge_base
+  - action: action_run_next_step
+
+- story: E2E 11 - Audio video troubleshooting
+  steps:
+  - user: "My meeting microphone is not working"
+    intent: av_issue
+  - action: utter_privacy_notice
+  - action: utter_ask_device
+  - user: "I am using a Windows laptop"
+    intent: inform
+    entities:
+    - device: "Windows laptop"
+  - action: action_search_knowledge_base
+  - action: action_run_next_step
+
+- story: E2E 12 - Complete a troubleshooting step
+  steps:
+  - action: action_run_next_step
+  - user: "I have completed that step"
+    intent: step_completed
+  - action: action_run_next_step
+
+- story: E2E 13 - Issue resolved
+  steps:
+  - action: utter_ask_resolution
+  - user: "The issue is resolved now"
+    intent: issue_resolved
+  - action: utter_feedback
+
+- story: E2E 14 - Issue remains unresolved
+  steps:
+  - action: utter_ask_resolution
+  - user: "The problem is still happening"
+    intent: issue_not_resolved
+  - action: utter_human_handover
+
+- story: E2E 15 - User requests human support
+  steps:
+  - user: "I want to speak to IT support"
+    intent: request_human
+  - action: utter_human_handover
+
+- story: E2E 16 - User declines a ticket
+  steps:
+  - user: "Please do not open a support case"
+    intent: decline_ticket
+  - action: utter_goodbye
+
+- story: E2E 17 - User asks for clarification
+  steps:
+  - user: "I am not sure which detail to provide"
+    intent: clarify
+  - action: utter_ask_error_type
+
+- story: E2E 18 - User corrects information
+  steps:
+  - user: "I want to correct my device information"
+    intent: correct_information
+  - action: utter_clarify
+
+- story: E2E 19 - Affirm issue resolution
+  steps:
+  - action: utter_ask_resolution
+  - user: "Yes, it is working now"
+    intent: affirm
+  - action: utter_feedback
+
+- story: E2E 20 - Deny issue resolution
+  steps:
+  - action: utter_ask_resolution
+  - user: "No, it is still not working"
+    intent: deny
+  - action: utter_human_handover

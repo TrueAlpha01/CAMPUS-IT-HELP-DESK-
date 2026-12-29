@@ -1,0 +1,14 @@
+version: "3.1"
+stories:
+- story: E2E 15 - User requests human support (/home/sanju/campus-it-helpdesk/tests/test_stories.yml)
+  steps:
+  - intent: request_human
+  - action: utter_human_handover  # predicted: action_ask_ticket_consent
+- story: E2E 21 - Explicit simulated ticket creation (/home/sanju/campus-it-helpdesk/tests/test_stories.yml)
+  steps:
+  - intent: create_ticket
+  - action: action_create_support_ticket  # predicted: action_ask_ticket_consent
+- story: E2E 22 - Human handover without ticket creation (/home/sanju/campus-it-helpdesk/tests/test_stories.yml)
+  steps:
+  - intent: request_human
+  - action: utter_human_handover  # predicted: action_ask_ticket_consent

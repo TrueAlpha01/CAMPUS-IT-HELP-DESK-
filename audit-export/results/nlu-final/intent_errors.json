@@ -1,0 +1,114 @@
+[
+  {
+    "text": "A pleasant day to you",
+    "intent": "greet",
+    "intent_prediction": {
+      "name": "request_human",
+      "confidence": 0.13103073835372925
+    }
+  },
+  {
+    "text": "Until next time",
+    "intent": "goodbye",
+    "intent_prediction": {
+      "name": "clarify",
+      "confidence": 0.8287156820297241
+    }
+  },
+  {
+    "text": "Catch you another time",
+    "intent": "goodbye",
+    "intent_prediction": {
+      "name": "issue_not_resolved",
+      "confidence": 0.7881843447685242
+    }
+  },
+  {
+    "text": "That answer is accurate",
+    "intent": "affirm",
+    "intent_prediction": {
+      "name": "correct_information",
+      "confidence": 0.5601650476455688
+    }
+  },
+  {
+    "text": "What is the weather tomorrow?",
+    "intent": "out_of_scope",
+    "intent_prediction": {
+      "name": "help",
+      "confidence": 0.8917098641395569
+    }
+  },
+  {
+    "text": "Help me order a pizza",
+    "intent": "out_of_scope",
+    "intent_prediction": {
+      "name": "help",
+      "confidence": 0.6286743879318237
+    }
+  },
+  {
+    "text": "asdf qwerty zzzz",
+    "intent": "nlu_fallback",
+    "intent_prediction": {
+      "name": "affirm",
+      "confidence": 0.5284039378166199
+    }
+  },
+  {
+    "text": "blargh flibber random",
+    "intent": "nlu_fallback",
+    "intent_prediction": {
+      "name": "out_of_scope",
+      "confidence": 0.8466587662696838
+    }
+  },
+  {
+    "text": "???? ??? ??",
+    "intent": "nlu_fallback",
+    "intent_prediction": {
+      "name": "affirm",
+      "confidence": 0.39146944880485535
+    }
+  },
+  {
+    "text": "I can access the course materials successfully now",
+    "intent": "issue_resolved",
+    "intent_prediction": {
+      "name": "lms_issue",
+      "confidence": 0.8927471041679382
+    }
+  },
+  {
+    "text": "The classroom display is functioning again",
+    "intent": "issue_resolved",
+    "intent_prediction": {
+      "name": "lms_issue",
+      "confidence": 0.516523540019989
+    }
+  },
+  {
+    "text": "The same error appears after trying that",
+    "intent": "issue_not_resolved",
+    "intent_prediction": {
+      "name": "inform",
+      "confidence": 0.2490694373846054
+    }
+  },
+  {
+    "text": "I prefer not to have a ticket recorded",
+    "intent": "decline_ticket",
+    "intent_prediction": {
+      "name": "create_ticket",
+      "confidence": 0.5968402624130249
+    }
+  },
+  {
+    "text": "No support reference is required",
+    "intent": "decline_ticket",
+    "intent_prediction": {
+      "name": "create_ticket",
+      "confidence": 0.9729214906692505
+    }
+  }
+]

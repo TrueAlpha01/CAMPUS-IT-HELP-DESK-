@@ -1,0 +1,166 @@
+version: '3.1'
+nlu:
+- intent: greet
+  examples: '- hello
+
+    - hi
+
+    - hey
+
+    - good morning
+
+    - good afternoon
+
+    - good evening
+
+    - hello there
+
+    - hi helpdesk
+
+    - hey assistant
+
+    - good day
+
+    - greetings
+
+    - I need some IT assistance
+
+    '
+- intent: goodbye
+  examples: "- goodbye\n- bye\n- see you later\n- that's all for now, goodbye\n- thank you, goodbye\n- have a good day, goodbye\n- I am closing this helpdesk conversation\n- talk to you later, bye\n- bye for now\n- I am leaving the helpdesk now\n- catch you later, goodbye\n- I will end this conversation now\n  - I am wrapping up this chat\n  - I have finished with support for now\n  - No more help is needed today\n  - Please close this conversation\n  - I will leave it there, thanks\n  - That is everything from me"
+- intent: affirm
+  examples: "- yes\n- correct\n- that is right\n- yes please\n- absolutely\n- sure\n- certainly\n- that is correct\n- I agree\n- of course\n- okay\n- that sounds right\n  - Your understanding matches what I meant\n  - Please go ahead with that suggestion\n  - That is exactly what I wanted to confirm\n  - I agree with the proposed approach"
+- intent: deny
+  examples: "- no\n- that is incorrect\n- not really\n- I disagree\n- that is not right\n- no, I disagree\n- I do not agree\n- that is wrong\n- incorrect\n- please do not\n- I would rather not\n- no, that is not correct\n  - That does not describe my situation\n  - Please do not proceed with that suggestion\n  - You have misunderstood my response\n  - I want to reject that option"
+- intent: help
+  examples: '- help
+
+    - what can you do?
+
+    - show me the available services
+
+    - what can you help me with?
+
+    - explain your features
+
+    - I need help using this assistant
+
+    - what problems can you solve?
+
+    - tell me about this helpdesk
+
+    - which IT issues are supported?
+
+    - how does this assistant work?
+
+    - can you guide me?
+
+    - show me what support is available
+
+    '
+- intent: wifi_issue
+  examples: "- campus [Wi-Fi](service) is [not working](error_type)\n- I cannot connect to [university Wi-Fi](service)\n- my [Wi-Fi](service) keeps [disconnecting](error_type)\n- I have [no internet](error_type) on campus\n- [eduroam](service) is [not connecting](error_type)\n- the [wireless network](service) is [unavailable](error_type)\n- [Wi-Fi](service) says connected but there is [no internet](error_type)\n- I cannot access the [campus network](service)\n- my [laptop](device) cannot find the [Wi-Fi](service)\n- the [campus internet](service) is [very slow](error_type)\n- my [wireless internet access](service) keeps [dropping](error_type)\n- I cannot access the [university wireless network](service)\n  - The [campus wireless](service) reports [limited connectivity](error_type)\n  - The [eduroam connection](service) fails with [authentication rejected](error_type)\n  - My [Windows laptop](device) cannot join the [student Wi-Fi](service)\n  - The [university network](service) displays\
+    \ a [connection timeout](error_type)"
+- intent: lms_issue
+  examples: "- I cannot log in to the [learning platform](service)\n- the [learning portal](service) is [not opening](error_type)\n- my [LMS](service) login keeps [failing](error_type)\n- the [student portal](service) says [access denied](error_type)\n- my [learning platform](service) account is [locked](error_type)\n- the [course page](service) is [not loading](error_type)\n- I get an [error](error_type) when opening the [LMS](service)\n- my [online classroom](service) is [unavailable](error_type)\n- the [learning system](service) keeps [logging me out](error_type)\n- I cannot access my lecture materials\n- my [online course page](service) is [not working](error_type)\n- the [university learning website](service) [will not load](error_type)\n  - The [course management system](service) displays an [access error](error_type)\n  - My [student learning portal](service) keeps [logging out](error_type)\n  - The [lecture resources page](service) shows [unavailable content](error_type)\n  - I cannot\
+    \ open the [online assignment system](service) on my [MacBook](device)"
+- intent: av_issue
+  examples: "- my [microphone](device) is [not working](error_type)\n- my [camera](device) is [not detected](error_type)\n- there is [no sound](error_type) during the lecture\n- my [speakers](device) are [not producing audio](error_type)\n- the video meeting camera is [black](error_type)\n- I [cannot hear](error_type) the lecturer\n- my [headset](device) is [not connecting](error_type)\n- the meeting application has [no audio](error_type)\n- my [webcam](device) is [not working](error_type)\n- the [projector](device) is [not displaying anything](error_type)\n- the classroom [microphone](device) has [stopped working](error_type)\n- I cannot hear audio during an online meeting\n  - The [classroom speakers](device) produce [distorted audio](error_type)\n  - The [lecture room projector](device) displays a [signal error](error_type)\n  - My [USB microphone](device) has [no input signal](error_type)\n  - The [webcam](device) produces a [black video feed](error_type)"
+- intent: inform
+  examples: "- I am using a [Windows laptop](device)\n- my device is a [MacBook](device)\n- I have an [Android phone](device)\n- I am using an [iPhone](device)\n- it is a [Windows 11 computer](device)\n- I use [macOS](device)\n- my operating system is [Windows](device)\n- the device I am using is [Android](device)\n- I am on [iOS](device)\n- the error says [access denied](error_type)\n- I get an [authentication error](error_type)\n- it says [connection timed out](error_type)\n  - The computer I am troubleshooting is a [Linux laptop](device)\n  - I am using a [Windows 10 desktop](device)\n  - My current device is a [Chromebook](device)\n  - The problem occurs on my [Mac computer](device)"
+- intent: clarify
+  examples: '- could you explain that?
+
+    - what information do you need?
+
+    - can you clarify your question?
+
+    - I do not understand what you mean
+
+    - could you be more specific?
+
+    - which details should I provide?
+
+    - can you explain the instructions again?
+
+    - I am not sure what you are asking
+
+    - what should I do next?
+
+    - can you repeat the question?
+
+    - please explain that in simpler words
+
+    - I need more information before answering
+
+    '
+- intent: correct_information
+  examples: '- I need to revise the device details I shared
+
+    - I need to correct my previous answer
+
+    - that information was incorrect
+
+    - I selected the wrong device
+
+    - please change my previous response
+
+    - I made a mistake in my earlier answer
+
+    - actually I am using a different device
+
+    - can I update the information I provided?
+
+    - I want to correct my device details
+
+    - my previous answer was wrong
+
+    - let me provide the correct information
+
+    - I need to amend the device I reported
+
+    '
+- intent: provide_feedback
+  examples: '- I would like to leave some feedback
+
+    - your instructions were helpful
+
+    - the guidance was confusing
+
+    - I have a comment about this assistant
+
+    - I want to share my experience
+
+    - the troubleshooting steps were useful
+
+    - your response could be clearer
+
+    - I am happy with the support
+
+    - I have a suggestion for improvement
+
+    - the instructions were difficult to follow
+
+    - I would like to rate this interaction
+
+    - here is my feedback
+
+    '
+- intent: request_human
+  examples: "- I need to speak to a support person\n- please connect me with IT support\n- I want human assistance\n- can someone help me with this issue?\n- could a technician take over this case?\n- I would like this issue reviewed by support staff\n- can I contact the helpdesk staff?\n- I need to talk to a real person\n- please let me speak with an IT representative\n- I would like assistance from a technician\n- can a member of the support team help me?\n- I need personal assistance with this problem\n  - Please escalate me to a campus technician\n  - Transfer this conversation to an IT staff member\n  - I need a person to investigate this problem\n  - Can a support agent take over?\n  - Please arrange human assistance with this fault\n  - I want to speak directly with the service desk\n  - I would prefer a technician to review the issue\n  - Please refer me to a member of the IT team"
+- intent: restart
+  examples: "- start again\n- restart this conversation\n- Could you clear this support conversation?\n- Please begin a fresh troubleshooting session\n- I want to start over\n- reset this session\n- forget the current troubleshooting steps\n- can we restart?\n- start a new support session\n- go back to the beginning\n- reset our conversation\n- could we reset the helpdesk flow?\n  - Discard this troubleshooting session and begin again\n  - I want a completely fresh conversation\n  - Please reset the current support process\n  - Can we return to the initial question?"
+- intent: out_of_scope
+  examples: "- I need advice about gardening\n- Find me a restaurant for dinner\n- Can you suggest a weekend activity?\n- tell me a joke\n- what is the latest football score?\n- help me book a flight\n- write a poem for me\n- what is the capital of France?\n- recommend a movie\n- can you help me with cooking?\n- what are today's news headlines?\n- explain quantum mechanics to me\n  - Can you teach me to play the guitar?\n  - Find a recipe for a chocolate cake\n  - What are the best tourist attractions in Japan?\n  - Help me choose a new mobile phone to buy"
+- intent: request_sensitive_help
+  examples: "- I need help protecting my university login\n- I entered a one-time code into an unfamiliar page\n- Someone may have seen my sign-in details\n- I forgot my university password\n- I shared my authentication code by mistake\n- should I tell you my login details?\n- I need help with a private account\n- I entered my password into the wrong place\n- someone asked me for my verification code\n- I want to reset my account password\n- my login credentials may have been exposed\n- how can I protect my university account?\n  - I think somebody has gained access to my university account\n  - A suspicious website requested my student login\n  - I may have exposed my private authentication information\n  - I need advice after a possible account security incident"
+- intent: step_completed
+  examples: "- I have completed this step\n- I finished that step\n- I have tried that\n- done\n- I followed the instructions\n- I completed the instructions\n- that step is complete\n- I have finished the troubleshooting step\n- I did what you suggested\n- I have carried out the step\n- completed\n- I tried the suggested solution\n  - I have carried out the recommended check\n  - I completed the network test you gave me\n  - The instruction has been performed\n  - I followed that procedure\n  - I have finished checking the settings\n  - That action is now complete\n  - I ran through the troubleshooting steps\n  - I have tried the recommended check"
+- intent: issue_resolved
+  examples: "- yes, the issue is fixed\n- my problem is resolved\n- everything works now\n- that fixed my issue\n- the Wi-Fi is working again\n- I can log in now\n- the projector is displaying properly\n- the problem has been solved\n- yes, that resolved it\n- it works perfectly now\n- I no longer have the issue\n- the problem is completely fixed\n  - The network connection is stable again\n  - I can sign into the course site now\n  - The audio is coming through clearly again\n  - The screen is displaying the presentation correctly\n  - The connection problem has cleared\n  - The login works normally now\n  - The camera feed is visible again\n  - The sound issue has gone away"
+- intent: issue_not_resolved
+  examples: "- no, the problem is still there\n- it did not fix the issue\n- I am still having problems\n- it is not working yet\n- the issue remains\n- that did not solve anything\n- I still cannot connect\n- I still cannot log in\n- the projector is still blank\n- the problem continues\n- it has not been resolved\n- I need another solution\n  - The problem continues after those checks\n  - The connection still drops repeatedly\n  - The course site continues to reject my login\n  - There is still no sound from the room speakers\n  - The same fault remains after restarting\n  - The display is still not showing the slides\n  - The recommended change has made no difference\n  - I continue to receive the connection error"
+- intent: create_ticket
+  examples: "- please create a support ticket\n- create a ticket for this issue\n- I explicitly request a simulated support ticket\n- please create a simulated support ticket\n- yes, create the support ticket\n- I give permission to create a local support ticket\n- please record this issue in a support ticket\n- create a helpdesk ticket for me\n- I want you to create a ticket now\n- please generate a support reference\n- make a simulated support request\n- I consent to creating a local support ticket\n  - Register this incident as a helpdesk case\n  - Please log a case and give me its reference\n  - I want this fault formally recorded\n  - Open a new IT service request\n  - Create a case record for the unresolved problem\n  - Please issue a ticket ID for this incident\n  - I approve recording this as a support case\n  - Log this problem for follow-up"
+- intent: decline_ticket
+  examples: "- no, I do not need a ticket\n- no thanks\n- do not create a ticket\n- I will try again later\n- I do not want escalation\n- that is all, thank you\n- I do not need further assistance\n- no, just end the conversation\n- I will contact support myself\n- cancel the ticket request\n- I do not want a support handover\n- no further help is needed\n  - Do not log a case for this incident\n  - I would rather handle it without a ticket\n  - There is no need to register this issue\n  - Please close without creating a case\n  - I do not consent to a support record\n  - Keep this as advice only\n  - I decline a support ticket\n  - Do not record this as a helpdesk case"

@@ -1,0 +1,132 @@
+version: "3.1"
+
+rules:
+  - rule: Respond to greeting
+    steps:
+      - intent: greet
+      - action: utter_greet
+
+  - rule: Respond to help request
+    steps:
+      - intent: help
+      - action: utter_help
+      - action: utter_ask_service
+
+  - rule: Respond to goodbye
+    steps:
+      - intent: goodbye
+      - action: utter_goodbye
+
+  - rule: Protect sensitive information
+    steps:
+      - intent: request_sensitive_help
+      - action: utter_sensitive_help
+
+  - rule: Respond to feedback
+    steps:
+      - intent: provide_feedback
+      - action: utter_feedback
+
+  - rule: Handle out of scope requests
+    steps:
+      - intent: out_of_scope
+      - action: utter_out_of_scope
+
+  - rule: Handle NLU fallback
+    steps:
+      - intent: nlu_fallback
+      - action: utter_fallback
+
+  - rule: Restart the conversation
+    steps:
+      - intent: restart
+      - action: action_restart
+      - action: utter_restart
+
+  - rule: Continue troubleshooting after step completion
+    steps:
+      - intent: step_completed
+      - action: action_run_next_step
+
+  - rule: Handle successful issue resolution
+    steps:
+      - intent: issue_resolved
+      - action: utter_feedback
+
+  - rule: Ask permission after unresolved issue
+    steps:
+      - intent: issue_not_resolved
+      - action: action_ask_ticket_consent
+
+  - rule: Create ticket after consent confirmation
+    condition:
+      - slot_was_set:
+          - ticket_consent_pending: true
+    steps:
+      - intent: affirm
+      - action: action_create_support_ticket
+
+  - rule: Decline ticket after consent prompt
+    condition:
+      - slot_was_set:
+          - ticket_consent_pending: true
+    steps:
+      - intent: deny
+      - action: action_decline_support_ticket
+
+  - rule: Respond to human support request
+    steps:
+      - intent: request_human
+      - action: utter_human_handover
+
+  - rule: Create simulated ticket only on explicit request
+    steps:
+      - intent: create_ticket
+      - action: action_create_support_ticket
+
+  - rule: Decline simulated support ticket
+    steps:
+      - intent: decline_ticket
+      - action: action_decline_support_ticket
+
+  - rule: Search knowledge base after Wi-Fi symptom clarification
+    condition:
+      - slot_was_set:
+          - clarification_pending: true
+    steps:
+      - intent: inform
+      - action: action_search_knowledge_base
+
+  - rule: Continue Wi-Fi troubleshooting after device information
+    condition:
+      - slot_was_set:
+          - service: wifi
+          - clarification_pending: false
+    steps:
+      - intent: inform
+      - action: action_search_knowledge_base
+
+  - rule: Continue LMS troubleshooting after device information
+    condition:
+      - slot_was_set:
+          - service: lms
+          - clarification_pending: false
+    steps:
+      - intent: inform
+      - action: action_search_knowledge_base
+
+  - rule: Continue audio video troubleshooting after device information
+    condition:
+      - slot_was_set:
+          - service: av
+          - clarification_pending: false
+    steps:
+      - intent: inform
+      - action: action_search_knowledge_base
+
+  - rule: Start audio video troubleshooting
+    steps:
+      - intent: av_issue
+      - action: utter_privacy_notice
+      - action: action_capture_original_issue
+      - action: utter_ask_device

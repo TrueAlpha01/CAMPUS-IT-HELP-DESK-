@@ -1,0 +1,173 @@
+[
+  {
+    "text": "Wireless internet keeps disconnecting",
+    "entities": [
+      {
+        "start": 0,
+        "end": 17,
+        "value": "Wireless internet",
+        "entity": "service"
+      }
+    ],
+    "predicted_entities": [
+      {
+        "entity": "service",
+        "start": 0,
+        "end": 17,
+        "confidence_entity": 0.63,
+        "value": "Wireless internet",
+        "extractor": "DIETClassifier"
+      },
+      {
+        "entity": "error_type",
+        "start": 24,
+        "end": 37,
+        "confidence_entity": 0.9982613921165466,
+        "value": "disconnecting",
+        "extractor": "DIETClassifier",
+        "processors": [
+          "EntitySynonymMapper"
+        ]
+      }
+    ]
+  },
+  {
+    "text": "My university network has no connection",
+    "entities": [],
+    "predicted_entities": [
+      {
+        "entity": "service",
+        "start": 3,
+        "end": 21,
+        "confidence_entity": 0.7938029766082764,
+        "value": "university network",
+        "extractor": "DIETClassifier",
+        "processors": [
+          "EntitySynonymMapper"
+        ]
+      },
+      {
+        "entity": "error_type",
+        "start": 26,
+        "end": 39,
+        "confidence_entity": 0.66,
+        "value": "no connection",
+        "extractor": "DIETClassifier"
+      }
+    ]
+  },
+  {
+    "text": "The online course portal will not load",
+    "entities": [
+      {
+        "start": 4,
+        "end": 24,
+        "value": "online course portal",
+        "entity": "service"
+      }
+    ],
+    "predicted_entities": [
+      {
+        "entity": "service",
+        "start": 4,
+        "end": 24,
+        "confidence_entity": 0.7404757738113403,
+        "value": "online course portal",
+        "extractor": "DIETClassifier"
+      },
+      {
+        "entity": "error_type",
+        "start": 25,
+        "end": 29,
+        "confidence_entity": 0.9991177320480347,
+        "value": "will",
+        "extractor": "DIETClassifier"
+      },
+      {
+        "entity": "error_type",
+        "start": 30,
+        "end": 38,
+        "confidence_entity": 0.9809978008270264,
+        "value": "not load",
+        "extractor": "DIETClassifier"
+      }
+    ]
+  },
+  {
+    "text": "My learning account is having problems",
+    "entities": [],
+    "predicted_entities": [
+      {
+        "entity": "service",
+        "start": 3,
+        "end": 11,
+        "confidence_entity": 0.8031772971153259,
+        "value": "learning",
+        "extractor": "DIETClassifier"
+      }
+    ]
+  },
+  {
+    "text": "My lecture audio output has disappeared",
+    "entities": [],
+    "predicted_entities": [
+      {
+        "entity": "error_type",
+        "start": 11,
+        "end": 16,
+        "confidence_entity": 0.8653762340545654,
+        "value": "audio",
+        "extractor": "DIETClassifier"
+      }
+    ]
+  },
+  {
+    "text": "The classroom projector shows no picture",
+    "entities": [
+      {
+        "start": 30,
+        "end": 40,
+        "value": "no picture",
+        "entity": "error_type"
+      }
+    ],
+    "predicted_entities": [
+      {
+        "entity": "device",
+        "start": 4,
+        "end": 23,
+        "confidence_entity": 0.4663500487804413,
+        "value": "classroom projector",
+        "extractor": "DIETClassifier"
+      },
+      {
+        "entity": "error_type",
+        "start": 30,
+        "end": 32,
+        "confidence_entity": 0.9987884759902954,
+        "value": "no",
+        "extractor": "DIETClassifier"
+      },
+      {
+        "entity": "device",
+        "start": 33,
+        "end": 40,
+        "confidence_entity": 0.4138389527797699,
+        "value": "picture",
+        "extractor": "DIETClassifier"
+      }
+    ]
+  },
+  {
+    "text": "My webcam is not detected in a meeting",
+    "entities": [
+      {
+        "start": 13,
+        "end": 25,
+        "value": "not detected",
+        "entity": "error_type"
+      }
+    ],
+    "predicted_entities": []
+  }
+]

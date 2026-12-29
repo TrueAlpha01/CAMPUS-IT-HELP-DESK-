@@ -1,0 +1,212 @@
+[
+  {
+    "text": "Wireless internet keeps disconnecting",
+    "entities": [
+      {
+        "start": 0,
+        "end": 17,
+        "value": "Wireless internet",
+        "entity": "service"
+      }
+    ],
+    "predicted_entities": [
+      {
+        "entity": "service",
+        "start": 0,
+        "end": 17,
+        "confidence_entity": 0.7840287089347839,
+        "value": "Wireless internet",
+        "extractor": "DIETClassifier"
+      },
+      {
+        "entity": "error_type",
+        "start": 24,
+        "end": 37,
+        "confidence_entity": 0.9664851427078247,
+        "value": "disconnecting",
+        "extractor": "DIETClassifier",
+        "processors": [
+          "EntitySynonymMapper"
+        ]
+      }
+    ]
+  },
+  {
+    "text": "My university network has no connection",
+    "entities": [],
+    "predicted_entities": [
+      {
+        "entity": "service",
+        "start": 3,
+        "end": 21,
+        "confidence_entity": 0.9673305153846741,
+        "value": "university network",
+        "extractor": "DIETClassifier",
+        "processors": [
+          "EntitySynonymMapper"
+        ]
+      }
+    ]
+  },
+  {
+    "text": "My wireless connection appears to be broken",
+    "entities": [],
+    "predicted_entities": [
+      {
+        "entity": "service",
+        "start": 3,
+        "end": 11,
+        "confidence_entity": 0.982280969619751,
+        "value": "wireless",
+        "extractor": "DIETClassifier"
+      }
+    ]
+  },
+  {
+    "text": "The online course portal will not load",
+    "entities": [
+      {
+        "start": 4,
+        "end": 24,
+        "value": "online course portal",
+        "entity": "service"
+      }
+    ],
+    "predicted_entities": [
+      {
+        "entity": "service",
+        "start": 4,
+        "end": 24,
+        "confidence_entity": 0.9691098928451538,
+        "value": "online course portal",
+        "extractor": "DIETClassifier"
+      },
+      {
+        "entity": "error_type",
+        "start": 25,
+        "end": 29,
+        "confidence_entity": 0.9978333115577698,
+        "value": "will",
+        "extractor": "DIETClassifier"
+      },
+      {
+        "entity": "error_type",
+        "start": 30,
+        "end": 38,
+        "confidence_entity": 0.9847851395606995,
+        "value": "not load",
+        "extractor": "DIETClassifier"
+      }
+    ]
+  },
+  {
+    "text": "My learning account is having problems",
+    "entities": [],
+    "predicted_entities": [
+      {
+        "entity": "service",
+        "start": 3,
+        "end": 11,
+        "confidence_entity": 0.7965822219848633,
+        "value": "learning",
+        "extractor": "DIETClassifier"
+      }
+    ]
+  },
+  {
+    "text": "My lecture audio output has disappeared",
+    "entities": [],
+    "predicted_entities": [
+      {
+        "entity": "error_type",
+        "start": 11,
+        "end": 23,
+        "confidence_entity": 0.9710208177566528,
+        "value": "audio output",
+        "extractor": "DIETClassifier"
+      },
+      {
+        "entity": "error_type",
+        "start": 28,
+        "end": 39,
+        "confidence_entity": 0.2782638967037201,
+        "value": "disappeared",
+        "extractor": "DIETClassifier"
+      }
+    ]
+  },
+  {
+    "text": "The classroom projector shows no picture",
+    "entities": [
+      {
+        "start": 30,
+        "end": 40,
+        "value": "no picture",
+        "entity": "error_type"
+      }
+    ],
+    "predicted_entities": [
+      {
+        "entity": "device",
+        "start": 4,
+        "end": 23,
+        "confidence_entity": 0.8374006152153015,
+        "value": "classroom projector",
+        "extractor": "DIETClassifier"
+      },
+      {
+        "entity": "error_type",
+        "start": 30,
+        "end": 40,
+        "confidence_entity": 0.5005424618721008,
+        "value": "no picture",
+        "extractor": "DIETClassifier"
+      }
+    ]
+  },
+  {
+    "text": "I have a comment on this interaction",
+    "entities": [],
+    "predicted_entities": [
+      {
+        "entity": "service",
+        "start": 25,
+        "end": 36,
+        "confidence_entity": 0.39999961853027344,
+        "value": "interaction",
+        "extractor": "DIETClassifier"
+      }
+    ]
+  },
+  {
+    "text": "The same error appears after trying that",
+    "entities": [],
+    "predicted_entities": [
+      {
+        "entity": "error_type",
+        "start": 9,
+        "end": 14,
+        "confidence_entity": 0.537376880645752,
+        "value": "error",
+        "extractor": "DIETClassifier",
+        "processors": [
+          "EntitySynonymMapper"
+        ]
+      }
+    ]
+  },
+  {
+    "text": "I still cannot access the university service",
+    "entities": [],
+    "predicted_entities": [
+      {
+        "entity": "service",
+        "start": 26,
+        "end": 36,
+        "confidence_entity": 0.9116154313087463,
+        "value": "university",
+        "extractor": "DIETClassifier"
+      }
+    ]
+  }
+]

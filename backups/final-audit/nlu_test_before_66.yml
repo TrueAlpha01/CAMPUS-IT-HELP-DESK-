@@ -1,0 +1,105 @@
+version: "3.1"
+
+nlu:
+
+- intent: greet
+  examples: |
+    - A pleasant day to you
+    - Hey there
+    - Hi assistant
+
+- intent: goodbye
+  examples: |
+    - Until next time
+    - I am signing off now
+    - Catch you another time
+
+- intent: affirm
+  examples: |
+    - Yes, that fixed it
+    - It is working properly now
+    - The problem is solved
+
+- intent: deny
+  examples: |
+    - No, the problem remains
+    - That did not help
+    - It is still broken
+
+- intent: help
+  examples: |
+    - Tell me what services you support
+    - What problems can you troubleshoot?
+    - Explain how this helpdesk works
+
+- intent: wifi_issue
+  examples: |
+    - I cannot connect to the [campus network](service)
+    - [Wireless internet](service) keeps disconnecting
+    - My university network has no connection
+
+- intent: lms_issue
+  examples: |
+    - The [online course portal](service) will not load
+    - I cannot open my lecture materials
+    - My learning account is having problems
+
+- intent: av_issue
+  examples: |
+    - My lecture audio output has disappeared
+    - The classroom projector shows [no picture](error_type)
+    - My webcam is [not detected](error_type) in a meeting
+
+- intent: inform
+  examples: |
+    - I am on an [Android phone](device)
+    - The device is running [macOS](device)
+    - I use an [iPhone](device)
+
+- intent: clarify
+  examples: |
+    - Could you explain what information you need?
+    - I am not sure which detail to provide
+    - Can you ask me a more specific question?
+
+- intent: correct_information
+  examples: |
+    - I gave you the wrong device earlier
+    - Please change my previous answer
+    - I need to correct the information I provided
+
+- intent: provide_feedback
+  examples: |
+    - Your instructions were useful
+    - I found the guidance confusing
+    - I have a comment on this interaction
+
+- intent: request_human
+  examples: |
+    - Please arrange a support handover
+    - I need assistance from the IT team
+    - Can this be passed to a support person?
+
+- intent: restart
+  examples: |
+    - Start this conversation over
+    - Clear the current troubleshooting session
+    - Let us begin again
+
+- intent: out_of_scope
+  examples: |
+    - What is the weather tomorrow?
+    - Help me order a pizza
+    - Can you recommend a holiday destination?
+
+- intent: nlu_fallback
+  examples: |
+    - asdf qwerty zzzz
+    - blargh flibber random
+    - ???? ??? ??
+
+- intent: request_sensitive_help
+  examples: |
+    - I need help with my login password
+    - I accidentally entered my security code
+    - Can I send you my account credentials?

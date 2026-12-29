@@ -1,0 +1,608 @@
+{
+  "pipeline_components": [
+    "WhitespaceTokenizer",
+    "RegexFeaturizer",
+    "CountVectorsFeaturizer",
+    "CountVectorsFeaturizer",
+    "DIETClassifier",
+    "EntitySynonymMapper",
+    "FallbackClassifier"
+  ],
+  "missing_pipeline_components": [],
+  "rasa_pin": "3.6.21",
+  "rasa_sdk_pin": "3.6.2",
+  "invalid_domain_button_payloads": [],
+  "training_intent_count": 21,
+  "training_examples": 429,
+  "minimum_examples_per_intent": 12,
+  "training_examples_per_intent": {
+    "greet": 12,
+    "goodbye": 24,
+    "affirm": 24,
+    "deny": 16,
+    "help": 12,
+    "wifi_issue": 31,
+    "lms_issue": 16,
+    "av_issue": 24,
+    "inform": 16,
+    "clarify": 12,
+    "correct_information": 12,
+    "provide_feedback": 12,
+    "request_human": 20,
+    "restart": 16,
+    "out_of_scope": 28,
+    "request_sensitive_help": 16,
+    "step_completed": 20,
+    "issue_resolved": 36,
+    "issue_not_resolved": 30,
+    "create_ticket": 20,
+    "decline_ticket": 32
+  },
+  "heldout_examples": 66,
+  "heldout_intent_count": 22,
+  "heldout_train_overlap_count": 0,
+  "heldout_train_overlaps": [],
+  "knowledge_base_total": 40,
+  "knowledge_base_category_counts": {
+    "wifi": 13,
+    "lms": 15,
+    "av": 12
+  },
+  "knowledge_base_duplicate_ids": 0,
+  "knowledge_base_invalid_articles": [],
+  "knowledge_base_matrix_total": 52,
+  "knowledge_base_matrix_passed": 52,
+  "knowledge_base_matrix_failed": [],
+  "rules_duplicate_names": [],
+  "service_start_intents": [
+    "av_issue",
+    "lms_issue",
+    "wifi_issue"
+  ],
+  "missing_domain_responses": [],
+  "frontend_missing_dom_ids": [],
+  "support_ticket_records_before_evaluation": 5,
+  "heldout_missing_intents": [],
+  "action_unit_tests_passed": 18,
+  "trained_model": "models/20261228-220513-icy-rotor.tar.gz",
+  "nlu_evaluation_exit_code": 0,
+  "core_evaluation_exit_code": 0,
+  "nlu_macro_precision": 0.8795454545454546,
+  "nlu_macro_recall": 0.893939393939394,
+  "nlu_macro_f1": 0.8743506493506494,
+  "nlu_accuracy": 0.8939393939393939,
+  "actions_server_pid": 144017,
+  "rasa_server_pid": 144056,
+  "loaded_model": "20261228-220513-icy-rotor.tar.gz",
+  "frontend_server_pid": 144463,
+  "three_services_healthy": true,
+  "end_to_end_total": 16,
+  "end_to_end_passed": 15,
+  "end_to_end_failed": [
+    {
+      "case": "Ambiguous LMS clarification",
+      "passed": false,
+      "detail": "service=lms; clarification_pending=True; expected option present=False"
+    }
+  ],
+  "latency_requests_successful": 20,
+  "latency_median_ms": 15.57,
+  "latency_p95_ms": 17.57,
+  "academic_report_word_count": 3436,
+  "changes_applied": [
+    "Wi-Fi/LMS/AV clarification branches were already separated.",
+    "Exact symptom matching was already enabled in the KB matcher.",
+    "Updated action-side ticket preview, ticket summary storage and reset state.",
+    "All eight generic fallback KB records were already present.",
+    "Aligned domain responses with category, device, correction and outcome quick replies.",
+    "Aligned restart with Rasa's built-in action_restart mapping.",
+    "Deduplicated rules and aligned Wi-Fi/LMS/AV starts, clarification and correction routing.",
+    "Validated 52 service/device/symptom article alignments against the live matcher.",
+    "Regenerated README with current project counts, ports, commands, measured results and dataset provenance."
+  ],
+  "warnings": [
+    "Academic report is 3436 words; assignment target is 2,500-3,000 words."
+  ],
+  "end_to_end_cases": [
+    {
+      "case": "Wi-Fi Windows connection failure",
+      "passed": true,
+      "detail": "Guide=Windows laptop cannot connect to campus Wi-Fi; completed=4/4"
+    },
+    {
+      "case": "Wi-Fi iPhone repeated disconnection",
+      "passed": true,
+      "detail": "Guide=iPhone repeatedly disconnects from Wi-Fi; completed=4/4"
+    },
+    {
+      "case": "LMS Windows access",
+      "passed": true,
+      "detail": "Guide=Windows laptop cannot access the learning platform; completed=4/4"
+    },
+    {
+      "case": "LMS iPhone course loading",
+      "passed": true,
+      "detail": "Guide=iPhone cannot load course materials; completed=4/4"
+    },
+    {
+      "case": "LMS Mac assignment upload",
+      "passed": true,
+      "detail": "Guide=Mac cannot upload an assignment; completed=4/4"
+    },
+    {
+      "case": "AV Android microphone",
+      "passed": true,
+      "detail": "Guide=Android phone meeting microphone problem; completed=4/4"
+    },
+    {
+      "case": "Generic audio/video issue enters AV intake",
+      "passed": true,
+      "detail": "intent=av_issue; confidence=0.9958258867263794; service=av; device_options_present=True"
+    },
+    {
+      "case": "Ambiguous Wi-Fi clarification",
+      "passed": true,
+      "detail": "service=wifi; clarification_pending=True; expected option present=True"
+    },
+    {
+      "case": "Ambiguous LMS clarification",
+      "passed": false,
+      "detail": "service=lms; clarification_pending=True; expected option present=False"
+    },
+    {
+      "case": "Mid-conversation device correction",
+      "passed": true,
+      "detail": "device after correction=Mac"
+    },
+    {
+      "case": "Service interruption clears stale slots",
+      "passed": true,
+      "detail": "service=lms, device=None, symptom=None"
+    },
+    {
+      "case": "AV unresolved, review summary and consented ticket",
+      "passed": true,
+      "detail": "preview=True; pending=True; reference=CIT-F245C8B0; test ticket verified then removed; existing records preserved"
+    },
+    {
+      "case": "Declined ticket creates no record",
+      "passed": true,
+      "detail": "tickets 5->5; consent=False"
+    },
+    {
+      "case": "Security-sensitive input safeguard",
+      "passed": true,
+      "detail": "Sensitive-help response returned; ticket store unchanged"
+    },
+    {
+      "case": "Restart clears troubleshooting context",
+      "passed": true,
+      "detail": "service=None; device=None; kb_found=False"
+    },
+    {
+      "case": "Unknown symptom safe no-match",
+      "passed": true,
+      "detail": "kb_found=False; response=i recognised your wi-fi issue, but i could not verify a suitable guide for windows laptop and the selected symptom in the local knowledge base. i will not provide instructions for "
+    }
+  ],
+  "matrix_results": [
+    {
+      "service": "wifi",
+      "device": "Windows laptop",
+      "symptom": "connection failure",
+      "expected": "WIFI001",
+      "actual": "WIFI001",
+      "passed": true
+    },
+    {
+      "service": "wifi",
+      "device": "Mac",
+      "symptom": "connection failure",
+      "expected": "WIFI002",
+      "actual": "WIFI002",
+      "passed": true
+    },
+    {
+      "service": "wifi",
+      "device": "Android phone",
+      "symptom": "connection failure",
+      "expected": "WIFI003",
+      "actual": "WIFI003",
+      "passed": true
+    },
+    {
+      "service": "wifi",
+      "device": "iPhone",
+      "symptom": "connection failure",
+      "expected": "WIFI004",
+      "actual": "WIFI004",
+      "passed": true
+    },
+    {
+      "service": "wifi",
+      "device": "Windows laptop",
+      "symptom": "no internet",
+      "expected": "WIFI005",
+      "actual": "WIFI005",
+      "passed": true
+    },
+    {
+      "service": "wifi",
+      "device": "Mac",
+      "symptom": "no internet",
+      "expected": "WIFI006",
+      "actual": "WIFI006",
+      "passed": true
+    },
+    {
+      "service": "wifi",
+      "device": "Android phone",
+      "symptom": "no internet",
+      "expected": "WIFI011",
+      "actual": "WIFI011",
+      "passed": true
+    },
+    {
+      "service": "wifi",
+      "device": "iPhone",
+      "symptom": "no internet",
+      "expected": "WIFI011",
+      "actual": "WIFI011",
+      "passed": true
+    },
+    {
+      "service": "wifi",
+      "device": "Windows laptop",
+      "symptom": "frequent disconnection",
+      "expected": "WIFI012",
+      "actual": "WIFI012",
+      "passed": true
+    },
+    {
+      "service": "wifi",
+      "device": "Mac",
+      "symptom": "frequent disconnection",
+      "expected": "WIFI012",
+      "actual": "WIFI012",
+      "passed": true
+    },
+    {
+      "service": "wifi",
+      "device": "Android phone",
+      "symptom": "frequent disconnection",
+      "expected": "WIFI007",
+      "actual": "WIFI007",
+      "passed": true
+    },
+    {
+      "service": "wifi",
+      "device": "iPhone",
+      "symptom": "frequent disconnection",
+      "expected": "WIFI008",
+      "actual": "WIFI008",
+      "passed": true
+    },
+    {
+      "service": "wifi",
+      "device": "Windows laptop",
+      "symptom": "authentication failure",
+      "expected": "WIFI009",
+      "actual": "WIFI009",
+      "passed": true
+    },
+    {
+      "service": "wifi",
+      "device": "Mac",
+      "symptom": "authentication failure",
+      "expected": "WIFI010",
+      "actual": "WIFI010",
+      "passed": true
+    },
+    {
+      "service": "wifi",
+      "device": "Android phone",
+      "symptom": "authentication failure",
+      "expected": "WIFI013",
+      "actual": "WIFI013",
+      "passed": true
+    },
+    {
+      "service": "wifi",
+      "device": "iPhone",
+      "symptom": "authentication failure",
+      "expected": "WIFI013",
+      "actual": "WIFI013",
+      "passed": true
+    },
+    {
+      "service": "lms",
+      "device": "Windows laptop",
+      "symptom": "access failure",
+      "expected": "LMS001",
+      "actual": "LMS001",
+      "passed": true
+    },
+    {
+      "service": "lms",
+      "device": "Mac",
+      "symptom": "access failure",
+      "expected": "LMS002",
+      "actual": "LMS002",
+      "passed": true
+    },
+    {
+      "service": "lms",
+      "device": "Android phone",
+      "symptom": "access failure",
+      "expected": "lms-general-login",
+      "actual": "lms-general-login",
+      "passed": true
+    },
+    {
+      "service": "lms",
+      "device": "iPhone",
+      "symptom": "access failure",
+      "expected": "lms-general-login",
+      "actual": "lms-general-login",
+      "passed": true
+    },
+    {
+      "service": "lms",
+      "device": "Windows laptop",
+      "symptom": "page loading failure",
+      "expected": "LMS011",
+      "actual": "LMS011",
+      "passed": true
+    },
+    {
+      "service": "lms",
+      "device": "Mac",
+      "symptom": "page loading failure",
+      "expected": "LMS011",
+      "actual": "LMS011",
+      "passed": true
+    },
+    {
+      "service": "lms",
+      "device": "Android phone",
+      "symptom": "page loading failure",
+      "expected": "LMS003",
+      "actual": "LMS003",
+      "passed": true
+    },
+    {
+      "service": "lms",
+      "device": "iPhone",
+      "symptom": "page loading failure",
+      "expected": "LMS004",
+      "actual": "LMS004",
+      "passed": true
+    },
+    {
+      "service": "lms",
+      "device": "Windows laptop",
+      "symptom": "login loop",
+      "expected": "LMS005",
+      "actual": "LMS005",
+      "passed": true
+    },
+    {
+      "service": "lms",
+      "device": "Mac",
+      "symptom": "login loop",
+      "expected": "LMS006",
+      "actual": "LMS006",
+      "passed": true
+    },
+    {
+      "service": "lms",
+      "device": "Android phone",
+      "symptom": "login loop",
+      "expected": "LMS012",
+      "actual": "LMS012",
+      "passed": true
+    },
+    {
+      "service": "lms",
+      "device": "iPhone",
+      "symptom": "login loop",
+      "expected": "LMS012",
+      "actual": "LMS012",
+      "passed": true
+    },
+    {
+      "service": "lms",
+      "device": "Windows laptop",
+      "symptom": "upload failure",
+      "expected": "LMS007",
+      "actual": "LMS007",
+      "passed": true
+    },
+    {
+      "service": "lms",
+      "device": "Mac",
+      "symptom": "upload failure",
+      "expected": "LMS008",
+      "actual": "LMS008",
+      "passed": true
+    },
+    {
+      "service": "lms",
+      "device": "Android phone",
+      "symptom": "upload failure",
+      "expected": "LMS013",
+      "actual": "LMS013",
+      "passed": true
+    },
+    {
+      "service": "lms",
+      "device": "iPhone",
+      "symptom": "upload failure",
+      "expected": "LMS013",
+      "actual": "LMS013",
+      "passed": true
+    },
+    {
+      "service": "lms",
+      "device": "Windows laptop",
+      "symptom": "blank page",
+      "expected": "LMS014",
+      "actual": "LMS014",
+      "passed": true
+    },
+    {
+      "service": "lms",
+      "device": "Mac",
+      "symptom": "blank page",
+      "expected": "LMS014",
+      "actual": "LMS014",
+      "passed": true
+    },
+    {
+      "service": "lms",
+      "device": "Android phone",
+      "symptom": "blank page",
+      "expected": "LMS009",
+      "actual": "LMS009",
+      "passed": true
+    },
+    {
+      "service": "lms",
+      "device": "iPhone",
+      "symptom": "blank page",
+      "expected": "LMS010",
+      "actual": "LMS010",
+      "passed": true
+    },
+    {
+      "service": "av",
+      "device": "Windows laptop",
+      "symptom": "microphone failure",
+      "expected": "AV001",
+      "actual": "AV001",
+      "passed": true
+    },
+    {
+      "service": "av",
+      "device": "Mac",
+      "symptom": "microphone failure",
+      "expected": "AV002",
+      "actual": "AV002",
+      "passed": true
+    },
+    {
+      "service": "av",
+      "device": "Android phone",
+      "symptom": "microphone failure",
+      "expected": "AV007",
+      "actual": "AV007",
+      "passed": true
+    },
+    {
+      "service": "av",
+      "device": "iPhone",
+      "symptom": "microphone failure",
+      "expected": "AV008",
+      "actual": "AV008",
+      "passed": true
+    },
+    {
+      "service": "av",
+      "device": "Windows laptop",
+      "symptom": "camera not detected",
+      "expected": "AV003",
+      "actual": "AV003",
+      "passed": true
+    },
+    {
+      "service": "av",
+      "device": "Mac",
+      "symptom": "camera not detected",
+      "expected": "AV004",
+      "actual": "AV004",
+      "passed": true
+    },
+    {
+      "service": "av",
+      "device": "Android phone",
+      "symptom": "camera not detected",
+      "expected": "AV009",
+      "actual": "AV009",
+      "passed": true
+    },
+    {
+      "service": "av",
+      "device": "iPhone",
+      "symptom": "camera not detected",
+      "expected": "AV010",
+      "actual": "AV010",
+      "passed": true
+    },
+    {
+      "service": "av",
+      "device": "Windows laptop",
+      "symptom": "no audio",
+      "expected": "AV005",
+      "actual": "AV005",
+      "passed": true
+    },
+    {
+      "service": "av",
+      "device": "Mac",
+      "symptom": "no audio",
+      "expected": "AV006",
+      "actual": "AV006",
+      "passed": true
+    },
+    {
+      "service": "av",
+      "device": "Android phone",
+      "symptom": "no audio",
+      "expected": "AV011",
+      "actual": "AV011",
+      "passed": true
+    },
+    {
+      "service": "av",
+      "device": "iPhone",
+      "symptom": "no audio",
+      "expected": "AV011",
+      "actual": "AV011",
+      "passed": true
+    },
+    {
+      "service": "av",
+      "device": "Windows laptop",
+      "symptom": "projector display failure",
+      "expected": "av-projector-display",
+      "actual": "av-projector-display",
+      "passed": true
+    },
+    {
+      "service": "av",
+      "device": "Mac",
+      "symptom": "projector display failure",
+      "expected": "av-projector-display",
+      "actual": "av-projector-display",
+      "passed": true
+    },
+    {
+      "service": "av",
+      "device": "Android phone",
+      "symptom": "projector display failure",
+      "expected": "av-projector-display",
+      "actual": "av-projector-display",
+      "passed": true
+    },
+    {
+      "service": "av",
+      "device": "iPhone",
+      "symptom": "projector display failure",
+      "expected": "av-projector-display",
+      "actual": "av-projector-display",
+      "passed": true
+    }
+  ],
+  "backup_directory": "backups/full-project-repair-20261228-220448",
+  "result_directory": "results/full-project-audit-20261228-220448"
+}

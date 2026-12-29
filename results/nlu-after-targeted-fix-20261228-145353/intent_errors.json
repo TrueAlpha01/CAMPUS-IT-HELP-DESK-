@@ -1,0 +1,58 @@
+[
+  {
+    "text": "A pleasant day to you",
+    "intent": "greet",
+    "intent_prediction": {
+      "name": "out_of_scope",
+      "confidence": 0.23722518980503082
+    }
+  },
+  {
+    "text": "Until next time",
+    "intent": "goodbye",
+    "intent_prediction": {
+      "name": "clarify",
+      "confidence": 0.7342231869697571
+    }
+  },
+  {
+    "text": "Your interpretation is incorrect",
+    "intent": "deny",
+    "intent_prediction": {
+      "name": "affirm",
+      "confidence": 0.957687497138977
+    }
+  },
+  {
+    "text": "asdf qwerty zzzz",
+    "intent": "nlu_fallback",
+    "intent_prediction": {
+      "name": "affirm",
+      "confidence": 0.6051759719848633
+    }
+  },
+  {
+    "text": "blargh flibber random",
+    "intent": "nlu_fallback",
+    "intent_prediction": {
+      "name": "out_of_scope",
+      "confidence": 0.236232727766037
+    }
+  },
+  {
+    "text": "???? ??? ??",
+    "intent": "nlu_fallback",
+    "intent_prediction": {
+      "name": "affirm",
+      "confidence": 0.47168561816215515
+    }
+  },
+  {
+    "text": "The same error appears after trying that",
+    "intent": "issue_not_resolved",
+    "intent_prediction": {
+      "name": "av_issue",
+      "confidence": 0.4860798120498657
+    }
+  }
+]

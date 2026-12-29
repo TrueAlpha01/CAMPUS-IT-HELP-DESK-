@@ -1,0 +1,840 @@
+version: '3.1'
+nlu:
+- intent: greet
+  examples: '- hello
+
+    - hi
+
+    - hey
+
+    - good morning
+
+    - good afternoon
+
+    - good evening
+
+    - hello there
+
+    - hi helpdesk
+
+    - hey assistant
+
+    - good day
+
+    - greetings
+
+    - I need some IT assistance'
+- intent: goodbye
+  examples: '- goodbye
+
+    - bye
+
+    - see you later
+
+    - that''s all for now, goodbye
+
+    - thank you, goodbye
+
+    - have a good day, goodbye
+
+    - I am closing this helpdesk conversation
+
+    - talk to you later, bye
+
+    - bye for now
+
+    - I am leaving the helpdesk now
+
+    - catch you later, goodbye
+
+    - I will end this conversation now
+
+    - I am wrapping up this chat
+
+    - I have finished with support for now
+
+    - No more help is needed today
+
+    - Please close this conversation
+
+    - I will leave it there, thanks
+
+    - That is everything from me
+
+    - Thanks, I am signing off now
+
+    - I will be back another day
+
+    - That is enough for today; take care
+
+    - I will return if I need more IT help
+
+    - Speak to you again soon
+
+    - I am ending this chat for now'
+- intent: affirm
+  examples: '- yes
+
+    - correct
+
+    - that is right
+
+    - yes please
+
+    - absolutely
+
+    - sure
+
+    - certainly
+
+    - that is correct
+
+    - I agree
+
+    - of course
+
+    - okay
+
+    - that sounds right
+
+    - Your understanding matches what I meant
+
+    - Please go ahead with that suggestion
+
+    - That is exactly what I wanted to confirm
+
+    - I agree with the proposed approach
+
+    - Yes, that matches what I meant
+
+    - You interpreted my request correctly
+
+    - That summary is accurate
+
+    - Exactly, you understood me
+
+    - Your explanation matches my situation
+
+    - That is the correct interpretation'
+- intent: deny
+  examples: '- no
+
+    - that is incorrect
+
+    - not really
+
+    - I disagree
+
+    - that is not right
+
+    - no, I disagree
+
+    - I do not agree
+
+    - that is wrong
+
+    - incorrect
+
+    - please do not
+
+    - I would rather not
+
+    - no, that is not correct
+
+    - That does not describe my situation
+
+    - Please do not proceed with that suggestion
+
+    - You have misunderstood my response
+
+    - I want to reject that option'
+- intent: help
+  examples: '- help
+
+    - what can you do?
+
+    - show me the available services
+
+    - what can you help me with?
+
+    - explain your features
+
+    - I need help using this assistant
+
+    - what problems can you solve?
+
+    - tell me about this helpdesk
+
+    - which IT issues are supported?
+
+    - how does this assistant work?
+
+    - can you guide me?
+
+    - show me what support is available'
+- intent: wifi_issue
+  examples: '- campus [Wi-Fi](service) is [not working](error_type)
+
+    - I cannot connect to [university Wi-Fi](service)
+
+    - my [Wi-Fi](service) keeps [disconnecting](error_type)
+
+    - I have [no internet](error_type) on campus
+
+    - [eduroam](service) is [not connecting](error_type)
+
+    - the [wireless network](service) is [unavailable](error_type)
+
+    - [Wi-Fi](service) says connected but there is [no internet](error_type)
+
+    - I cannot access the [campus network](service)
+
+    - my [laptop](device) cannot find the [Wi-Fi](service)
+
+    - the [campus internet](service) is [very slow](error_type)
+
+    - my [wireless internet access](service) keeps [dropping](error_type)
+
+    - I cannot access the [university wireless network](service)
+
+    - The [campus wireless](service) reports [limited connectivity](error_type)
+
+    - The [eduroam connection](service) fails with [authentication rejected](error_type)
+
+    - My [Windows laptop](device) cannot join the [student Wi-Fi](service)
+
+    - The [university network](service) displays a [connection timeout](error_type)
+
+    - I have a [Wi-Fi](service) connectivity issue
+
+    - I need help fixing my [campus Wi-Fi](service)
+
+    - The [campus Wi-Fi](service) is not working on my device
+
+    - My laptop cannot connect to the [university Wi-Fi](service)
+
+    - I am having trouble connecting to [eduroam](service)
+
+    - The [Wi-Fi](service) connection keeps dropping
+
+    - My device says the [campus wireless network](service) is unavailable
+
+    - I can see the [campus network](service) but cannot join it
+
+    - The [wireless connection](service) fails every time I try
+
+    - I get an error when connecting to [campus internet](service)
+
+    - My [Wi-Fi](service) connection is unstable
+
+    - I cannot get my laptop online using [campus Wi-Fi](service)
+
+    - Campus [Wi-Fi](service) is giving me connection problems
+
+    - I am unable to access the [university wireless network](service)
+
+    - There is a problem with the [Wi-Fi](service) on my laptop'
+- intent: lms_issue
+  examples: '- I cannot log in to the [learning platform](service)
+
+    - the [learning portal](service) is [not opening](error_type)
+
+    - my [LMS](service) login keeps [failing](error_type)
+
+    - the [student portal](service) says [access denied](error_type)
+
+    - my [learning platform](service) account is [locked](error_type)
+
+    - the [course page](service) is [not loading](error_type)
+
+    - I get an [error](error_type) when opening the [LMS](service)
+
+    - my [online classroom](service) is [unavailable](error_type)
+
+    - the [learning system](service) keeps [logging me out](error_type)
+
+    - I cannot access my lecture materials
+
+    - my [online course page](service) is [not working](error_type)
+
+    - the [university learning website](service) [will not load](error_type)
+
+    - The [course management system](service) displays an [access error](error_type)
+
+    - My [student learning portal](service) keeps [logging out](error_type)
+
+    - The [lecture resources page](service) shows [unavailable content](error_type)
+
+    - I cannot open the [online assignment system](service) on my [MacBook](device)'
+- intent: av_issue
+  examples: '- my [microphone](device) is [not working](error_type)
+
+    - my [camera](device) is [not detected](error_type)
+
+    - there is [no sound](error_type) during the lecture
+
+    - my [speakers](device) are [not producing audio](error_type)
+
+    - the video meeting camera is [black](error_type)
+
+    - I [cannot hear](error_type) the lecturer
+
+    - my [headset](device) is [not connecting](error_type)
+
+    - the meeting application has [no audio](error_type)
+
+    - my [webcam](device) is [not working](error_type)
+
+    - the [projector](device) is [not displaying anything](error_type)
+
+    - the classroom [microphone](device) has [stopped working](error_type)
+
+    - I cannot hear audio during an online meeting
+
+    - The [classroom speakers](device) produce [distorted audio](error_type)
+
+    - The [lecture room projector](device) displays a [signal error](error_type)
+
+    - My [USB microphone](device) has [no input signal](error_type)
+
+    - The [webcam](device) produces a [black video feed](error_type)'
+- intent: inform
+  examples: '- I am using a [Windows laptop](device)
+
+    - my device is a [MacBook](device)
+
+    - I have an [Android phone](device)
+
+    - I am using an [iPhone](device)
+
+    - it is a [Windows 11 computer](device)
+
+    - I use [macOS](device)
+
+    - my operating system is [Windows](device)
+
+    - the device I am using is [Android](device)
+
+    - I am on [iOS](device)
+
+    - the error says [access denied](error_type)
+
+    - I get an [authentication error](error_type)
+
+    - it says [connection timed out](error_type)
+
+    - The computer I am troubleshooting is a [Linux laptop](device)
+
+    - I am using a [Windows 10 desktop](device)
+
+    - My current device is a [Chromebook](device)
+
+    - The problem occurs on my [Mac computer](device)'
+- intent: clarify
+  examples: '- could you explain that?
+
+    - what information do you need?
+
+    - can you clarify your question?
+
+    - I do not understand what you mean
+
+    - could you be more specific?
+
+    - which details should I provide?
+
+    - can you explain the instructions again?
+
+    - I am not sure what you are asking
+
+    - what should I do next?
+
+    - can you repeat the question?
+
+    - please explain that in simpler words
+
+    - I need more information before answering'
+- intent: correct_information
+  examples: '- I need to revise the device details I shared
+
+    - I need to correct my previous answer
+
+    - that information was incorrect
+
+    - I selected the wrong device
+
+    - please change my previous response
+
+    - I made a mistake in my earlier answer
+
+    - actually I am using a different device
+
+    - can I update the information I provided?
+
+    - I want to correct my device details
+
+    - my previous answer was wrong
+
+    - let me provide the correct information
+
+    - I need to amend the device I reported'
+- intent: provide_feedback
+  examples: '- I would like to leave some feedback
+
+    - your instructions were helpful
+
+    - the guidance was confusing
+
+    - I have a comment about this assistant
+
+    - I want to share my experience
+
+    - the troubleshooting steps were useful
+
+    - your response could be clearer
+
+    - I am happy with the support
+
+    - I have a suggestion for improvement
+
+    - the instructions were difficult to follow
+
+    - I would like to rate this interaction
+
+    - here is my feedback'
+- intent: request_human
+  examples: '- I need to speak to a support person
+
+    - please connect me with IT support
+
+    - I want human assistance
+
+    - can someone help me with this issue?
+
+    - could a technician take over this case?
+
+    - I would like this issue reviewed by support staff
+
+    - can I contact the helpdesk staff?
+
+    - I need to talk to a real person
+
+    - please let me speak with an IT representative
+
+    - I would like assistance from a technician
+
+    - can a member of the support team help me?
+
+    - I need personal assistance with this problem
+
+    - Please escalate me to a campus technician
+
+    - Transfer this conversation to an IT staff member
+
+    - I need a person to investigate this problem
+
+    - Can a support agent take over?
+
+    - Please arrange human assistance with this fault
+
+    - I want to speak directly with the service desk
+
+    - I would prefer a technician to review the issue
+
+    - Please refer me to a member of the IT team'
+- intent: restart
+  examples: '- start again
+
+    - restart this conversation
+
+    - Could you clear this support conversation?
+
+    - Please begin a fresh troubleshooting session
+
+    - I want to start over
+
+    - reset this session
+
+    - forget the current troubleshooting steps
+
+    - can we restart?
+
+    - start a new support session
+
+    - go back to the beginning
+
+    - reset our conversation
+
+    - could we reset the helpdesk flow?
+
+    - Discard this troubleshooting session and begin again
+
+    - I want a completely fresh conversation
+
+    - Please reset the current support process
+
+    - Can we return to the initial question?'
+- intent: out_of_scope
+  examples: '- I need advice about gardening
+
+    - Find me a restaurant for dinner
+
+    - Can you suggest a weekend activity?
+
+    - tell me a joke
+
+    - what is the latest football score?
+
+    - help me book a flight
+
+    - write a poem for me
+
+    - what is the capital of France?
+
+    - recommend a movie
+
+    - can you help me with cooking?
+
+    - what are today''s news headlines?
+
+    - explain quantum mechanics to me
+
+    - Can you teach me to play the guitar?
+
+    - Find a recipe for a chocolate cake
+
+    - What are the best tourist attractions in Japan?
+
+    - Help me choose a new mobile phone to buy
+
+    - Can you tell me what the weather will be tomorrow?
+
+    - Will it rain in my area this weekend?
+
+    - Help me find a pizza restaurant nearby
+
+    - Could you order a pizza for delivery?
+
+    - Recommend a place to eat tonight
+
+    - Find me a recipe for a quick dinner
+
+    - Help me plan a holiday abroad
+
+    - Find a hotel for my weekend trip
+
+    - What are the latest cricket results?
+
+    - Tell me today''s main news headlines
+
+    - Recommend a film for tonight
+
+    - Can you explain differential calculus?'
+- intent: request_sensitive_help
+  examples: '- I need help protecting my university login
+
+    - I entered a one-time code into an unfamiliar page
+
+    - Someone may have seen my sign-in details
+
+    - I forgot my university password
+
+    - I shared my authentication code by mistake
+
+    - should I tell you my login details?
+
+    - I need help with a private account
+
+    - I entered my password into the wrong place
+
+    - someone asked me for my verification code
+
+    - I want to reset my account password
+
+    - my login credentials may have been exposed
+
+    - how can I protect my university account?
+
+    - I think somebody has gained access to my university account
+
+    - A suspicious website requested my student login
+
+    - I may have exposed my private authentication information
+
+    - I need advice after a possible account security incident'
+- intent: step_completed
+  examples: '- I have completed this step
+
+    - I finished that step
+
+    - I have tried that
+
+    - done
+
+    - I followed the instructions
+
+    - I completed the instructions
+
+    - that step is complete
+
+    - I have finished the troubleshooting step
+
+    - I did what you suggested
+
+    - I have carried out the step
+
+    - completed
+
+    - I tried the suggested solution
+
+    - I have carried out the recommended check
+
+    - I completed the network test you gave me
+
+    - The instruction has been performed
+
+    - I followed that procedure
+
+    - I have finished checking the settings
+
+    - That action is now complete
+
+    - I ran through the troubleshooting steps
+
+    - I have tried the recommended check'
+- intent: issue_resolved
+  examples: '- yes, the issue is fixed
+
+    - my problem is resolved
+
+    - everything works now
+
+    - that fixed my issue
+
+    - the Wi-Fi is working again
+
+    - I can log in now
+
+    - the projector is displaying properly
+
+    - the problem has been solved
+
+    - yes, that resolved it
+
+    - it works perfectly now
+
+    - I no longer have the issue
+
+    - the problem is completely fixed
+
+    - The network connection is stable again
+
+    - I can sign into the course site now
+
+    - The audio is coming through clearly again
+
+    - The screen is displaying the presentation correctly
+
+    - The connection problem has cleared
+
+    - The login works normally now
+
+    - The camera feed is visible again
+
+    - The sound issue has gone away
+
+    - Yes, the troubleshooting fixed the problem
+
+    - Everything is working correctly again
+
+    - The issue is now fully resolved
+
+    - I can use the service without problems
+
+    - The network is back online and stable
+
+    - I can browse the internet again
+
+    - Campus connectivity is working normally now
+
+    - The classroom projector is showing an image again
+
+    - The room display is back on and showing content
+
+    - The screen now shows my presentation
+
+    - The audio is clear during the meeting now
+
+    - My microphone input is working again
+
+    - The webcam is showing video again
+
+    - I can access my course materials now
+
+    - The learning portal loads correctly now
+
+    - My account login is working as expected'
+- intent: issue_not_resolved
+  examples: '- no, the problem is still there
+
+    - it did not fix the issue
+
+    - I am still having problems
+
+    - it is not working yet
+
+    - the issue remains
+
+    - that did not solve anything
+
+    - I still cannot connect
+
+    - I still cannot log in
+
+    - the projector is still blank
+
+    - the problem continues
+
+    - it has not been resolved
+
+    - I need another solution
+
+    - The problem continues after those checks
+
+    - The connection still drops repeatedly
+
+    - The course site continues to reject my login
+
+    - There is still no sound from the room speakers
+
+    - The same fault remains after restarting
+
+    - The display is still not showing the slides
+
+    - The recommended change has made no difference
+
+    - I continue to receive the connection error
+
+    - My issue is not resolved
+
+    - The issue is not resolved yet
+
+    - No, the problem is not fixed
+
+    - It is still not working
+
+    - The troubleshooting has not resolved my issue
+
+    - I still have the same problem
+
+    - The issue has not been fixed
+
+    - No, it is not working properly
+
+    - The problem is still unresolved
+
+    - I need more help because it still does not work'
+- intent: create_ticket
+  examples: '- please create a support ticket
+
+    - create a ticket for this issue
+
+    - I explicitly request a simulated support ticket
+
+    - please create a simulated support ticket
+
+    - yes, create the support ticket
+
+    - I give permission to create a local support ticket
+
+    - please record this issue in a support ticket
+
+    - create a helpdesk ticket for me
+
+    - I want you to create a ticket now
+
+    - please generate a support reference
+
+    - make a simulated support request
+
+    - I consent to creating a local support ticket
+
+    - Register this incident as a helpdesk case
+
+    - Please log a case and give me its reference
+
+    - I want this fault formally recorded
+
+    - Open a new IT service request
+
+    - Create a case record for the unresolved problem
+
+    - Please issue a ticket ID for this incident
+
+    - I approve recording this as a support case
+
+    - Log this problem for follow-up'
+- intent: decline_ticket
+  examples: '- no, I do not need a ticket
+
+    - no thanks
+
+    - do not create a ticket
+
+    - I will try again later
+
+    - I do not want escalation
+
+    - that is all, thank you
+
+    - I do not need further assistance
+
+    - no, just end the conversation
+
+    - I will contact support myself
+
+    - cancel the ticket request
+
+    - I do not want a support handover
+
+    - no further help is needed
+
+    - Do not log a case for this incident
+
+    - I would rather handle it without a ticket
+
+    - There is no need to register this issue
+
+    - Please close without creating a case
+
+    - I do not consent to a support record
+
+    - Keep this as advice only
+
+    - I decline a support ticket
+
+    - Do not record this as a helpdesk case
+
+    - I do not want a ticket opened
+
+    - Please do not log a support case
+
+    - Do not register this incident as a case
+
+    - I am declining the offer of a ticket
+
+    - No case should be registered for this issue
+
+    - I choose not to have this incident recorded
+
+    - Please leave this conversation without a ticket
+
+    - I do not give permission to log a support case
+
+    - Keep this issue off the ticketing system
+
+    - Do not issue a reference number for this problem
+
+    - I want to continue without a ticket
+
+    - I do not wish to be escalated'

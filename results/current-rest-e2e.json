@@ -1,0 +1,93 @@
+{
+  "model_file": "20261229-133006-grim-minute.tar.gz",
+  "total": 17,
+  "passed": 17,
+  "failed": 0,
+  "cases": [
+    {
+      "case": "Wi-Fi Windows connectivity",
+      "passed": true,
+      "detail": "guide=Windows laptop cannot connect to campus Wi-Fi; completed=4/4"
+    },
+    {
+      "case": "Wi-Fi iPhone disconnection",
+      "passed": true,
+      "detail": "guide=iPhone repeatedly disconnects from Wi-Fi; completed=4/4"
+    },
+    {
+      "case": "LMS Windows access",
+      "passed": true,
+      "detail": "guide=Windows laptop cannot access the learning platform; completed=4/4"
+    },
+    {
+      "case": "LMS iPhone course loading",
+      "passed": true,
+      "detail": "guide=iPhone cannot load course materials; completed=4/4"
+    },
+    {
+      "case": "LMS Mac assignment upload",
+      "passed": true,
+      "detail": "guide=Mac cannot upload an assignment; completed=4/4"
+    },
+    {
+      "case": "LMS Windows login loop",
+      "passed": true,
+      "detail": "guide=Windows laptop displays a learning-platform login loop; completed=4/4"
+    },
+    {
+      "case": "AV Android microphone",
+      "passed": true,
+      "detail": "guide=Android phone meeting microphone problem; completed=4/4"
+    },
+    {
+      "case": "Generic AV intake and device choices",
+      "passed": true,
+      "detail": "intent=av_issue; service=av"
+    },
+    {
+      "case": "Ambiguous Wi-Fi clarification",
+      "passed": true,
+      "detail": "service=wifi; clarification_pending=True; option=True"
+    },
+    {
+      "case": "Ambiguous LMS clarification",
+      "passed": true,
+      "detail": "service=lms; clarification_pending=True; option=True"
+    },
+    {
+      "case": "Mid-conversation device correction",
+      "passed": true,
+      "detail": "device=Mac"
+    },
+    {
+      "case": "Service interruption clears stale slots",
+      "passed": true,
+      "detail": "service=lms; device=None"
+    },
+    {
+      "case": "Unresolved AV review and consented local ticket",
+      "passed": true,
+      "detail": "summary=True; pending=True; ticket=True"
+    },
+    {
+      "case": "Declined ticket creates no record",
+      "passed": true,
+      "detail": "ticket-count=12->12; consent=False"
+    },
+    {
+      "case": "Sensitive password help gives safe self-service route",
+      "passed": true,
+      "detail": "safe-summary=True; safe-response=True; consent-pending=True; ticket-safe=True; ticket-confirmed=True"
+    },
+    {
+      "case": "Restart clears troubleshooting context",
+      "passed": true,
+      "detail": "service=None; device=None"
+    },
+    {
+      "case": "Unknown symptom safe no-match",
+      "passed": true,
+      "detail": "kb_found=False; safe-message=True"
+    }
+  ]
+}

@@ -1,0 +1,58 @@
+[
+  {
+    "text": "Until next time",
+    "intent": "goodbye",
+    "intent_prediction": {
+      "name": "clarify",
+      "confidence": 0.4067668914794922
+    }
+  },
+  {
+    "text": "Your interpretation is incorrect",
+    "intent": "deny",
+    "intent_prediction": {
+      "name": "affirm",
+      "confidence": 0.9516562223434448
+    }
+  },
+  {
+    "text": "asdf qwerty zzzz",
+    "intent": "nlu_fallback",
+    "intent_prediction": {
+      "name": "out_of_scope",
+      "confidence": 0.6831985116004944
+    }
+  },
+  {
+    "text": "blargh flibber random",
+    "intent": "nlu_fallback",
+    "intent_prediction": {
+      "name": "greet",
+      "confidence": 0.2469807118177414
+    }
+  },
+  {
+    "text": "???? ??? ??",
+    "intent": "nlu_fallback",
+    "intent_prediction": {
+      "name": "affirm",
+      "confidence": 0.5075690150260925
+    }
+  },
+  {
+    "text": "The same error appears after trying that",
+    "intent": "issue_not_resolved",
+    "intent_prediction": {
+      "name": "inform",
+      "confidence": 0.5161118507385254
+    }
+  },
+  {
+    "text": "No support reference is required",
+    "intent": "decline_ticket",
+    "intent_prediction": {
+      "name": "create_ticket",
+      "confidence": 0.8708450198173523
+    }
+  }
+]
